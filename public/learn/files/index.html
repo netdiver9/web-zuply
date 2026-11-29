@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </head>
 <body>
 <header class="band top">
-  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.hostname.startsWith('learn.')?'/':'/learn'</script>
+  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.pathname.startsWith('/learn')?'/learn':'/'</script>
     <h1>200 MB 영상은 어디에 저장될까</h1>
     <p>미나가 올린 여행 영상 하나가 저장되고, 변환되고, 친구들에게 배달되기까지. 오브젝트 저장소, 키, 복사본, 사전 서명 URL, 큐, CDN, 수명 주기를 7단계로 따라가 보세요.</p>
   </div>

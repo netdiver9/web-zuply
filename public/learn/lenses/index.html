@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </head>
 <body>
 <header class="band top">
-  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.hostname.startsWith('learn.')?'/':'/learn'</script>
+  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.pathname.startsWith('/learn')?'/learn':'/'</script>
     <h1>렌즈를 바꾸면 사진이 어떻게 달라질까</h1>
     <p>같은 자리에서 꽃과 언덕을 찍으며 렌즈만 바꿔 봅니다. 초점 거리와 화각, 광각과 망원, 원근, 줌과 단렌즈, 왜곡, 손떨림 보정을 7단계로 따라가 보세요.</p>
   </div>

@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </head>
 <body>
 <header class="band top">
-  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.hostname.startsWith('learn.')?'/':'/learn'</script>
+  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.pathname.startsWith('/learn')?'/learn':'/'</script>
     <h1>인덱스는 어떻게 빨리 찾을까</h1>
     <p>1,000만 줄에서 한 줄을 찾을 때, 인덱스가 있으면 페이지 몇 장만 읽으면 됩니다. 전체 스캔, B-트리, 쓰기 비용, 복합 인덱스를 7단계로 따라가 보세요.</p>
   </div>

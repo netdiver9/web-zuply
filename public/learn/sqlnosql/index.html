@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </head>
 <body>
 <header class="band top">
-  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.hostname.startsWith('learn.')?'/':'/learn'</script>
+  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.pathname.startsWith('/learn')?'/learn':'/'</script>
     <h1>표에 담을까, 다르게 담을까</h1>
     <p>관계형 데이터베이스와 여러 NoSQL은 데이터를 담는 모양도, 잘하는 일도 다릅니다. 쇼핑몰 하나를 예로 스키마, JOIN, 트랜잭션, 확장 방식을 7단계로 비교해 보세요.</p>
   </div>

@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </head>
 <body>
 <header class="band top">
-  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.hostname.startsWith('learn.')?'/':'/learn'</script>
+  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.pathname.startsWith('/learn')?'/learn':'/'</script>
     <h1>느려진 결제, 범인을 찾아라</h1>
     <p>서버 안은 볼 수 없지만, 서버가 내보내는 신호는 볼 수 있습니다. 로그, 메트릭, 경보, 트레이스로 느린 결제의 원인을 찾는 과정을 7단계로 따라가 보세요.</p>
   </div>

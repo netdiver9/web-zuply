@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </head>
 <body>
 <header class="band top">
-  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.hostname.startsWith('learn.')?'/':'/learn'</script>
+  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.pathname.startsWith('/learn')?'/learn':'/'</script>
     <h1>로그인하면 무슨 일이 일어날까</h1>
     <p>비밀번호를 입력하는 순간부터 로그인 상태가 유지되기까지. 해시, 세션, 토큰, 구글 로그인, 2단계 인증을 7단계로 따라가 보세요.</p>
   </div>

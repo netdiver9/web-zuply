@@ -70,7 +70,7 @@ footer{padding:24px max(5vw,16px);color:var(--muted);font-size:14px;text-align:c
 <script>
 {
 // learn.zuply.co.kr 이면 /computer, zuply.co.kr 이면 /learn/computer
-const BASE=location.hostname.startsWith('learn.')?'':'/learn';
+const BASE=location.pathname.startsWith('/learn')?'/learn':'';
 // 새 주제를 만들면 여기에 한 줄 추가
 const TOPICS=[
  {path:'/computer',cat:'basic',ko:'컴퓨터의 원리',en:'How a Computer Works',steps:6,lvl:'입문',desc:'A 키를 누르면 화면에 글자가 나오고 저장되기까지.',c:'#ffc976',d:'#f0a843'},
@@ -150,7 +150,7 @@ const CATS=[
  {id:'cam-more',dom:'camera',ko:'색 · 스마트폰 · 영상',en:'Color, Phones & Video',desc:'흰색을 희게, 폰이 사진을 계산하는 법, 움직이는 영상까지.'}];
 const tile=(c,d)=>`<svg viewBox="-75 -70 150 130" aria-hidden="true"><ellipse cx="0" cy="44" rx="58" ry="14" fill="rgba(10,50,30,.12)"/><path d="M-60 0V18L0 52L60 18V0Z" fill="${d}" stroke="#1b2a22" stroke-width="2" stroke-linejoin="round"/><path d="M0 -34L60 0L0 34L-60 0Z" fill="${c}" stroke="#1b2a22" stroke-width="2" stroke-linejoin="round"/><path d="M0 -8L26 -23V-55L0 -40L-26 -55V-23Z" fill="#f6f8fa" stroke="#1b2a22" stroke-width="2" stroke-linejoin="round"/><path d="M0 -40V-8M-26 -55L0 -70L26 -55" fill="none" stroke="#1b2a22" stroke-width="2" stroke-linejoin="round"/><path d="M-26 -55L0 -70L26 -55L0 -40Z" fill="#ffffff" stroke="#1b2a22" stroke-width="2" stroke-linejoin="round"/></svg>`;
 const card=t=>{
- const inner=`<div class="pic" style="--c:${t.c}"><img src="/learn${t.path}/thumb.png" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{innerHTML:tile('${t.c}','${t.d}')}))"></div><div class="body"><small>${t.lvl}${t.steps?` · ${t.steps}단계`:''}</small><h2>${t.ko}</h2><em lang="en">${t.en}</em><p>${t.desc}</p>${t.soon?'<span class="tag">준비 중</span>':''}</div>`;
+ const inner=`<div class="pic" style="--c:${t.c}"><img src="${BASE}${t.path}/thumb.png" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{innerHTML:tile('${t.c}','${t.d}')}))"></div><div class="body"><small>${t.lvl}${t.steps?` · ${t.steps}단계`:''}</small><h2>${t.ko}</h2><em lang="en">${t.en}</em><p>${t.desc}</p>${t.soon?'<span class="tag">준비 중</span>':''}</div>`;
  return t.soon?`<div class="card soon">${inner}</div>`:`<a class="card" href="${BASE}${t.path}">${inner}</a>`};
 const domOf=c=>c.dom||'it';
 const groupsAll=CATS.map(c=>({...c,items:TOPICS.filter(t=>t.cat===c.id)})).filter(c=>c.items.length);

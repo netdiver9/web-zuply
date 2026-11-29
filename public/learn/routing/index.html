@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </head>
 <body>
 <header class="band top">
-  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.hostname.startsWith('learn.')?'/':'/learn'</script>
+  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.pathname.startsWith('/learn')?'/learn':'/'</script>
     <h1>패킷은 어떻게 길을 찾을까</h1>
     <p>라우터는 다음 칸만 알고도 패킷을 지구 반대편까지 보냅니다. 라우팅 표, TTL, BGP, traceroute를 6단계로 따라가 보세요.</p>
   </div>

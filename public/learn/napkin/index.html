@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </head>
 <body>
 <header class="band top">
-  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.hostname.startsWith('learn.')?'/':'/learn'</script>
+  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.pathname.startsWith('/learn')?'/learn':'/'</script>
     <h1>만들기 전에 냅킨에 계산하기</h1>
     <p>하루 사용자 100만 명인 사진 앱에는 서버가 몇 대 필요할까요? 자릿수, 초당 요청 수, 피크, 저장 공간, 대역폭, 서버 수, 지연 시간을 7단계로 어림해 보세요.</p>
   </div>

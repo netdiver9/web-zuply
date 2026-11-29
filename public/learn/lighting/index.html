@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </head>
 <body>
 <header class="band top">
-  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.hostname.startsWith('learn.')?'/':'/learn'</script>
+  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.pathname.startsWith('/learn')?'/learn':'/'</script>
     <h1>좋은 사진은 빛을 고르는 데서 시작한다</h1>
     <p>빛의 방향과 크기, 시간대가 사진의 분위기를 바꿉니다. 친구 한 명의 인물 사진으로 빛의 방향, 부드러운 빛, 골든 아워, 반사판, 플래시, 동조 속도, 거리에 따른 밝기를 7단계로 따라가 보세요.</p>
   </div>

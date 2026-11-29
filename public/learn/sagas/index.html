@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </head>
 <body>
 <header class="band top">
-  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.hostname.startsWith('learn.')?'/':'/learn'</script>
+  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.pathname.startsWith('/learn')?'/learn':'/'</script>
     <h1>여러 서비스에 걸친 예약은 어떻게 지킬까</h1>
     <p>항공권, 호텔, 결제를 한 번에 예약하는 여행으로 사가, 보상 작업, 오케스트레이션과 코레오그래피, 멱등성, 아웃박스 패턴을 7단계로 따라가 보세요.</p>
   </div>

@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </head>
 <body>
 <header class="band top">
-  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.hostname.startsWith('learn.')?'/':'/learn'</script>
+  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.pathname.startsWith('/learn')?'/learn':'/'</script>
     <h1>실패를 다루는 기술</h1>
     <p>다른 서버는 언젠가 느려지고 멈춥니다. 타임아웃, 백오프와 지터, 멱등성 키, 서킷 브레이커로 장애가 번지지 않게 막는 법을 7단계로 따라가 보세요.</p>
   </div>
@@ -246,7 +246,7 @@ const DEV_EXTRA=(n,s)=>{let g='',top;const PAL=p=>[`url(#t-${p})`,`var(--${p}3)`
 const SCALE=0.85;
 const NODES={app:{t:'mon',d:'사용자가 결제하기를 누르는 쇼핑 앱입니다.',de:'The shopping app where the user taps Pay.',scr:'Pay',l:'내 앱',e:'Your app',tile:'w'},users:{t:'ph',d:'같은 주문 서버를 함께 쓰는 다른 손님들입니다.',de:'Other shoppers using the same order server.',c:'#c9b8ff',l:'다른 사용자들',e:'Other shoppers',tile:'a'},api:{t:'srv',d:'결제 서비스를 부르고 실패에 대비하는 서버입니다.',de:'The server that calls the payment service and handles failures.',chip:'API',l:'주문 서버',e:'Order server',tile:'g'},cb:{t:'brk',d:'실패가 쌓이면 호출을 막아 고장 난 곳을 잠시 피합니다.',de:'Blocks calls when failures pile up, to steer around the broken part.',l:'서킷 브레이커',e:'Circuit breaker',tile:'a'},clk:{t:'watch',d:'2초 안에 답이 없으면 기다리기를 포기하게 합니다.',de:'Gives up waiting if no answer comes within 2 seconds.',l:'타임아웃',e:'Timeout 2 s',tile:'k'},pay:{t:'srv',d:'실제로 결제를 처리하는 서비스입니다.',de:'The service that actually processes payments.',chip:'PAY',l:'결제 서비스',e:'Payment service',tile:'v'},db:{t:'db',d:'결제 기록과 처리한 멱등성 키를 저장합니다.',de:'Stores payment records and the idempotency keys already handled.',l:'결제 DB',e:'Payment DB',tile:'b'}};
 const LAND={users:[0,0],app:[0,1],api:[.33,.55],clk:[.3,0],cb:[.6,0],pay:[.68,.62],db:[1,.15]};
-const PORT={users:[.12,0],app:[.88,0],api:[.5,.3],clk:[.12,.56],cb:[.88,.48],pay:[.6,.75],db:[.15,1]};
+const PORT={users:[.12,0],app:[.88,0],api:[.5,.3],clk:[.1,.62],cb:[.88,.48],pay:[.6,.75],db:[.15,1]};
 const ZONES=[];
 const ALL=[['app','api'],['users','api'],['api','pay'],['pay','db'],['api','cb'],['api','clk']];
 const act=(...p)=>ALL.map(([x,y])=>[x,y,p.some(([a,b])=>(a===x&&b===y)||(a===y&&b===x))?'':'d']);

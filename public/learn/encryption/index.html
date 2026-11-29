@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </head>
 <body>
 <header class="band top">
-  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.hostname.startsWith('learn.')?'/':'/learn'</script>
+  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.pathname.startsWith('/learn')?'/learn':'/'</script>
     <h1>데이터는 어떻게 비밀을 지킬까</h1>
     <p>자물쇠 아이콘 뒤에서는 무슨 일이 일어날까요? 대칭 키와 공개 키, 인증서와 TLS 핸드셰이크, 해시, 저장 시 암호화와 KMS, 비밀 저장소까지 7단계로 따라가 보세요.</p>
   </div>

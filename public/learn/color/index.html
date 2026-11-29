@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </head>
 <body>
 <header class="band top">
-  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.hostname.startsWith('learn.')?'/':'/learn'</script>
+  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.pathname.startsWith('/learn')?'/learn':'/'</script>
     <h1>흰 셔츠는 왜 주황색으로 찍힐까</h1>
     <p>거실 전구 아래 흰 셔츠를 입은 지수를 찍으며, 빛의 색(색온도)과 흰색을 되찾는 화이트밸런스를 7단계로 따라가 보세요.</p>
   </div>
