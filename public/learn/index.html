@@ -32,6 +32,15 @@ a.card:focus-visible{outline:3px solid var(--green);outline-offset:3px}
 .body p{margin:6px 0 0;font-size:15px;color:var(--muted)}
 .soon{opacity:.55}
 .soon .tag{align-self:flex-start;margin-top:8px;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+/* domains (IT · 카메라 …) */
+.doms{padding-top:22px;padding-bottom:6px;max-width:1240px;margin:0 auto}
+.dom-tabs{display:inline-flex;gap:6px;padding:5px;border:1.5px solid var(--ol);border-radius:999px;background:var(--bg)}
+.dom{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;color:inherit;text-decoration:none;font:700 17px 'Space Grotesk','IBM Plex Sans KR',sans-serif}
+.dom span{font:600 13px 'Space Grotesk',sans-serif;color:var(--muted)}
+.dom.on{background:var(--ink);color:var(--bg)}.dom.on span{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.dom:not(.on):hover{background:var(--mist)}
+.dom:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+#domdesc{margin:12px 4px 0;color:var(--muted)}
 /* categories */
 .cats{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
 .cats a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border:1.5px solid var(--ol);border-radius:999px;color:inherit;text-decoration:none;font-weight:600;font-size:15px}
@@ -49,8 +58,9 @@ footer{padding:24px max(5vw,16px);color:var(--muted);font-size:14px;text-align:c
 <body>
 <header class="band top">
   <h1>ZUPLY Learn</h1>
-  <p>눌러 보며 이해하는 기술의 원리. 부품과 서버 사이를 오가는 신호를 3D 다이어그램으로 한 단계씩 따라가 보세요.</p>
+  <p>눌러 보며 이해하는 원리. IT부터 카메라까지, 보이지 않던 과정을 3D 다이어그램으로 한 단계씩 따라가 보세요.</p>
 </header>
+<nav class="doms band" aria-label="분야"><div id="doms" class="dom-tabs"></div><p id="domdesc"></p></nav>
 <nav class="cats band" id="cats" aria-label="분류"></nav>
 <main class="band" id="grid"></main>
 <footer>© ZUPLY</footer>
@@ -95,8 +105,13 @@ const TOPICS=[
  {path:'/cicd',cat:'sec',ko:'CI/CD와 배포',en:'CI/CD & Deployments',steps:7,lvl:'중급',desc:'git push부터 운영까지. 자동 테스트, 블루-그린, 카나리, 자동 롤백.',c:'#f0ebff',d:'#6a4fd6'},
  {path:'/urlshort',cat:'design',ko:'URL 단축기 설계',en:'Design a URL Shortener',steps:8,lvl:'심화',desc:'숫자 계산부터 base62, 301과 302, 캐시, 샤딩, 클릭 통계까지.',c:'#e2f9ee',d:'#1f8a5b'},
  {path:'/newsfeed',cat:'design',ko:'뉴스 피드 설계',en:'Design a News Feed',steps:8,lvl:'심화',desc:'푸시와 풀, 유명인 문제, 피드 캐시, 순위와 커서로 0.2초 피드 만들기.',c:'#eef5ff',d:'#2f6fd6'},
+ {path:'/camera',cat:'cam-basic',ko:'카메라의 원리',en:'How a Camera Works',steps:8,lvl:'입문',desc:'빛이 렌즈와 셔터를 지나 센서에서 숫자가 되고 사진 파일이 되기까지.',c:'#ffe0aa',d:'#e8a33c'},
  {path:'/chat',cat:'design',ko:'채팅 시스템 설계',en:'Designing a Chat System',steps:7,lvl:'심화',desc:'메시지가 사라지지 않고 순서대로 한 번만 도착하게.',c:'#8fdbb5',d:'#5ec393'}];
 // 분류 (화면에 나오는 순서)
+// 최상위 분야 (탭). 새 분야는 여기에 한 줄 추가
+const DOMS=[
+ {id:'it',ko:'IT',en:'Technology',desc:'컴퓨터, 네트워크, 서버와 시스템 설계.'},
+ {id:'camera',ko:'카메라',en:'Camera',desc:'빛이 사진이 되기까지. 렌즈, 센서, 이미지 처리.'}];
 const CATS=[
  {id:'basic',ko:'기본',en:'Basics',desc:'컴퓨터와 서버, 웹이 움직이는 기본 원리.'},
  {id:'virt',ko:'가상화',en:'Virtualization',desc:'컴퓨터를 나눠 쓰고 빌려 쓰는 법. 가상 머신과 클라우드.'},
@@ -107,14 +122,25 @@ const CATS=[
  {id:'arch',ko:'아키텍처',en:'Architecture',desc:'서비스를 어떻게 나누고 잇고 지켜볼까. API, 이벤트, 마이크로서비스, 관측성.'},
  {id:'sec',ko:'보안 · 배포',en:'Security & Shipping',desc:'사용자를 확인하고, 데이터를 지키고, 안전하게 배포하는 법.'},
  {id:'design',ko:'설계 실전',en:'Whole Systems',desc:'배운 블록을 모아 실제 서비스를 처음부터 설계해 보기.'},
- {id:'mobile',ko:'스마트폰 · 전화 · 위성',en:'Mobile & Satellite',desc:'손안의 기기, 통신사 망, 하늘의 위성이 하는 일.'}];
+ {id:'mobile',ko:'스마트폰 · 전화 · 위성',en:'Mobile & Satellite',desc:'손안의 기기, 통신사 망, 하늘의 위성이 하는 일.'},
+ {id:'cam-basic',dom:'camera',ko:'카메라의 원리',en:'How Cameras Work',desc:'렌즈, 조리개, 셔터, 센서가 함께 사진 한 장을 만드는 과정.'}];
 const tile=(c,d)=>`<svg viewBox="-75 -70 150 130" aria-hidden="true"><ellipse cx="0" cy="44" rx="58" ry="14" fill="rgba(10,50,30,.12)"/><path d="M-60 0V18L0 52L60 18V0Z" fill="${d}" stroke="#1b2a22" stroke-width="2" stroke-linejoin="round"/><path d="M0 -34L60 0L0 34L-60 0Z" fill="${c}" stroke="#1b2a22" stroke-width="2" stroke-linejoin="round"/><path d="M0 -8L26 -23V-55L0 -40L-26 -55V-23Z" fill="#f6f8fa" stroke="#1b2a22" stroke-width="2" stroke-linejoin="round"/><path d="M0 -40V-8M-26 -55L0 -70L26 -55" fill="none" stroke="#1b2a22" stroke-width="2" stroke-linejoin="round"/><path d="M-26 -55L0 -70L26 -55L0 -40Z" fill="#ffffff" stroke="#1b2a22" stroke-width="2" stroke-linejoin="round"/></svg>`;
 const card=t=>{
  const inner=`<div class="pic">${tile(t.c,t.d)}</div><div class="body"><small>${t.lvl}${t.steps?` · ${t.steps}단계`:''}</small><h2>${t.ko}</h2><em lang="en">${t.en}</em><p>${t.desc}</p>${t.soon?'<span class="tag">준비 중</span>':''}</div>`;
  return t.soon?`<div class="card soon">${inner}</div>`:`<a class="card" href="${BASE}${t.path}">${inner}</a>`};
-const groups=CATS.map(c=>({...c,items:TOPICS.filter(t=>t.cat===c.id)})).filter(c=>c.items.length);
-document.getElementById('cats').innerHTML=groups.map(c=>`<a href="#${c.id}">${c.ko} <span>${c.items.length}</span></a>`).join('');
-document.getElementById('grid').innerHTML=groups.map(c=>`<section class="sec" id="${c.id}" aria-labelledby="h-${c.id}"><div class="sec-h"><h2 id="h-${c.id}">${c.ko}</h2><em lang="en">${c.en}</em></div><p>${c.desc}</p><div class="grid">${c.items.map(card).join('')}</div></section>`).join('');
+const domOf=c=>c.dom||'it';
+const groupsAll=CATS.map(c=>({...c,items:TOPICS.filter(t=>t.cat===c.id)})).filter(c=>c.items.length);
+function show(){
+ const h=location.hash.slice(1),cat=CATS.find(c=>c.id===h),dom=DOMS.find(d=>d.id===h)?h:cat?domOf(cat):'it';
+ const groups=groupsAll.filter(c=>domOf(c)===dom),d=DOMS.find(x=>x.id===dom);
+ document.getElementById('doms').innerHTML=DOMS.map(x=>{const n=groupsAll.filter(c=>domOf(c)===x.id).reduce((a,c)=>a+c.items.length,0);
+  return `<a href="#${x.id}" class="dom${x.id===dom?' on':''}"${x.id===dom?' aria-current="page"':''}>${x.ko} <span>${n}</span></a>`}).join('');
+ document.getElementById('domdesc').textContent=d.desc;
+ document.getElementById('cats').innerHTML=groups.length>1?groups.map(c=>`<a href="#${c.id}">${c.ko} <span>${c.items.length}</span></a>`).join(''):'';
+ document.getElementById('cats').hidden=groups.length<2;
+ document.getElementById('grid').innerHTML=groups.map(c=>`<section class="sec" id="${c.id}" aria-labelledby="h-${c.id}"><div class="sec-h"><h2 id="h-${c.id}">${c.ko}</h2><em lang="en">${c.en}</em></div><p>${c.desc}</p><div class="grid">${c.items.map(card).join('')}</div></section>`).join('');
+ if(cat){const el=document.getElementById(cat.id);if(el)el.scrollIntoView()}}
+addEventListener('hashchange',show);show();
 }
 </script>
 </body>
