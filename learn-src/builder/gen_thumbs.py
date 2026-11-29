@@ -17,6 +17,8 @@ HERO = {
     'auth': 'app', 'encryption': 'kp', 'cicd': 'ci', 'urlshort': 'api', 'newsfeed': 'feedc',
     'exposure': 'dial', 'motion': 'car', 'lighting': 'sbox', 'lenses': 'l200', 'focus': 'sensor',
     'sensorsize': 'ff', 'color': 'kbar', 'phonecam': 'bump', 'video': 'cam',
+    'napkin': 'calc', 'storage': 'btree', 'files': 'bucket', 'redundancy': 'hc', 'sagas': 'trip', 'batch': 'strm',
+    'authz': 'pol', 'testing': 'pyr', 'hldlld': 'bp',
 }
 
 ISOLATE = r"""(hero) => {
