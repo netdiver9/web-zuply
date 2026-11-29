@@ -29,6 +29,15 @@ def base(s):
     s = sub1(s, "svg.querySelectorAll('.nd').forEach(n=>n.style.transition='none');apply();", "svg.querySelectorAll('.nd').forEach(n=>n.style.transition='none');apply();drawState();")
     s = sub1(s, "if(y<18)y=p.y+BOT+52;", "if(y<18)y=p.y+BOT+84;")
     s = sub1(s, "mt=S*.86+46,mb=BOT+38", "mt=S*.86+46,mb=BOT+68")
+    # bilingual panel + glossary box
+    s = sub1(s, '<h2 id="ttl"></h2>', '<h2 id="ttl"></h2>\n    <p class="te" id="tte" lang="en"></p>')
+    s = sub1(s, '<p id="txt"></p>', '<p id="txt"></p>\n    <p class="xe" id="txte" lang="en"></p>')
+    s = sub1(s, '<div class="key"><b>핵심</b><p id="key"></p></div>', '<div class="key"><b>핵심 <span lang="en" style="font-weight:600;opacity:.75">Key point</span></b><p id="key"></p><p class="ke" id="keye" lang="en"></p></div>\n    <div class="gls" id="gls"></div>')
+    s = sub1(s, "fill('ttl',st.t);fill('txt',st.x);fill('key',st.k);", "fill('ttl',st.t);fill('txt',st.x);fill('key',st.k);panelExtra(st);")
+    # hover / tap / focus tooltips on diagram items
+    s = sub1(s, '<g class="nd" id="n-${id}">', '<g class="nd" id="n-${id}" tabindex="0" role="img" aria-label="${n.l||n.e}">')
+    s = sub1(s, "const ro=new ResizeObserver(()=>render());ro.observe(svg);", FEAT_JS.replace('__GLOSS__', gloss_json()) + "const ro=new ResizeObserver(()=>render());ro.observe(svg);")
+    s = sub1(s, "/* svg */\n", "/* svg */\n" + FEAT_CSS + "\n")
     # one live note per node: a new note replaces the previous one instead of piling up
     s = sub1(s, "function note(id,text,bad){const p=P(id),g=mk('g',{},gP),inner=mk('g',{class:'nt'+(bad?' bad':'')},g);chip(inner,text);", "const NOTES={};function note(id,text,bad){if(NOTES[id])NOTES[id].remove();const p=P(id),g=mk('g',{},gP),inner=mk('g',{class:'nt'+(bad?' bad':'')},g);chip(inner,text);NOTES[id]=g;")
     s = sub1(s, "/* svg */\n", "/* svg */\n" + STATE_CSS + "\n")
@@ -133,6 +142,46 @@ STATE_CSS = (".ps{animation:psin .45s ease-out}@keyframes psin{from{opacity:0;tr
              ".ps rect{fill:var(--bg);stroke:var(--green);stroke-width:1.5}"
              ".ps text{font:700 12px 'Space Grotesk','IBM Plex Sans KR',sans-serif;fill:var(--green-ink);text-anchor:middle;dominant-baseline:central}"
              ".ps.bad rect{stroke:var(--red)}.ps.bad text{fill:var(--red)}")
+
+# ---- bilingual panel, hover tooltips on diagram items, glossary ----
+GLOSS_PATH = Path(__file__).with_name("glossary.py")
+def gloss_json():
+    if not GLOSS_PATH.exists(): return "{}"
+    g = {}; exec(GLOSS_PATH.read_text(encoding="utf-8"), g)
+    import json
+    return json.dumps(g.get("GLOSSARY", {}), ensure_ascii=False)
+FEAT_CSS = (".te{margin:-4px 0 0;font:600 17px/1.3 'Space Grotesk',sans-serif;color:var(--green-ink)}"
+  ".xe{margin:0;font:15px/1.6 'Space Grotesk',system-ui,sans-serif;color:var(--muted)}"
+  ".ke{margin:6px 0 0!important;font:14px/1.55 'Space Grotesk',system-ui,sans-serif;color:var(--muted)}"
+  ".te:empty,.xe:empty,.ke:empty,.gls:empty{display:none}"
+  ".gl{text-decoration:underline dotted var(--green);text-underline-offset:3px;cursor:help}"
+  ".gls{border:1px solid var(--line);border-radius:16px;padding:12px 16px}"
+  ".gls>b{display:block;color:var(--green-ink);margin-bottom:4px}"
+  ".gls dl{margin:0;display:grid;gap:8px}.gls dt{font-weight:700}.gls dt span{font:600 13px 'Space Grotesk',sans-serif;color:var(--muted);margin-left:6px}"
+  ".gls dd{margin:2px 0 0;font-size:14px;color:var(--muted)}.gls dd i{display:block;font-style:normal;font-family:'Space Grotesk',sans-serif}"
+  ".tip{position:absolute;z-index:6;max-width:290px;background:var(--bg);color:var(--ink);border:1.5px solid var(--ol);border-radius:14px;padding:10px 13px;box-shadow:0 5px 0 var(--ol);font-size:14px;line-height:1.45;pointer-events:none}"
+  ".tip b{font-size:15px}.tip span{margin-left:6px;color:var(--muted);font:600 13px 'Space Grotesk',sans-serif}.tip p{margin:6px 0 0}.tip p.en{color:var(--muted);font-family:'Space Grotesk',sans-serif}"
+  ".tip i{display:block;margin-top:7px;font-style:normal;font:700 13px 'Space Grotesk','IBM Plex Sans KR',sans-serif;color:var(--green-ink)}"
+  ".nd.on{cursor:help}.nd:focus{outline:none}.nd:focus-visible .bd{filter:drop-shadow(0 0 4px var(--green))}")
+FEAT_JS = r"""
+const GLOSS=__GLOSS__;
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function glossTerms(text){const out=[];if(!text)return out;for(const k of Object.keys(GLOSS).sort((a,b)=>b.length-a.length)){if(text.includes(k)&&!out.some(o=>o.includes(k)))out.push(k)}return out}
+function withGloss(text,terms){let h=esc(text);for(const k of terms){const i=h.indexOf(esc(k));if(i<0)continue;const g=GLOSS[k];h=h.slice(0,i)+`<span class="gl" tabindex="0" title="${esc(g[1])}">${esc(k)}</span>`+h.slice(i+esc(k).length)}return h}
+function panelExtra(st){const terms=glossTerms((st.x||'')+' '+(st.k||''));
+ const tx=$('txt');tx.innerHTML=withGloss(st.x||'',glossTerms(st.x||''));
+ $('tte').textContent=st.te||'';$('txte').textContent=st.xe||st.se||'';$('keye').textContent=st.ke||'';
+ $('gls').innerHTML=terms.length?`<b>용어 <span lang="en">Terms</span></b><dl>${terms.map(k=>{const g=GLOSS[k];return `<div><dt>${esc(k)}<span lang="en">${esc(g[0])}</span></dt><dd>${esc(g[1])}<i lang="en">${esc(g[2]||'')}</i></dd></div>`}).join('')}</dl>`:''}
+const tip=document.createElement('div');tip.className='tip';tip.hidden=true;stage.appendChild(tip);
+function showTip(id,cx,cy){const n=NODES[id];if(!n)return;const now=stateOf(STEPS[cur])[id];
+ tip.innerHTML=`<b>${esc(n.l||n.e)}</b><span lang="en">${esc(n.e||'')}</span>${n.d?`<p>${esc(n.d)}</p>`:''}${n.de?`<p class="en" lang="en">${esc(n.de)}</p>`:''}${now&&STEPS[cur].show.includes(id)?`<i>지금 · Now: ${esc(now)}</i>`:''}`;
+ tip.hidden=false;const r=stage.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;let x=cx-r.left+16,y=cy-r.top+16;
+ if(x+w>r.width-8)x=cx-r.left-w-16;if(y+h>r.height-8)y=cy-r.top-h-16;tip.style.left=Math.max(8,x)+'px';tip.style.top=Math.max(8,y)+'px'}
+const onPtr=e=>{const nd=e.target.closest&&e.target.closest('.nd.on');if(nd)showTip(nd.id.slice(2),e.clientX,e.clientY);else tip.hidden=true};
+svg.addEventListener('pointermove',onPtr);svg.addEventListener('pointerdown',onPtr);svg.addEventListener('pointerleave',()=>{tip.hidden=true});
+svg.addEventListener('focusin',e=>{const nd=e.target.closest('.nd');if(!nd)return;const b=nd.getBoundingClientRect();showTip(nd.id.slice(2),b.left+b.width*.6,b.top+b.height*.3)});
+svg.addEventListener('focusout',()=>{tip.hidden=true});
+"""
 
 
 def lesson(s, *, title, h1, lead, aria, note, rtitle, data):
