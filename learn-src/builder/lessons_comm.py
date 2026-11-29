@@ -78,6 +78,7 @@ const MLAB=['지금 일하는 곳','걸리는 시간','큐에 쌓인 일','비�
 """
 
 REALTIME = ICONS + r"""
+const SCALE=0.85;
 const NODES={me:{t:'mon',scr:'chat',l:'내 브라우저',e:'You · browser',tile:'w'},ws1:{t:'srv',chip:'S1',l:'채팅 서버 1',e:'Chat server 1',tile:'g'},friend:{t:'ph',c:'#c9b8ff',l:'친구 폰',e:"Friend's phone",tile:'a'},ws2:{t:'srv',chip:'S2',l:'채팅 서버 2',e:'Chat server 2',tile:'g'},bus:{t:'hub',p:'v',l:'메시지 브로커',e:'Pub/Sub broker',tile:'v'}};
 const LAND={me:[0,.36],ws1:[.42,.36],friend:[1,.36],bus:[.42,1],ws2:[1,1]};
 const PORT={me:[.12,0],friend:[.88,0],ws1:[.5,.5],ws2:[.88,.74],bus:[.12,1]};
@@ -119,8 +120,8 @@ const MLAB=['지금 일하는 곳','늦어지는 정도','방향 · 비용','비
 """
 
 RETRY = ICONS + r"""
+const SCALE=0.85;
 const NODES={app:{t:'mon',scr:'Pay',l:'내 앱',e:'Your app',tile:'w'},users:{t:'ph',c:'#c9b8ff',l:'다른 사용자들',e:'Other shoppers',tile:'a'},api:{t:'srv',chip:'API',l:'주문 서버',e:'Order server',tile:'g'},cb:{t:'brk',l:'서킷 브레이커',e:'Circuit breaker',tile:'a'},clk:{t:'watch',l:'타임아웃',e:'Timeout 2 s',tile:'k'},pay:{t:'srv',chip:'PAY',l:'결제 서비스',e:'Payment service',tile:'v'},db:{t:'db',l:'결제 DB',e:'Payment DB',tile:'b'}};
-const SCALE=.9;
 const LAND={users:[0,0],app:[0,1],api:[.33,.55],clk:[.3,0],cb:[.6,0],pay:[.68,.62],db:[1,.15]};
 const PORT={users:[.12,0],app:[.88,0],api:[.5,.3],clk:[.12,.56],cb:[.88,.48],pay:[.6,.75],db:[.15,1]};
 const ZONES=[];

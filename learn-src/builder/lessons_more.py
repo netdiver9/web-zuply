@@ -73,9 +73,10 @@ const MLAB=['지금 일하는 곳','걸리는 시간','보안','비유'];
 """
 
 VM = r"""
+const SCALE=0.74;
 const NODES={hw:{t:'core',l:'실제 서버',e:'Physical server',tile:'m'},hv:{t:'box',chip:'HV',p:'g',l:'하이퍼바이저',e:'Hypervisor',tile:'g'},vm1:{t:'box',chip:'VM 1',p:'v',l:'VM 1',e:'VM 1 · Linux',tile:'v'},vm2:{t:'box',chip:'VM 2',p:'b',l:'VM 2',e:'VM 2 · Windows',tile:'b'},vm3:{t:'box',chip:'VM 3',p:'a',l:'VM 3',e:'VM 3 · Linux',tile:'a'},hw2:{t:'core',l:'다른 서버',e:'Another server',tile:'m'},ctr:{t:'ctrs',l:'컨테이너',e:'Containers',tile:'w'}};
-const LAND={vm1:[0,0],vm2:[.33,0],vm3:[.66,0],hv:[.33,.5],hw:[.33,1],hw2:[1,1],ctr:[1,.42]};
-const PORT={vm1:[.08,0],vm2:[.5,0],vm3:[.92,0],hv:[.5,.34],hw:[.5,.64],hw2:[.16,1],ctr:[.84,1]};
+const LAND={vm1:[0,0],vm2:[.33,0],vm3:[.66,0],hv:[.33,.44],hw:[.33,1],hw2:[1,1],ctr:[1,.42]};
+const PORT={vm1:[.06,0],vm2:[.5,.14],vm3:[.94,0],hv:[.5,.44],hw:[.5,.72],hw2:[.14,1],ctr:[.86,1]};
 const ZONES=[{ids:['vm1','vm2','vm3','hv','hw'],l:'ONE PHYSICAL SERVER'}];
 const ALL=[['hw','hv'],['hv','vm1'],['hv','vm2'],['hv','vm3'],['hw','hw2'],['hw2','ctr']];
 const act=(...p)=>ALL.map(([x,y])=>[x,y,p.some(([a,b])=>(a===x&&b===y)||(a===y&&b===x))?'':'d']);
@@ -110,8 +111,9 @@ const MLAB=['지금 일하는 곳','걸리는 시간','남는 것','비유'];
 """
 
 CLOUD = r"""
+const SCALE=0.82;
 const NODES={users:{t:'ph',l:'사용자',e:'Users',tile:'a'},lb:{t:'lb',l:'로드밸런서',e:'Load balancer',tile:'g'},s1:{t:'srv',chip:'1',l:'서버 1',e:'Server 1',tile:'w'},s2:{t:'srv',chip:'2',l:'서버 2',e:'Server 2',tile:'w'},s3:{t:'srv',chip:'3',l:'서버 3',e:'Server 3',tile:'w'},db:{t:'db',l:'데이터베이스',e:'Database',tile:'b'}};
-const LAND={users:[0,.5],lb:[.3,.5],s1:[.62,0],s2:[.62,.52],s3:[.62,1],db:[1,.5]};
+const LAND={users:[0,.5],lb:[.28,.5],s1:[.56,0],s2:[.68,.5],s3:[.56,1],db:[1,.5]};
 const PORT={users:[.5,0],lb:[.5,.3],s1:[.1,.64],s2:[.5,.64],s3:[.9,.64],db:[.5,1]};
 const ZONES=[{ids:['lb','s1','s2','s3','db'],l:'CLOUD REGION'}];
 const ALL=[['users','lb'],['lb','s1'],['lb','s2'],['lb','s3'],['s1','db'],['s2','db'],['s3','db']];
@@ -164,8 +166,8 @@ out.update({
 })
 
 NETWORK2 = r"""
+const SCALE=0.7;
 const NODES={phoneA:{t:'ph',l:'내 폰',e:'My phone',tile:'a'},rep:{t:'rep',l:'중계기',e:'Repeater',tile:'w'},btsA:{t:'tw',l:'기지국 A',e:'Base station A',tile:'g'},ctrl:{t:'srv',chip:'MME',l:'제어',e:'Control',tile:'v'},hss:{t:'db',l:'가입자 DB',e:'Subscriber DB',tile:'b'},ims:{t:'srv',chip:'IMS',l:'음성',e:'Voice (IMS)',tile:'a'},gw:{t:'rt',l:'게이트웨이',e:'Gateway',tile:'g'},btsB:{t:'tw',l:'기지국 B',e:'Base station B',tile:'g'},phoneB:{t:'ph',c:'#c9b8ff',l:'상대 폰',e:"Friend's phone",tile:'b'}};
-const SCALE=.8;
 const LAND={phoneA:[0,1],rep:[0,.3],btsA:[.17,.78],ctrl:[.41,0],hss:[.6,0],ims:[.6,.5],gw:[.41,.86],btsB:[.86,.78],phoneB:[1,.3]};
 const PORT={ctrl:[.2,0],hss:[.8,0],gw:[.2,.3],ims:[.8,.3],btsA:[.06,.68],rep:[.42,.86],phoneA:[.06,1],btsB:[.92,.68],phoneB:[.92,1]};
 const ZONES=[{ids:['phoneA','rep','btsA'],l:'ACCESS NETWORK'},{ids:['ctrl','hss','ims','gw'],l:'CORE NETWORK',c:'core'},{ids:['btsB','phoneB'],l:'ACCESS NETWORK'}];

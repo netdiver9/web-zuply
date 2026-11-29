@@ -3,7 +3,7 @@ import re, sys
 from pathlib import Path
 
 ROOT = Path(sys.argv[1])
-TPL = (ROOT / "public/learn/computer/index.html").read_text(encoding="utf-8")
+TPL = (Path(__file__).with_name("template.html")).read_text(encoding="utf-8")  # pristine computer lesson
 
 
 def sub1(s, old, new):
@@ -22,6 +22,16 @@ def base(s):
     # zones (network areas) drawn behind everything
     s = sub1(s, '<g id="gE"></g>', '<g id="gZ"></g><g id="gE"></g>')
     s = sub1(s, '>Hi A</text>', '>${n.scr||\'Hi A\'}</text>')
+    # current-state pills: each step shows where things stand as soon as it is selected
+    s = sub1(s, '<g id="gP"></g>', '<g id="gS"></g><g id="gP"></g>')
+    s = sub1(s, "function apply(){", STATE_JS + "\nfunction apply(){")
+    s = sub1(s, "gP.innerHTML='';apply();panel();", "gP.innerHTML='';apply();drawState();panel();")
+    s = sub1(s, "svg.querySelectorAll('.nd').forEach(n=>n.style.transition='none');apply();", "svg.querySelectorAll('.nd').forEach(n=>n.style.transition='none');apply();drawState();")
+    s = sub1(s, "if(y<18)y=p.y+BOT+52;", "if(y<18)y=p.y+BOT+84;")
+    s = sub1(s, "mt=S*.86+46,mb=BOT+38", "mt=S*.86+46,mb=BOT+68")
+    # one live note per node: a new note replaces the previous one instead of piling up
+    s = sub1(s, "function note(id,text,bad){const p=P(id),g=mk('g',{},gP),inner=mk('g',{class:'nt'+(bad?' bad':'')},g);chip(inner,text);", "const NOTES={};function note(id,text,bad){if(NOTES[id])NOTES[id].remove();const p=P(id),g=mk('g',{},gP),inner=mk('g',{class:'nt'+(bad?' bad':'')},g);chip(inner,text);NOTES[id]=g;")
+    s = sub1(s, "/* svg */\n", "/* svg */\n" + STATE_CSS + "\n")
     s = sub1(s, '+slab(0,T,d,n.tile,1)+dv.g;', '+slab(0,T,d,n.tile,1)+dv.g;const B=n.float?dv.g:b;')
     s = sub1(s, '<g class="bd">${b}</g>', '<g class="bd">${B}</g>')
     s = sub1(s, "st.e.forEach(([a,b,f])=>{const e=edgeEl(a,b);", "st.e.forEach(([a,b,f])=>{if(!st.show.includes(a)||!st.show.includes(b))return;const e=edgeEl(a,b);")
@@ -104,6 +114,25 @@ ZONE_JS = r"""function zoneSVG(){if(!ZONES.length)return '';const pad=Math.max(H
 ZONE_CSS = (".zn rect{fill:color-mix(in srgb,var(--green) 6%,transparent);stroke:color-mix(in srgb,var(--green) 55%,transparent);stroke-width:1.5;stroke-dasharray:7 6}"
             ".zn text{font:700 12px 'Space Grotesk',sans-serif;letter-spacing:.1em;fill:var(--green-ink)}"
             ".zn.core rect{fill:color-mix(in srgb,#7c5cff 7%,transparent);stroke:color-mix(in srgb,#7c5cff 55%,transparent)}.zn.core text{fill:light-dark(#4a3a9c,#c9b8ff)}")
+
+STATE_JS = r"""function stateOf(st){if(st.ps)return st.ps;const m={};const walk=a=>a.forEach(it=>{if(!it||Array.isArray(it))return;if(it.n)m[it.n[0]]=it.n[1];if(it.p)walk(it.p)});walk(st.f||[]);return m}
+function occupied(){const r=[];for(const id in NODES){const el=$('n-'+id);if(!el||!el.classList.contains('on'))continue;const p=P(id);
+  const bd=el.querySelector('.bd');if(bd){const b=bd.getBBox();r.push({x0:p.x+b.x,y0:p.y+b.y,x1:p.x+b.x+b.width,y1:p.y+b.y+b.height})}
+  const lb=el.querySelector('.lblb');if(lb){const x=+lb.getAttribute('x'),y=+lb.getAttribute('y');r.push({x0:p.x+x,y0:p.y+y,x1:p.x+x+(+lb.getAttribute('width')),y1:p.y+y+(+lb.getAttribute('height'))})}}return r}
+function drawState(){const gS=$('gS');if(!gS)return;gS.innerHTML='';const st=STEPS[cur],m=stateOf(st),occ=occupied(),hit=(a,b)=>a.x0<b.x1-2&&b.x0<a.x1-2&&a.y0<b.y1-2&&b.y0<a.y1-2;
+ for(const id in m){const txt=m[id];if(!txt||!NODES[id]||!st.show.includes(id))continue;const p=P(id);
+  const g=mk('g',{class:'ps'+(/erased|down|crash|lost|fail|denied|429|block|reject|dead/i.test(txt)?' bad':'')},gS),t=mk('text',{},g);t.textContent=txt;
+  let w;try{w=t.getComputedTextLength()}catch(_){w=0}w=(w||txt.length*7)+22;const h=22;
+  const el=$('n-'+id),bb=el&&el.querySelector('.bd')?el.querySelector('.bd').getBBox():{x:-HW,y:TOP[id]||-S,width:2*HW,height:S};
+  const cands=[[p.x,p.y+BOT+52],[p.x+bb.x+bb.width+w/2+6,p.y+bb.y+bb.height*.45],[p.x+bb.x-w/2-6,p.y+bb.y+bb.height*.45],[p.x,p.y+bb.y-h/2-6],[p.x+bb.x+bb.width+w/2+6,p.y+BOT+24],[p.x+bb.x-w/2-6,p.y+BOT+24]];
+  let best=null,bestN=1e9;for(const[cx0,cy0]of cands){const cx=clamp(cx0,w/2+4,W-w/2-4),cy=clamp(cy0,h/2+4,H-h/2-4),r={x0:cx-w/2,y0:cy-h/2,x1:cx+w/2,y1:cy+h/2};
+   const n=occ.filter(o=>hit(o,r)).length+(Math.abs(cx-cx0)>w*.3||Math.abs(cy-cy0)>4?.5:0);if(n<bestN){bestN=n;best=[cx,cy,r]}if(n===0)break}
+  g.setAttribute('transform',`translate(${best[0]},${best[1]})`);occ.push(best[2]);
+  g.insertBefore(mk('rect',{x:-w/2,y:-h/2,width:w,height:h,rx:h/2}),t)}}"""
+STATE_CSS = (".ps{animation:psin .45s ease-out}@keyframes psin{from{opacity:0;transform-box:fill-box}}"
+             ".ps rect{fill:var(--bg);stroke:var(--green);stroke-width:1.5}"
+             ".ps text{font:700 12px 'Space Grotesk','IBM Plex Sans KR',sans-serif;fill:var(--green-ink);text-anchor:middle;dominant-baseline:central}"
+             ".ps.bad rect{stroke:var(--red)}.ps.bad text{fill:var(--red)}")
 
 
 def lesson(s, *, title, h1, lead, aria, note, rtitle, data):
@@ -206,6 +235,10 @@ exec((Path(__file__).with_name('lessons_sat.py')).read_text(encoding='utf-8'))
 exec((Path(__file__).with_name('lessons_scale.py')).read_text(encoding='utf-8'))
 exec((Path(__file__).with_name('lessons_data.py')).read_text(encoding='utf-8'))
 exec((Path(__file__).with_name('lessons_comm.py')).read_text(encoding='utf-8'))
+exec((Path(__file__).with_name('lessons_data2.py')).read_text(encoding='utf-8'))
+exec((Path(__file__).with_name('lessons_arch.py')).read_text(encoding='utf-8'))
+exec((Path(__file__).with_name('lessons_ship.py')).read_text(encoding='utf-8'))
+out['computer'] = base(TPL).replace('const NODES=', 'const ZONES=[];\nconst NODES=', 1)
 for name, html in out.items():
     d = ROOT / "public/learn" / name
     d.mkdir(parents=True, exist_ok=True)

@@ -113,6 +113,7 @@ const DEV_EXTRA=(n,s)=>{
    `<path class="mast" d="M0 ${-z1}v${-s*.17}"/>`+LED(0,-z1-s*.19,s*.032,'#ff5a5f');
   return {g,top:-(U+V)*ISO-z1}}
  return null};
+const SCALE=0.85;
 const NODES={user:{t:'mon',scr:'TICKET',l:'사용자',e:'User',tile:'w'},bot:{t:'bot',l:'봇',e:'Bot',tile:'m'},lb:{t:'lb',l:'로드밸런서',e:'Load balancer',tile:'g'},api1:{t:'srv',chip:'API',l:'API 서버 1',e:'API server 1',tile:'v'},api2:{t:'srv',chip:'API',l:'API 서버 2',e:'API server 2',tile:'v'},redis:{t:'bucket',l:'공유 토큰 저장소',e:'Shared buckets',tile:'a'}};
 const LAND={user:[0,.1],bot:[0,.95],lb:[.32,.55],api1:[.64,.05],api2:[.64,1],redis:[1,.55]};
 const PORT={user:[.12,0],bot:[.88,0],lb:[.5,.32],api1:[.12,.66],api2:[.88,.66],redis:[.5,1]};
