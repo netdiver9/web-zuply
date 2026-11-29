@@ -239,6 +239,10 @@ exec((Path(__file__).with_name('lessons_data2.py')).read_text(encoding='utf-8'))
 exec((Path(__file__).with_name('lessons_arch.py')).read_text(encoding='utf-8'))
 exec((Path(__file__).with_name('lessons_ship.py')).read_text(encoding='utf-8'))
 exec((Path(__file__).with_name('lessons_camera.py')).read_text(encoding='utf-8'))
+exec((Path(__file__).with_name('lessons_chat.py')).read_text(encoding='utf-8'))
+exec((Path(__file__).with_name('lessons_cam1.py')).read_text(encoding='utf-8'))
+exec((Path(__file__).with_name('lessons_cam2.py')).read_text(encoding='utf-8'))
+exec((Path(__file__).with_name('lessons_cam3.py')).read_text(encoding='utf-8'))
 out['computer'] = base(TPL).replace('const NODES=', 'const ZONES=[];\nconst NODES=', 1)
 for name, html in out.items():
     d = ROOT / "public/learn" / name

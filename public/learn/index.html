@@ -106,6 +106,15 @@ const TOPICS=[
  {path:'/urlshort',cat:'design',ko:'URL 단축기 설계',en:'Design a URL Shortener',steps:8,lvl:'심화',desc:'숫자 계산부터 base62, 301과 302, 캐시, 샤딩, 클릭 통계까지.',c:'#e2f9ee',d:'#1f8a5b'},
  {path:'/newsfeed',cat:'design',ko:'뉴스 피드 설계',en:'Design a News Feed',steps:8,lvl:'심화',desc:'푸시와 풀, 유명인 문제, 피드 캐시, 순위와 커서로 0.2초 피드 만들기.',c:'#eef5ff',d:'#2f6fd6'},
  {path:'/camera',cat:'cam-basic',ko:'카메라의 원리',en:'How a Camera Works',steps:8,lvl:'입문',desc:'빛이 렌즈와 셔터를 지나 센서에서 숫자가 되고 사진 파일이 되기까지.',c:'#ffe0aa',d:'#e8a33c'},
+ {path:'/exposure',cat:'cam-shoot',ko:'노출 삼각형',en:'The Exposure Triangle',steps:7,lvl:'입문',desc:'조리개·셔터·ISO 세 손잡이로 사진의 밝기를 정하는 법.',c:'#fff4d6',d:'#f5a300'},
+ {path:'/motion',cat:'cam-shoot',ko:'움직임 찍기',en:'Capturing Motion',steps:7,lvl:'중급',desc:'셔터 속도로 움직임을 멈추거나 흐르게 하는 법.',c:'#ffe3e3',d:'#e5484d'},
+ {path:'/lighting',cat:'cam-shoot',ko:'빛과 조명',en:'Light & Flash',steps:7,lvl:'중급',desc:'빛의 방향·크기·거리와 플래시로 인물을 비추는 법.',c:'#fff0dc',d:'#e9845a'},
+ {path:'/lenses',cat:'cam-lens',ko:'렌즈와 초점 거리',en:'Lenses & Focal Length',steps:7,lvl:'입문',desc:'같은 자리에서 렌즈만 바꾸며 화각, 원근, 줌과 단렌즈, 손떨림 보정을 비교.',c:'#d6e8ff',d:'#4a86d8'},
+ {path:'/focus',cat:'cam-lens',ko:'초점과 심도',en:'Focus & Depth of Field',steps:7,lvl:'중급',desc:'카메라가 초점을 찾는 법과 배경 흐림을 정하는 조리개·거리·렌즈.',c:'#d8f3e3',d:'#2f9e63'},
+ {path:'/sensorsize',cat:'cam-lens',ko:'센서 크기와 화소',en:'Sensor Size & Pixels',steps:7,lvl:'중급',desc:'풀프레임과 스마트폰 센서 비교. 화소 크기, 잡음, 크롭 팩터, 다이내믹 레인지.',c:'#ece3ff',d:'#7c5cff'},
+ {path:'/color',cat:'cam-more',ko:'색과 화이트밸런스',en:'Color & White Balance',steps:7,lvl:'입문',desc:'흰 셔츠가 주황색으로 찍히는 이유와 흰색을 되찾는 법.',c:'#fff1e0',d:'#c2661a'},
+ {path:'/phonecam',cat:'cam-more',ko:'스마트폰 카메라',en:'Smartphone Cameras',steps:7,lvl:'중급',desc:'렌즈 세 개, 픽셀 비닝, HDR, 야간 모드, 인물 모드까지 폰이 사진을 계산하는 법.',c:'#efeaff',d:'#5b46b8'},
+ {path:'/video',cat:'cam-more',ko:'동영상의 원리',en:'How Video Works',steps:7,lvl:'중급',desc:'프레임과 셔터, 코덱과 비트레이트, 손떨림 보정, 스트리밍까지.',c:'#e3f0ff',d:'#2a62b0'},
  {path:'/chat',cat:'design',ko:'채팅 시스템 설계',en:'Designing a Chat System',steps:7,lvl:'심화',desc:'메시지가 사라지지 않고 순서대로 한 번만 도착하게.',c:'#8fdbb5',d:'#5ec393'}];
 // 분류 (화면에 나오는 순서)
 // 최상위 분야 (탭). 새 분야는 여기에 한 줄 추가
@@ -123,7 +132,10 @@ const CATS=[
  {id:'sec',ko:'보안 · 배포',en:'Security & Shipping',desc:'사용자를 확인하고, 데이터를 지키고, 안전하게 배포하는 법.'},
  {id:'design',ko:'설계 실전',en:'Whole Systems',desc:'배운 블록을 모아 실제 서비스를 처음부터 설계해 보기.'},
  {id:'mobile',ko:'스마트폰 · 전화 · 위성',en:'Mobile & Satellite',desc:'손안의 기기, 통신사 망, 하늘의 위성이 하는 일.'},
- {id:'cam-basic',dom:'camera',ko:'카메라의 원리',en:'How Cameras Work',desc:'렌즈, 조리개, 셔터, 센서가 함께 사진 한 장을 만드는 과정.'}];
+ {id:'cam-basic',dom:'camera',ko:'카메라의 원리',en:'How Cameras Work',desc:'렌즈, 조리개, 셔터, 센서가 함께 사진 한 장을 만드는 과정.'},
+ {id:'cam-shoot',dom:'camera',ko:'촬영 기초',en:'Shooting Basics',desc:'밝기, 움직임, 빛. 설정 하나를 바꾸면 사진이 어떻게 달라지는지.'},
+ {id:'cam-lens',dom:'camera',ko:'렌즈와 센서',en:'Lenses & Sensors',desc:'보이는 범위, 초점과 배경 흐림, 센서 크기가 사진에 주는 차이.'},
+ {id:'cam-more',dom:'camera',ko:'색 · 스마트폰 · 영상',en:'Color, Phones & Video',desc:'흰색을 희게, 폰이 사진을 계산하는 법, 움직이는 영상까지.'}];
 const tile=(c,d)=>`<svg viewBox="-75 -70 150 130" aria-hidden="true"><ellipse cx="0" cy="44" rx="58" ry="14" fill="rgba(10,50,30,.12)"/><path d="M-60 0V18L0 52L60 18V0Z" fill="${d}" stroke="#1b2a22" stroke-width="2" stroke-linejoin="round"/><path d="M0 -34L60 0L0 34L-60 0Z" fill="${c}" stroke="#1b2a22" stroke-width="2" stroke-linejoin="round"/><path d="M0 -8L26 -23V-55L0 -40L-26 -55V-23Z" fill="#f6f8fa" stroke="#1b2a22" stroke-width="2" stroke-linejoin="round"/><path d="M0 -40V-8M-26 -55L0 -70L26 -55" fill="none" stroke="#1b2a22" stroke-width="2" stroke-linejoin="round"/><path d="M-26 -55L0 -70L26 -55L0 -40Z" fill="#ffffff" stroke="#1b2a22" stroke-width="2" stroke-linejoin="round"/></svg>`;
 const card=t=>{
  const inner=`<div class="pic">${tile(t.c,t.d)}</div><div class="body"><small>${t.lvl}${t.steps?` · ${t.steps}단계`:''}</small><h2>${t.ko}</h2><em lang="en">${t.en}</em><p>${t.desc}</p>${t.soon?'<span class="tag">준비 중</span>':''}</div>`;
