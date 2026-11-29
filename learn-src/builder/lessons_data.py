@@ -186,8 +186,8 @@ const MLAB=['지금 일하는 곳','걸리는 시간','데이터 상태','비유
 """
 
 SHARDING = r"""
+const SCALE=0.85;
 const NODES={app:{t:'srv',chip:'APP',l:'앱 서버',e:'App server',tile:'g'},router:{t:'ring',l:'샤드 라우터',e:'Shard router',tile:'m'},A:{t:'cyl',p:'b',chip:'A',l:'샤드 A',e:'Shard A',tile:'b'},B:{t:'cyl',p:'g',chip:'B',l:'샤드 B',e:'Shard B',tile:'g'},C:{t:'cyl',p:'v',chip:'C',l:'샤드 C',e:'Shard C',tile:'v'},D:{t:'cyl',p:'a',chip:'D',l:'샤드 D',e:'Shard D',tile:'a'}};
-const SCALE=.9;
 const LAND={app:[0,.5],router:[.36,.5],A:[.78,0],B:[1,.4],C:[1,1],D:[.52,1]};
 const PORT={app:[.5,0],router:[.5,.4],A:[0,.74],B:[.28,1],C:[.72,1],D:[1,.74]};
 const ZONES=[];

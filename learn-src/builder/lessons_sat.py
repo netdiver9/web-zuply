@@ -1,6 +1,6 @@
 SAT = r"""
 const NODES={laptop:{t:'mon',scr:'Wi-Fi',l:'노트북',e:'Your laptop',tile:'w'},dish:{t:'dish',l:'위성 단말',e:'Dish (terminal)',tile:'a'},sat1:{t:'sat',float:1,l:'위성 A',e:'Satellite A',tile:'v'},sat2:{t:'sat',float:1,l:'위성 B',e:'Satellite B',tile:'v'},gs:{t:'gs',l:'지상국',e:'Ground station',tile:'g'},net:{t:'srv',chip:'NET',l:'인터넷',e:'Internet',tile:'b'}};
-const LAND={laptop:[0,1],dish:[.2,.82],sat1:[.36,0],sat2:[.66,0],gs:[.74,.86],net:[1,.86]};
+const LAND={laptop:[0,.98],dish:[.24,.5],sat1:[.36,0],sat2:[.66,0],gs:[.74,.86],net:[1,.86]};
 const PORT={sat1:[.18,0],sat2:[.82,0],dish:[.16,.58],gs:[.84,.6],laptop:[.2,1],net:[.82,1]};
 const ZONES=[{ids:['sat1','sat2'],l:'LOW EARTH ORBIT',c:'core'}];
 const ALL=[['laptop','dish'],['dish','sat1'],['sat1','sat2'],['sat1','gs'],['sat2','gs'],['gs','net']];

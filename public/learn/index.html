@@ -81,17 +81,32 @@ const TOPICS=[
  {path:'/queue',cat:'comm',ko:'메시지 큐',en:'How Message Queues Work',steps:7,lvl:'중급',desc:'오래 걸리는 일은 줄 세워 두고 나중에 처리한다.',c:'#ece6ff',d:'#7c5cff'},
  {path:'/realtime',cat:'comm',ko:'실시간 통신',en:'Real-time Updates',steps:7,lvl:'중급',desc:'폴링부터 웹소켓까지, 새 메시지가 바로 뜨는 원리.',c:'#e3f0ff',d:'#3c82e0'},
  {path:'/retry',cat:'comm',ko:'타임아웃과 재시도',en:'Timeouts and Retries',steps:7,lvl:'심화',desc:'실패가 번지지 않게 막는 타임아웃·백오프·서킷 브레이커.',c:'#fff1d6',d:'#e09a1a'},
- {path:'/auth',cat:'comm',ko:'로그인과 인증',en:'Login and Authentication',steps:7,lvl:'입문',desc:'비밀번호 해시부터 구글 로그인, 2단계 인증까지.',c:'#e2f7ec',d:'#22a06b'},
+ {path:'/auth',cat:'sec',ko:'로그인과 인증',en:'Login and Authentication',steps:7,lvl:'입문',desc:'비밀번호 해시부터 구글 로그인, 2단계 인증까지.',c:'#e2f7ec',d:'#22a06b'},
  {path:'/satellite',cat:'mobile',ko:'위성 통신의 원리',en:'How Satellite Internet Works',steps:6,lvl:'중급',desc:'케이블이 없는 곳에서 하늘을 거쳐 가는 인터넷. 저궤도 위성과 지상국.',c:'#d3e5fd',d:'#2f6fd6'},
- {path:'/chat',cat:'basic',ko:'채팅 시스템 설계',en:'Designing a Chat System',steps:7,lvl:'심화',desc:'메시지가 사라지지 않고 순서대로 한 번만 도착하게.',c:'#8fdbb5',d:'#5ec393'}];
+ {path:'/uniqueids',cat:'data',ko:'고유 ID 만들기',en:'Unique IDs at Scale',steps:7,lvl:'중급',desc:'서버가 여러 대여도 겹치지 않는 번호. 자동 증가, UUID, 티켓 서버, 스노플레이크.',c:'#dcd2fc',d:'#bfb0f3'},
+ {path:'/cap',cat:'data',ko:'CAP과 일관성',en:'CAP & Consistency',steps:7,lvl:'중급',desc:'연결이 끊기면 거절할까, 옛 값이라도 답할까. 분할, 최종적 일관성, 정족수.',c:'#d3e5fd',d:'#a9c8f3'},
+ {path:'/transactions',cat:'data',ko:'트랜잭션과 격리 수준',en:'Transactions & Isolation',steps:7,lvl:'중급',desc:'계좌 이체에서 돈이 사라지지 않게. COMMIT, 롤백, 격리 수준, 잠금, 교착 상태.',c:'#ffd9c2',d:'#f5ae85'},
+ {path:'/consensus',cat:'data',ko:'합의와 리더 선출',en:'Consensus & Leader Election',steps:7,lvl:'심화',desc:'서버 다섯 대가 한 목소리를 내는 법. Raft의 임기, 투표, 과반수 확정.',c:'#c8f0dc',d:'#8fdbb5'},
+ {path:'/apis',cat:'arch',ko:'REST, RPC, GraphQL',en:'REST, RPC & GraphQL',steps:7,lvl:'입문',desc:'GET /orders/42부터 gRPC, GraphQL까지. API를 고르는 기준.',c:'#fde2f1',d:'#d6409f'},
+ {path:'/pubsub',cat:'arch',ko:'Pub/Sub과 이벤트',en:'Pub/Sub & Events',steps:7,lvl:'중급',desc:'이벤트 하나를 여러 서비스가 듣는다. 토픽, 파티션, 오프셋과 재처리.',c:'#ffe8cc',d:'#f08c00'},
+ {path:'/microservices',cat:'arch',ko:'모놀리스와 마이크로서비스',en:'Monolith vs Microservices',steps:7,lvl:'중급',desc:'한 덩어리 앱을 나누면 얻는 것과 치르는 것. 게이트웨이와 서비스 디스커버리.',c:'#d6f0e2',d:'#3faf7a'},
+ {path:'/observability',cat:'arch',ko:'관측성: 로그·메트릭·트레이스',en:'Observability',steps:7,lvl:'심화',desc:'로그·메트릭·트레이스로 느려진 결제의 범인을 찾는다.',c:'#d9e8ff',d:'#3c82e0'},
+ {path:'/encryption',cat:'sec',ko:'암호화와 비밀 관리',en:'Encryption & Secrets',steps:7,lvl:'중급',desc:'대칭 키와 공개 키, TLS, 해시, 저장 시 암호화, 비밀 저장소.',c:'#fff3dc',d:'#b7862a'},
+ {path:'/cicd',cat:'sec',ko:'CI/CD와 배포',en:'CI/CD & Deployments',steps:7,lvl:'중급',desc:'git push부터 운영까지. 자동 테스트, 블루-그린, 카나리, 자동 롤백.',c:'#f0ebff',d:'#6a4fd6'},
+ {path:'/urlshort',cat:'design',ko:'URL 단축기 설계',en:'Design a URL Shortener',steps:8,lvl:'심화',desc:'숫자 계산부터 base62, 301과 302, 캐시, 샤딩, 클릭 통계까지.',c:'#e2f9ee',d:'#1f8a5b'},
+ {path:'/newsfeed',cat:'design',ko:'뉴스 피드 설계',en:'Design a News Feed',steps:8,lvl:'심화',desc:'푸시와 풀, 유명인 문제, 피드 캐시, 순위와 커서로 0.2초 피드 만들기.',c:'#eef5ff',d:'#2f6fd6'},
+ {path:'/chat',cat:'design',ko:'채팅 시스템 설계',en:'Designing a Chat System',steps:7,lvl:'심화',desc:'메시지가 사라지지 않고 순서대로 한 번만 도착하게.',c:'#8fdbb5',d:'#5ec393'}];
 // 분류 (화면에 나오는 순서)
 const CATS=[
  {id:'basic',ko:'기본',en:'Basics',desc:'컴퓨터와 서버, 웹이 움직이는 기본 원리.'},
  {id:'virt',ko:'가상화',en:'Virtualization',desc:'컴퓨터를 나눠 쓰고 빌려 쓰는 법. 가상 머신과 클라우드.'},
  {id:'net',ko:'네트워크',en:'Network',desc:'데이터가 인터넷을 건너는 법. 연결, 주소, 길 찾기.'},
  {id:'scale',ko:'확장 · 성능',en:'Scaling',desc:'사람이 몰려도 빠르게. 지연, 확장, 캐시, 요청 제한.'},
- {id:'data',ko:'데이터',en:'Data & Storage',desc:'데이터를 빨리 찾고, 안전하게 나누고, 여러 곳에 복사하는 법.'},
- {id:'comm',ko:'통신 · 신뢰성 · 보안',en:'Communication & Reliability',desc:'서버끼리 주고받고, 실패를 견디고, 사용자를 확인하는 법.'},
+ {id:'data',ko:'데이터',en:'Data & Storage',desc:'데이터를 찾고, 나누고, 복사하고, 틀리지 않게 지키는 법.'},
+ {id:'comm',ko:'통신 · 신뢰성',en:'Communication & Reliability',desc:'서버끼리 주고받고, 실패를 견디는 법.'},
+ {id:'arch',ko:'아키텍처',en:'Architecture',desc:'서비스를 어떻게 나누고 잇고 지켜볼까. API, 이벤트, 마이크로서비스, 관측성.'},
+ {id:'sec',ko:'보안 · 배포',en:'Security & Shipping',desc:'사용자를 확인하고, 데이터를 지키고, 안전하게 배포하는 법.'},
+ {id:'design',ko:'설계 실전',en:'Whole Systems',desc:'배운 블록을 모아 실제 서비스를 처음부터 설계해 보기.'},
  {id:'mobile',ko:'스마트폰 · 전화 · 위성',en:'Mobile & Satellite',desc:'손안의 기기, 통신사 망, 하늘의 위성이 하는 일.'}];
 const tile=(c,d)=>`<svg viewBox="-75 -70 150 130" aria-hidden="true"><ellipse cx="0" cy="44" rx="58" ry="14" fill="rgba(10,50,30,.12)"/><path d="M-60 0V18L0 52L60 18V0Z" fill="${d}" stroke="#1b2a22" stroke-width="2" stroke-linejoin="round"/><path d="M0 -34L60 0L0 34L-60 0Z" fill="${c}" stroke="#1b2a22" stroke-width="2" stroke-linejoin="round"/><path d="M0 -8L26 -23V-55L0 -40L-26 -55V-23Z" fill="#f6f8fa" stroke="#1b2a22" stroke-width="2" stroke-linejoin="round"/><path d="M0 -40V-8M-26 -55L0 -70L26 -55" fill="none" stroke="#1b2a22" stroke-width="2" stroke-linejoin="round"/><path d="M-26 -55L0 -70L26 -55L0 -40Z" fill="#ffffff" stroke="#1b2a22" stroke-width="2" stroke-linejoin="round"/></svg>`;
 const card=t=>{
