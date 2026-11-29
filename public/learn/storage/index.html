@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </head>
 <body>
 <header class="band top">
-  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.hostname.startsWith('learn.')?'/':'/learn'</script>
+  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.pathname.startsWith('/learn')?'/learn':'/'</script>
     <h1>데이터베이스는 디스크에 어떻게 적을까</h1>
     <p>배달 앱의 주문 42번이 디스크에 어떻게 저장되는지 따라갑니다. 페이지, B-트리, 제자리 수정, WAL, LSM 트리, 컴팩션, 증폭을 7단계로 살펴보세요.</p>
   </div>

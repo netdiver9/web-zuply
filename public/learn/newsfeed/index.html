@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </head>
 <body>
 <header class="band top">
-  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.hostname.startsWith('learn.')?'/':'/learn'</script>
+  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.pathname.startsWith('/learn')?'/learn':'/'</script>
     <h1>피드는 어떻게 0.2초 만에 뜰까</h1>
     <p>팔로우한 사람들의 새 글이 한 화면에 모이기까지. 푸시와 풀, 유명인 문제, 피드 캐시, 순위와 커서, CDN을 8단계로 따라가 보세요.</p>
   </div>

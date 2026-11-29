@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </head>
 <body>
 <header class="band top">
-  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.hostname.startsWith('learn.')?'/':'/learn'</script>
+  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.pathname.startsWith('/learn')?'/learn':'/'</script>
     <h1>동영상은 어떻게 찍고 저장하고 보낼까</h1>
     <p>공을 차는 하준이를 1분 동안 찍어 할머니께 보내기까지. 프레임, 셔터, 해상도, 코덱, 비트레이트, 손떨림 보정, 스트리밍을 7단계로 따라가 보세요.</p>
   </div>

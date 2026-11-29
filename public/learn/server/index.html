@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </head>
 <body>
 <header class="band top">
-  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.hostname.startsWith('learn.')?'/':'/learn'</script>
+  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.pathname.startsWith('/learn')?'/learn':'/'</script>
     <h1>서버와 클라이언트는 어떻게 대화할까</h1>
     <p>앱을 열면 멀리 있는 서버가 대답합니다. 요청과 응답, API, 동시 접속까지 6단계로 따라가 보세요.</p>
   </div>

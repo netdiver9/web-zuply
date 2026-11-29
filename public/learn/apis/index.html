@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </head>
 <body>
 <header class="band top">
-  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.hostname.startsWith('learn.')?'/':'/learn'</script>
+  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.pathname.startsWith('/learn')?'/learn':'/'</script>
     <h1>프로그램은 서로 어떻게 대화할까</h1>
     <p>앱과 서버, 서버와 서버는 API라는 약속으로 대화합니다. REST의 주소와 동사, 상태 코드, gRPC, GraphQL, 버전 관리를 7단계로 따라가 보세요.</p>
   </div>

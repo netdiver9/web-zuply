@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </head>
 <body>
 <header class="band top">
-  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.hostname.startsWith('learn.')?'/':'/learn'</script>
+  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.pathname.startsWith('/learn')?'/learn':'/'</script>
     <h1>움직임을 멈출까, 흐르게 할까</h1>
     <p>셔터가 열린 시간만큼 움직임이 사진에 남습니다. 달리는 자동차 한 대로 순간 포착, 일부러 흐르게, 손떨림, 패닝, 롤링 셔터, 플래시를 7단계로 따라가 보세요.</p>
   </div>

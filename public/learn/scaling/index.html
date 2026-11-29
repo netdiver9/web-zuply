@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </head>
 <body>
 <header class="band top">
-  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.hostname.startsWith('learn.')?'/':'/learn'</script>
+  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.pathname.startsWith('/learn')?'/learn':'/'</script>
     <h1>서버를 키울까, 늘릴까</h1>
     <p>점심시간에 주문이 몰리면 서버를 더 크게 바꾸거나 더 많이 둡니다. 배달 앱을 예로 두 방법의 차이와 한계, 무상태 서버까지 7단계로 따라가 보세요.</p>
   </div>
@@ -218,7 +218,7 @@ const DEV_EXTRA=(n,s)=>{if(n.t==='bigsrv'){const U=s*.3,V=s*.36,Z=s*.8;let rf=''
 const NODES={users:{t:'ph',d:'배달 앱을 쓰는 사람들입니다. 점심시간에 요청이 몰립니다.',de:'People using the delivery app. Their requests pile up at lunchtime.',l:'사용자',e:'Users',tile:'a'},lb:{t:'lb',d:'하나의 주소로 요청을 받아 여러 서버에 나눠 주는 장치입니다.',de:'Takes requests at one address and spreads them across servers.',l:'로드밸런서',e:'Load balancer',tile:'g'},s1:{t:'srv',d:'처음부터 일하던 서버 한 대입니다.',de:'The single server the app started with.',chip:'1',l:'서버 1',e:'Server 1',tile:'w'},big:{t:'bigsrv',d:'CPU 32개짜리 큰 서버입니다. 수직 확장의 결과입니다.',de:'A big 32-CPU server, the result of scaling up.',chip:'XL',l:'큰 서버',e:'Big server (32 CPU)',tile:'w'},s2:{t:'srv',d:'수평 확장으로 더한 두 번째 서버입니다.',de:'A second server added by scaling out.',chip:'2',l:'서버 2',e:'Server 2',tile:'w'},s3:{t:'srv',d:'수평 확장으로 더한 세 번째 서버입니다.',de:'A third server added by scaling out.',chip:'3',l:'서버 3',e:'Server 3',tile:'w'},store:{t:'db',d:'세션과 장바구니처럼 모든 서버가 함께 보는 데이터를 둡니다.',de:'Holds data every server shares, like sessions and carts.',l:'공유 저장소',e:'Shared DB',tile:'b'}};
 const SCALE=.85;
 const LAND={users:[0,.5],lb:[.28,.5],s1:[.56,0],big:[.56,0],s2:[.72,.5],s3:[.56,1],store:[1,.5]};
-const PORT={users:[.5,0],lb:[.5,.3],s1:[.1,.64],big:[.1,.64],s2:[.5,.64],s3:[.9,.64],store:[.5,1]};
+const PORT={users:[.5,0],lb:[.5,.3],s1:[.14,.64],big:[.16,.64],s2:[.5,.64],s3:[.9,.64],store:[.5,1]};
 const ZONES=[];
 const ALL=[['users','s1'],['users','big'],['users','lb'],['lb','s1'],['lb','s2'],['lb','s3'],['s1','store'],['big','store'],['s2','store'],['s3','store']];
 const act=(...p)=>ALL.map(([x,y])=>[x,y,p.some(([a,b])=>(a===x&&b===y)||(a===y&&b===x))?'':'d']);

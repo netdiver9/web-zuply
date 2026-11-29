@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </head>
 <body>
 <header class="band top">
-  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.hostname.startsWith('learn.')?'/':'/learn'</script>
+  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.pathname.startsWith('/learn')?'/learn':'/'</script>
     <h1>새 메시지는 어떻게 바로 뜰까</h1>
     <p>채팅 메시지와 경기 점수는 새로고침 없이 바로 바뀝니다. 폴링, 롱 폴링, 웹소켓, SSE와 연결 100만 개를 버티는 법을 7단계로 따라가 보세요.</p>
   </div>
@@ -245,7 +245,7 @@ const DEV_EXTRA=(n,s)=>{let g='',top;const PAL=p=>[`url(#t-${p})`,`var(--${p}3)`
 
 const SCALE=0.85;
 const NODES={me:{t:'mon',d:'채팅 화면을 띄운 내 브라우저입니다.',de:'Your browser with the chat screen open.',scr:'chat',l:'내 브라우저',e:'You · browser',tile:'w'},ws1:{t:'srv',d:'내 연결을 맡아 메시지를 밀어 주는 채팅 서버입니다.',de:'The chat server holding your connection and pushing messages to it.',chip:'S1',l:'채팅 서버 1',e:'Chat server 1',tile:'g'},friend:{t:'ph',d:'메시지를 보내는 친구의 휴대폰입니다.',de:'Your friend’s phone, sending a message.',c:'#c9b8ff',l:'친구 폰',e:"Friend's phone",tile:'a'},ws2:{t:'srv',d:'친구의 연결을 맡은 또 다른 채팅 서버입니다.',de:'Another chat server holding your friend’s connection.',chip:'S2',l:'채팅 서버 2',e:'Chat server 2',tile:'g'},bus:{t:'hub',d:'서버끼리 대화방 소식을 발행하고 구독하는 중계소입니다.',de:'A relay where servers publish and subscribe to chat room news.',p:'v',l:'메시지 브로커',e:'Pub/Sub broker',tile:'v'}};
-const LAND={me:[0,.36],ws1:[.42,.36],friend:[1,.36],bus:[.42,1],ws2:[1,1]};
+const LAND={me:[0,.3],ws1:[.42,.3],friend:[1,.22],bus:[.42,1],ws2:[1,1]};
 const PORT={me:[.12,0],friend:[.88,0],ws1:[.5,.5],ws2:[.88,.74],bus:[.12,1]};
 const ZONES=[];
 const ALL=[['me','ws1'],['friend','ws1'],['ws1','bus'],['friend','ws2'],['ws2','bus']];

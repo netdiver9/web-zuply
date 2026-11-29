@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </head>
 <body>
 <header class="band top">
-  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.hostname.startsWith('learn.')?'/':'/learn'</script>
+  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.pathname.startsWith('/learn')?'/learn':'/'</script>
     <h1>한 번 알리면 모두가 듣는다</h1>
     <p>주문 하나가 들어오면 메일, 포인트, 분석 서비스가 함께 움직입니다. 토픽과 구독, 큐와의 차이, 파티션 순서, 오프셋과 재처리를 7단계로 따라가 보세요.</p>
   </div>
@@ -276,7 +276,7 @@ const DEV_EXTRA=(n,s)=>{let g='',top;const f1=v=>v.toFixed(1),T=(u,v)=>`translat
 
 const SCALE=.85;
 const NODES={user:{t:'ph',l:'손님',e:'Shopper',tile:'a',d:'주문을 넣는 손님으로, 뒤쪽 처리를 기다리지 않고 바로 완료 화면을 본다.',de:'The shopper who places an order and sees it confirmed without waiting for the rest.'},shop:{t:'srv',chip:'ORD',l:'주문 서비스 (발행자)',e:'Order service',tile:'g',d:'주문을 저장하고 OrderPlaced 이벤트를 토픽에 발행하는 서비스다.',de:'The service that saves orders and publishes OrderPlaced events to the topic.'},topic:{t:'topic',l:'토픽: orders',e:'Topic · orders',tile:'v',d:'이벤트를 받아 보관하고, 구독 그룹마다 한 부씩 나눠 주는 게시판이다.',de:'A board that stores events and gives each subscriber group its own copy.'},email:{t:'srv',chip:'MAIL',l:'메일 서비스',e:'Email service',tile:'w',d:'주문 이벤트를 구독해 확인 메일을 보내는 서비스다.',de:'A service that subscribes to orders and sends confirmation emails.'},points:{t:'srv',chip:'PTS',l:'포인트 서비스',e:'Points service',tile:'w',d:'주문 이벤트를 구독해 포인트를 적립하는 서비스로, 이 레슨에서 잠시 멈춘다.',de:'A service that adds reward points per order; in this lesson it goes down for a while.'},stats:{t:'srv',chip:'BI',l:'분석 서비스',e:'Analytics',tile:'w',d:'주문 이벤트로 매출을 집계하고, 오프셋을 되감아 다시 계산하기도 한다.',de:'Adds up sales from order events, and can rewind its offset to recalculate.'},fraud:{t:'srv',chip:'FRD',l:'사기 탐지 (새로 추가)',e:'Fraud check · new',tile:'a',d:'나중에 새로 붙은 구독자로, 수상한 주문을 찾아낸다.',de:'A subscriber added later that looks for suspicious orders.'}};
-const LAND={user:[0,.55],shop:[.22,.55],topic:[.48,.55],email:[.8,0],points:[1,.5],stats:[.8,1],fraud:[.48,1]};
+const LAND={user:[0,.45],shop:[.22,.45],topic:[.48,.42],email:[.8,0],points:[1,.5],stats:[.8,1],fraud:[.48,1]};
 const PORT={user:[.12,0],shop:[.85,0],topic:[.4,.36],fraud:[.88,.58],email:[.12,.8],points:[.5,1],stats:[.88,.86]};
 const ZONES=[];
 const ALL=[['user','shop'],['shop','topic'],['topic','email'],['topic','points'],['topic','stats'],['topic','fraud']];

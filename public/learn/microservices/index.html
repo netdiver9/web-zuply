@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </head>
 <body>
 <header class="band top">
-  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.hostname.startsWith('learn.')?'/':'/learn'</script>
+  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.pathname.startsWith('/learn')?'/learn':'/'</script>
     <h1>앱을 나누면 무엇이 달라질까</h1>
     <p>한 덩어리 앱은 단순하지만 커지면 무거워집니다. 서비스 나누기, API 게이트웨이, 서비스 디스커버리, 따로 배포하기와 그 대가를 7단계로 따라가 보세요.</p>
   </div>

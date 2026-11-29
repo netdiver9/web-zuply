@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </head>
 <body>
 <header class="band top">
-  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.hostname.startsWith('learn.')?'/':'/learn'</script>
+  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.pathname.startsWith('/learn')?'/learn':'/'</script>
     <h1>하늘을 거쳐 가는 인터넷</h1>
     <p>케이블과 기지국이 없는 곳에서는 위성이 길이 됩니다. 접시 안테나, 저궤도 위성, 레이저 링크, 지상국을 6단계로 따라가 보세요.</p>
   </div>

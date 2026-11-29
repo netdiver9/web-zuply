@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </head>
 <body>
 <header class="band top">
-  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.hostname.startsWith('learn.')?'/':'/learn'</script>
+  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.pathname.startsWith('/learn')?'/learn':'/'</script>
     <h1>모아서 한꺼번에, 아니면 오는 즉시</h1>
     <p>쇼핑몰의 판매 기록으로 밤의 매출 보고서(배치)와 실시간 현황판(스트림)을 만들어 봅니다. 맵·셔플·리듀스, 윈도우, 늦게 온 이벤트를 7단계로 따라가 보세요.</p>
   </div>

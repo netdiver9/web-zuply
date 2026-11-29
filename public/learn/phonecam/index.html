@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </head>
 <body>
 <header class="band top">
-  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.hostname.startsWith('learn.')?'/':'/learn'</script>
+  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.pathname.startsWith('/learn')?'/learn':'/'</script>
     <h1>작은 폰은 어떻게 좋은 사진을 찍을까</h1>
     <p>저녁 공원에서 친구 민호를 찍으며, 렌즈 세 개와 작은 센서, 그리고 1초 안에 끝나는 계산을 7단계로 따라가 보세요.</p>
   </div>

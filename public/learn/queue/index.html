@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </head>
 <body>
 <header class="band top">
-  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.hostname.startsWith('learn.')?'/':'/learn'</script>
+  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.pathname.startsWith('/learn')?'/learn':'/'</script>
     <h1>일을 줄 세워 두면 생기는 일</h1>
     <p>오래 걸리는 일은 큐에 넣어 두고 나중에 처리합니다. 생산자와 소비자, ACK, 트래픽 폭주, 재배달과 데드레터 큐를 7단계로 따라가 보세요.</p>
   </div>
@@ -244,7 +244,7 @@ const DEV_EXTRA=(n,s)=>{let g='',top;const PAL=p=>[`url(#t-${p})`,`var(--${p}3)`
  return {g,top}};
 
 const NODES={user:{t:'ph',d:'주문 버튼을 누르는 쇼핑몰 손님입니다.',de:'The shopper who presses the order button.',l:'사용자',e:'Shopper',tile:'a'},web:{t:'srv',d:'주문을 저장하고 할 일 메시지를 큐에 넣는 생산자입니다.',de:'The producer: it saves the order and puts a to-do message in the queue.',chip:'WEB',l:'웹 서버 (생산자)',e:'Web server · producer',tile:'g'},q:{t:'tray',d:'할 일 메시지를 순서대로 잠시 보관하는 줄입니다.',de:'A line that holds to-do messages in order for a while.',p:'v',l:'메시지 큐',e:'Message queue',tile:'v'},w1:{t:'srv',d:'큐에서 메시지를 꺼내 메일을 보내고 ACK를 알리는 작업자입니다.',de:'A worker that takes a message, sends the email, then replies ACK.',chip:'W1',l:'작업자 1 (소비자)',e:'Worker 1 · consumer',tile:'w'},w2:{t:'srv',d:'함께 일을 나눠 맡는 두 번째 작업자입니다.',de:'A second worker that shares the work.',chip:'W2',l:'작업자 2 (소비자)',e:'Worker 2 · consumer',tile:'w'},dlq:{t:'tray',d:'계속 실패한 메시지를 따로 모아 두는 줄입니다.',de:'A separate line that collects messages that keep failing.',p:'m',bad:1,l:'데드레터 큐',e:'Dead-letter queue',tile:'m'}};
-const LAND={user:[0,.38],web:[.28,.38],q:[.56,.38],w1:[1,0],w2:[1,.86],dlq:[.56,1]};
+const LAND={user:[0,.32],web:[.28,.32],q:[.56,.3],w1:[1,0],w2:[1,.86],dlq:[.3,1]};
 const PORT={user:[.12,0],web:[.88,0],q:[.5,.36],w1:[.12,.68],w2:[.88,.68],dlq:[.5,1]};
 const ZONES=[];
 const ALL=[['user','web'],['web','q'],['q','w1'],['q','w2'],['q','dlq']];
