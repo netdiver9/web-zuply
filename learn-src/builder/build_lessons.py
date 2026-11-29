@@ -35,8 +35,8 @@ def base(s):
     s = sub1(s, '<div class="key"><b>핵심</b><p id="key"></p></div>', '<div class="key"><b>핵심 <span lang="en" style="font-weight:600;opacity:.75">Key point</span></b><p id="key"></p><p class="ke" id="keye" lang="en"></p></div>\n    <div class="gls" id="gls"></div>')
     s = sub1(s, "fill('ttl',st.t);fill('txt',st.x);fill('key',st.k);", "fill('ttl',st.t);fill('txt',st.x);fill('key',st.k);panelExtra(st);")
     # hover / tap / focus tooltips on diagram items
-    s = sub1(s, '<g class="nd" id="n-${id}">', '<g class="nd" id="n-${id}" tabindex="0" role="img" aria-label="${n.l||n.e}">')
-    s = sub1(s, "const ro=new ResizeObserver(()=>render());ro.observe(svg);", FEAT_JS.replace('__GLOSS__', gloss_json()) + "const ro=new ResizeObserver(()=>render());ro.observe(svg);")
+    s = sub1(s, '<g class="nd" id="n-${id}">', '<g class="nd" id="n-${id}" tabindex="0" role="img" aria-label="${n.e||n.l}">')
+    s = sub1(s, "const ro=new ResizeObserver(()=>render());ro.observe(svg);", FEAT_JS.replace('__GLOSS__', gloss_json()).replace('__GSKIP__', gloss_skip()) + "const ro=new ResizeObserver(()=>render());ro.observe(svg);")
     s = sub1(s, "/* svg */\n", "/* svg */\n" + FEAT_CSS + "\n")
     # one live note per node: a new note replaces the previous one instead of piling up
     s = sub1(s, "function note(id,text,bad){const p=P(id),g=mk('g',{},gP),inner=mk('g',{class:'nt'+(bad?' bad':'')},g);chip(inner,text);", "const NOTES={};function note(id,text,bad){if(NOTES[id])NOTES[id].remove();const p=P(id),g=mk('g',{},gP),inner=mk('g',{class:'nt'+(bad?' bad':'')},g);chip(inner,text);NOTES[id]=g;")
@@ -150,6 +150,11 @@ def gloss_json():
     g = {}; exec(GLOSS_PATH.read_text(encoding="utf-8"), g)
     import json
     return json.dumps(g.get("GLOSSARY", {}), ensure_ascii=False)
+def gloss_skip():
+    if not GLOSS_PATH.exists(): return "[]"
+    g = {}; exec(GLOSS_PATH.read_text(encoding="utf-8"), g)
+    import json
+    return json.dumps(g.get("SKIP", []), ensure_ascii=False)
 FEAT_CSS = (".te{margin:-4px 0 0;font:600 17px/1.3 'Space Grotesk',sans-serif;color:var(--green-ink)}"
   ".xe{margin:0;font:15px/1.6 'Space Grotesk',system-ui,sans-serif;color:var(--muted)}"
   ".ke{margin:6px 0 0!important;font:14px/1.55 'Space Grotesk',system-ui,sans-serif;color:var(--muted)}"
@@ -166,15 +171,16 @@ FEAT_CSS = (".te{margin:-4px 0 0;font:600 17px/1.3 'Space Grotesk',sans-serif;co
 FEAT_JS = r"""
 const GLOSS=__GLOSS__;
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function glossTerms(text){const out=[];if(!text)return out;for(const k of Object.keys(GLOSS).sort((a,b)=>b.length-a.length)){if(text.includes(k)&&!out.some(o=>o.includes(k)))out.push(k)}return out}
-function withGloss(text,terms){let h=esc(text);for(const k of terms){const i=h.indexOf(esc(k));if(i<0)continue;const g=GLOSS[k];h=h.slice(0,i)+`<span class="gl" tabindex="0" title="${esc(g[1])}">${esc(k)}</span>`+h.slice(i+esc(k).length)}return h}
+const GSKIP=__GSKIP__;const mask=t=>{for(const w of GSKIP)t=t.split(w).join('\u0001'.repeat(w.length));return t};
+function glossTerms(text){const out=[];if(!text)return out;const m=mask(text);for(const k of Object.keys(GLOSS).sort((a,b)=>b.length-a.length)){if(m.includes(k)&&!out.some(o=>o.includes(k)))out.push(k)}return out}
+function withGloss(text,terms){let m=mask(text);const mk2=[];for(const k of terms){const i=m.indexOf(k);if(i<0)continue;mk2.push([i,k]);m=m.slice(0,i)+'\u0002'.repeat(k.length)+m.slice(i+k.length)}mk2.sort((a,b)=>a[0]-b[0]);let h='',p=0;for(const[i,k]of mk2){h+=esc(text.slice(p,i))+`<span class="gl" tabindex="0" title="${esc(GLOSS[k][1])}">${esc(k)}</span>`;p=i+k.length}return h+esc(text.slice(p))}
 function panelExtra(st){const terms=glossTerms((st.x||'')+' '+(st.k||''));
  const tx=$('txt');tx.innerHTML=withGloss(st.x||'',glossTerms(st.x||''));
  $('tte').textContent=st.te||'';$('txte').textContent=st.xe||st.se||'';$('keye').textContent=st.ke||'';
  $('gls').innerHTML=terms.length?`<b>용어 <span lang="en">Terms</span></b><dl>${terms.map(k=>{const g=GLOSS[k];return `<div><dt>${esc(k)}<span lang="en">${esc(g[0])}</span></dt><dd>${esc(g[1])}<i lang="en">${esc(g[2]||'')}</i></dd></div>`}).join('')}</dl>`:''}
 const tip=document.createElement('div');tip.className='tip';tip.hidden=true;stage.appendChild(tip);
 function showTip(id,cx,cy){const n=NODES[id];if(!n)return;const now=stateOf(STEPS[cur])[id];
- tip.innerHTML=`<b>${esc(n.l||n.e)}</b><span lang="en">${esc(n.e||'')}</span>${n.d?`<p>${esc(n.d)}</p>`:''}${n.de?`<p class="en" lang="en">${esc(n.de)}</p>`:''}${now&&STEPS[cur].show.includes(id)?`<i>지금 · Now: ${esc(now)}</i>`:''}`;
+ tip.innerHTML=`<b lang="en">${esc(n.e||n.l)}</b>${(n.de||n.d)?`<p lang="en">${esc(n.de||n.d)}</p>`:''}${now&&STEPS[cur].show.includes(id)?`<i lang="en">Now: ${esc(now)}</i>`:''}`;
  tip.hidden=false;const r=stage.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;let x=cx-r.left+16,y=cy-r.top+16;
  if(x+w>r.width-8)x=cx-r.left-w-16;if(y+h>r.height-8)y=cy-r.top-h-16;tip.style.left=Math.max(8,x)+'px';tip.style.top=Math.max(8,y)+'px'}
 const onPtr=e=>{const nd=e.target.closest&&e.target.closest('.nd.on');if(nd)showTip(nd.id.slice(2),e.clientX,e.clientY);else tip.hidden=true};
@@ -292,6 +298,9 @@ exec((Path(__file__).with_name('lessons_chat.py')).read_text(encoding='utf-8'))
 exec((Path(__file__).with_name('lessons_cam1.py')).read_text(encoding='utf-8'))
 exec((Path(__file__).with_name('lessons_cam2.py')).read_text(encoding='utf-8'))
 exec((Path(__file__).with_name('lessons_cam3.py')).read_text(encoding='utf-8'))
+exec((Path(__file__).with_name('lessons_found.py')).read_text(encoding='utf-8'))
+exec((Path(__file__).with_name('lessons_rel.py')).read_text(encoding='utf-8'))
+exec((Path(__file__).with_name('lessons_eng.py')).read_text(encoding='utf-8'))
 out['computer'] = base(TPL).replace('const NODES=', 'const ZONES=[];\nconst NODES=', 1)
 for name, html in out.items():
     d = ROOT / "public/learn" / name

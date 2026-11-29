@@ -118,6 +118,15 @@ const TOPICS=[
  {path:'/color',cat:'cam-more',ko:'색과 화이트밸런스',en:'Color & White Balance',steps:7,lvl:'입문',desc:'흰 셔츠가 주황색으로 찍히는 이유와 흰색을 되찾는 법.',c:'#fff1e0',d:'#c2661a'},
  {path:'/phonecam',cat:'cam-more',ko:'스마트폰 카메라',en:'Smartphone Cameras',steps:7,lvl:'중급',desc:'렌즈 세 개, 픽셀 비닝, HDR, 야간 모드, 인물 모드까지 폰이 사진을 계산하는 법.',c:'#efeaff',d:'#5b46b8'},
  {path:'/video',cat:'cam-more',ko:'동영상의 원리',en:'How Video Works',steps:7,lvl:'중급',desc:'프레임과 셔터, 코덱과 비트레이트, 손떨림 보정, 스트리밍까지.',c:'#e3f0ff',d:'#2a62b0'},
+ {path:'/napkin',cat:'scale',ko:'어림 계산',en:'Napkin Math',steps:7,lvl:'입문',desc:'만들기 전에 냅킨에 계산하기. 초당 요청 수, 피크, 저장 공간, 대역폭, 서버 수.',c:'#ffe0aa',d:'#ffc976'},
+ {path:'/storage',cat:'data',ko:'저장 엔진',en:'Storage Engines',steps:7,lvl:'심화',desc:'데이터베이스가 디스크에 적는 법. 페이지, B-트리, WAL, LSM 트리와 컴팩션.',c:'#d3e5fd',d:'#a9c8f3'},
+ {path:'/files',cat:'data',ko:'파일과 미디어 저장',en:'Files & Media',steps:7,lvl:'중급',desc:'200 MB 영상이 저장되고 배달되기까지. 버킷, 사전 서명 URL, 큐, CDN, 수명 주기.',c:'#bfeed6',d:'#8fdbb5'},
+ {path:'/redundancy',cat:'comm',ko:'이중화와 장애 조치',en:'Redundancy & Failover',steps:7,lvl:'중급',desc:'서버가 고장 나도 가게는 열려 있게. 대기 서버, 헬스 체크, 자동 장애 조치, RTO와 RPO.',c:'#dcebff',d:'#6b9fe0'},
+ {path:'/sagas',cat:'arch',ko:'사가와 분산 트랜잭션',en:'Sagas',steps:7,lvl:'심화',desc:'항공·호텔·결제를 한 번에 예약하기. 보상 작업, 오케스트레이션과 코레오그래피.',c:'#ece5ff',d:'#9a86e0'},
+ {path:'/batch',cat:'arch',ko:'배치와 스트림 처리',en:'Batch & Stream Processing',steps:7,lvl:'중급',desc:'밤의 매출 보고서와 실시간 현황판. 맵·셔플·리듀스, 1분 윈도우, 늦게 온 이벤트.',c:'#ffeccb',d:'#e8a33d'},
+ {path:'/authz',cat:'sec',ko:'권한 관리',en:'Authorization',steps:7,lvl:'중급',desc:'로그인 다음의 질문 "이 일을 해도 될까?". 역할, 작성자 규칙, 최소 권한, 403, OAuth 범위.',c:'#fff1d6',d:'#b7791f'},
+ {path:'/testing',cat:'sec',ko:'테스트',en:'Testing',steps:7,lvl:'입문',desc:'할인 함수 하나로 단위·통합·E2E 테스트, 테스트 피라미드, CI가 버그를 잡는 순간까지.',c:'#e3f6ea',d:'#1f8a4c'},
+ {path:'/hldlld',cat:'design',ko:'HLD와 LLD',en:'High- & Low-Level Design',steps:7,lvl:'중급',desc:'할 일 앱이 100만 명으로 자라는 동안 요구 사항, 상위 설계, 용량 계산, 하위 설계를 순서대로.',c:'#e3edff',d:'#2a5fbf'},
  {path:'/chat',cat:'design',ko:'채팅 시스템 설계',en:'Designing a Chat System',steps:7,lvl:'심화',desc:'메시지가 사라지지 않고 순서대로 한 번만 도착하게.',c:'#8fdbb5',d:'#5ec393'}];
 // 분류 (화면에 나오는 순서)
 // 최상위 분야 (탭). 새 분야는 여기에 한 줄 추가
@@ -132,7 +141,7 @@ const CATS=[
  {id:'data',ko:'데이터',en:'Data & Storage',desc:'데이터를 찾고, 나누고, 복사하고, 틀리지 않게 지키는 법.'},
  {id:'comm',ko:'통신 · 신뢰성',en:'Communication & Reliability',desc:'서버끼리 주고받고, 실패를 견디는 법.'},
  {id:'arch',ko:'아키텍처',en:'Architecture',desc:'서비스를 어떻게 나누고 잇고 지켜볼까. API, 이벤트, 마이크로서비스, 관측성.'},
- {id:'sec',ko:'보안 · 배포',en:'Security & Shipping',desc:'사용자를 확인하고, 데이터를 지키고, 안전하게 배포하는 법.'},
+ {id:'sec',ko:'보안 · 품질 · 배포',en:'Security, Quality & Shipping',desc:'사용자를 확인하고, 데이터를 지키고, 테스트하고, 안전하게 배포하는 법.'},
  {id:'design',ko:'설계 실전',en:'Whole Systems',desc:'배운 블록을 모아 실제 서비스를 처음부터 설계해 보기.'},
  {id:'mobile',ko:'스마트폰 · 전화 · 위성',en:'Mobile & Satellite',desc:'손안의 기기, 통신사 망, 하늘의 위성이 하는 일.'},
  {id:'cam-basic',dom:'camera',ko:'카메라의 원리',en:'How Cameras Work',desc:'렌즈, 조리개, 셔터, 센서가 함께 사진 한 장을 만드는 과정.'},
