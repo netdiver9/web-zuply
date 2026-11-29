@@ -42,3 +42,9 @@ next-env.d.ts
 
 # learn reel tool
 learn-src/node_modules
+
+# sub-domain sites kept beside the main site (each has its own repo)
+/learn/
+/sound-check/
+/sound-note/
+/sound-studio/
