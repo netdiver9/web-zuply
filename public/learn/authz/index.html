@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </head>
 <body>
 <header class="band top">
-  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.pathname.startsWith('/learn')?'/learn':'/'</script>
+  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>{let h;try{h=sessionStorage.getItem('learnHome')}catch(e){}const a=document.getElementById('home');a.href=h||(location.pathname.startsWith('/learn')?'/learn':'/');if(h)a.textContent='← ZUPLY Learn 카메라'}</script>
     <h1>누가 무엇을 할 수 있을까</h1>
     <p>로그인한 다음에는 "이 사람이 이 일을 해도 되는가"를 정해야 합니다. 팀 문서 앱 하나로 역할, 작성자 규칙, 최소 권한, 서버 검사와 403, 외부 앱의 범위, 감사 로그를 7단계로 따라가 보세요.</p>
   </div>

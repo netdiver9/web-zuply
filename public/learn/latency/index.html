@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </head>
 <body>
 <header class="band top">
-  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.pathname.startsWith('/learn')?'/learn':'/'</script>
+  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>{let h;try{h=sessionStorage.getItem('learnHome')}catch(e){}const a=document.getElementById('home');a.href=h||(location.pathname.startsWith('/learn')?'/learn':'/');if(h)a.textContent='← ZUPLY Learn 카메라'}</script>
     <h1>빠르다는 것은 무엇일까</h1>
     <p>요청 하나가 얼마나 걸리는지와 1초에 몇 개를 처리하는지는 다릅니다. 메모리부터 바다 건너까지의 시간, p99, 대기열, 병렬화까지 7단계로 따라가 보세요.</p>
   </div>

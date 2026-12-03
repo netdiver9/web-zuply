@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </head>
 <body>
 <header class="band top">
-  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.pathname.startsWith('/learn')?'/learn':'/'</script>
+  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>{let h;try{h=sessionStorage.getItem('learnHome')}catch(e){}const a=document.getElementById('home');a.href=h||(location.pathname.startsWith('/learn')?'/learn':'/');if(h)a.textContent='← ZUPLY Learn 카메라'}</script>
     <h1>코딩 전에 설계는 어떻게 쓸까</h1>
     <p>작은 할 일 앱이 사용자 100만 명으로 자라는 과정을 따라갑니다. 요구 사항, 상위 설계, 용량 계산, 하위 설계, 맞바꿈과 검토를 7단계로 살펴보세요.</p>
   </div>

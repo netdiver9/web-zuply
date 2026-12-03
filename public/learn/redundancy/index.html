@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </head>
 <body>
 <header class="band top">
-  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.pathname.startsWith('/learn')?'/learn':'/'</script>
+  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>{let h;try{h=sessionStorage.getItem('learnHome')}catch(e){}const a=document.getElementById('home');a.href=h||(location.pathname.startsWith('/learn')?'/learn':'/');if(h)a.textContent='← ZUPLY Learn 카메라'}</script>
     <h1>서버가 고장 나도 가게는 열려 있다</h1>
     <p>온라인 쇼핑몰 하나로 단일 장애점, 액티브-액티브와 액티브-패시브, 헬스 체크, 자동 장애 조치, 가용 영역과 리전, RTO·RPO와 훈련을 7단계로 따라가 보세요.</p>
   </div>

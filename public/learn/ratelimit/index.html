@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </head>
 <body>
 <header class="band top">
-  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.pathname.startsWith('/learn')?'/learn':'/'</script>
+  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>{let h;try{h=sessionStorage.getItem('learnHome')}catch(e){}const a=document.getElementById('home');a.href=h||(location.pathname.startsWith('/learn')?'/learn':'/');if(h)a.textContent='← ZUPLY Learn 카메라'}</script>
     <h1>몰려드는 요청을 어떻게 막을까</h1>
     <p>한 사람이 요청을 쏟아부어도 서비스가 버티게 하는 장치, 요청 제한. 티켓 예매를 예로 토큰 버킷, 429 응답, 공유 저장소까지 7단계로 따라가 보세요.</p>
   </div>

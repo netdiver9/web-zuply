@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </head>
 <body>
 <header class="band top">
-  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.pathname.startsWith('/learn')?'/learn':'/'</script>
+  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>{let h;try{h=sessionStorage.getItem('learnHome')}catch(e){}const a=document.getElementById('home');a.href=h||(location.pathname.startsWith('/learn')?'/learn':'/');if(h)a.textContent='← ZUPLY Learn 카메라'}</script>
     <h1>짧은 주소 서비스를 설계해 보자</h1>
     <p>긴 주소를 zup.ly/aB3x9Kq로 줄여 주는 서비스를 처음부터 설계합니다. 요구 사항, 숫자 계산, base62, 301과 302, 캐시, 샤딩, 클릭 통계를 8단계로 따라가 보세요.</p>
   </div>

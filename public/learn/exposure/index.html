@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </head>
 <body>
 <header class="band top">
-  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.pathname.startsWith('/learn')?'/learn':'/'</script>
+  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>{let h;try{h=sessionStorage.getItem('learnHome')}catch(e){}const a=document.getElementById('home');a.href=h||(location.pathname.startsWith('/learn')?'/learn':'/');if(h)a.textContent='← ZUPLY Learn 카메라'}</script>
     <h1>사진의 밝기는 어떻게 정해질까</h1>
     <p>조리개, 셔터 속도, ISO 세 손잡이가 사진의 밝기를 정합니다. 공원에서 친구를 찍으며 스톱, 맞바꾸기, 촬영 모드, 측광, 노출 보정, 히스토그램을 7단계로 따라가 보세요.</p>
   </div>

@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </head>
 <body>
 <header class="band top">
-  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.pathname.startsWith('/learn')?'/learn':'/'</script>
+  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>{let h;try{h=sessionStorage.getItem('learnHome')}catch(e){}const a=document.getElementById('home');a.href=h||(location.pathname.startsWith('/learn')?'/learn':'/');if(h)a.textContent='← ZUPLY Learn 카메라'}</script>
     <h1>연결이 끊기면 무엇을 지킬까</h1>
     <p>서울과 버지니아의 복제본 사이 연결이 끊기면, 틀린 답을 줄지 답을 거절할지 골라야 합니다. 분할, 일관성과 가용성, 최종적 일관성, 정족수를 7단계로 따라가 보세요.</p>
   </div>

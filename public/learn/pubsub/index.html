@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </head>
 <body>
 <header class="band top">
-  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.pathname.startsWith('/learn')?'/learn':'/'</script>
+  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>{let h;try{h=sessionStorage.getItem('learnHome')}catch(e){}const a=document.getElementById('home');a.href=h||(location.pathname.startsWith('/learn')?'/learn':'/');if(h)a.textContent='← ZUPLY Learn 카메라'}</script>
     <h1>한 번 알리면 모두가 듣는다</h1>
     <p>주문 하나가 들어오면 메일, 포인트, 분석 서비스가 함께 움직입니다. 토픽과 구독, 큐와의 차이, 파티션 순서, 오프셋과 재처리를 7단계로 따라가 보세요.</p>
   </div>
