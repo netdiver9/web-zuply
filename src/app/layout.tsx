@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Noto_Sans_KR } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
+// Noto Sans KR (SIL OFL 1.1)은 npm 패키지의 파일을 쓴다. next/font/google 로 받으면
+// 한글 글꼴 조각 수백 개를 빌드 때마다 내려받다가 실패해 배포가 깨진 적이 있다.
+import "@fontsource-variable/noto-sans-kr";
 import "./globals.css";
 
 // 셀프 호스팅 웹폰트. 기기 기본 글꼴(iOS=SF Pro, Android=Roboto)에 맡기면
@@ -13,13 +16,6 @@ const geist = Geist({
 const geistMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-geist-mono",
-  display: "swap",
-});
-
-const notoKR = Noto_Sans_KR({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  variable: "--font-noto-kr",
   display: "swap",
 });
 
@@ -42,7 +38,7 @@ export default function RootLayout({
   return (
     <html
       lang="ko"
-      className={`scroll-smooth ${geist.variable} ${geistMono.variable} ${notoKR.variable}`}
+      className={`scroll-smooth ${geist.variable} ${geistMono.variable}`}
     >
       <body className="bg-[#080b12] text-white antialiased">{children}</body>
     </html>
