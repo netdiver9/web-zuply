@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </head>
 <body>
 <header class="band top">
-  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.pathname.startsWith('/learn')?'/learn':'/'</script>
+  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>{let h;try{h=sessionStorage.getItem('learnHome')}catch(e){}const a=document.getElementById('home');a.href=h||(location.pathname.startsWith('/learn')?'/learn':'/');if(h)a.textContent='← ZUPLY Learn 카메라'}</script>
     <h1>데이터를 여러 벌 두는 이유</h1>
     <p>리더가 쓰기를 받고 팔로워가 따라 복사합니다. 읽기 분산, 복제 지연, 동기·비동기, 장애 조치를 7단계로 따라가 보세요.</p>
   </div>

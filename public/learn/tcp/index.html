@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </head>
 <body>
 <header class="band top">
-  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.pathname.startsWith('/learn')?'/learn':'/'</script>
+  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>{let h;try{h=sessionStorage.getItem('learnHome')}catch(e){}const a=document.getElementById('home');a.href=h||(location.pathname.startsWith('/learn')?'/learn':'/');if(h)a.textContent='← ZUPLY Learn 카메라'}</script>
     <h1>연결은 악수로 시작한다</h1>
     <p>데이터를 보내기 전에 컴퓨터와 서버는 세 번 악수합니다. 패킷, 포트, SYN·ACK, 재전송까지 7단계로 따라가 보세요.</p>
   </div>

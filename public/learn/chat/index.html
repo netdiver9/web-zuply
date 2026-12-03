@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </head>
 <body>
 <header class="band top">
-  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.pathname.startsWith('/learn')?'/learn':'/'</script>
+  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>{let h;try{h=sessionStorage.getItem('learnHome')}catch(e){}const a=document.getElementById('home');a.href=h||(location.pathname.startsWith('/learn')?'/learn':'/');if(h)a.textContent='← ZUPLY Learn 카메라'}</script>
     <h1>채팅 시스템 설계</h1>
     <p>메시지가 사라지지 않고, 순서대로, 딱 한 번만 도착하게 만드는 7단계. 단계를 넘기며 메시지가 실제로 어디를 지나가는지 보세요.</p>
   </div>

@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </head>
 <body>
 <header class="band top">
-  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.pathname.startsWith('/learn')?'/learn':'/'</script>
+  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>{let h;try{h=sessionStorage.getItem('learnHome')}catch(e){}const a=document.getElementById('home');a.href=h||(location.pathname.startsWith('/learn')?'/learn':'/');if(h)a.textContent='← ZUPLY Learn 카메라'}</script>
     <h1>전화는 어떻게 연결될까</h1>
     <p>전화를 걸면 목소리는 중계기와 기지국(액세스망), 제어·가입자 DB·IMS·게이트웨이(코어망)를 지나 상대에게 갑니다. 8단계로 따라가 보세요.</p>
   </div>

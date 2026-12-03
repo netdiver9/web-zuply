@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </head>
 <body>
 <header class="band top">
-  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.pathname.startsWith('/learn')?'/learn':'/'</script>
+  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>{let h;try{h=sessionStorage.getItem('learnHome')}catch(e){}const a=document.getElementById('home');a.href=h||(location.pathname.startsWith('/learn')?'/learn':'/');if(h)a.textContent='← ZUPLY Learn 카메라'}</script>
     <h1>서버를 키울까, 늘릴까</h1>
     <p>점심시간에 주문이 몰리면 서버를 더 크게 바꾸거나 더 많이 둡니다. 배달 앱을 예로 두 방법의 차이와 한계, 무상태 서버까지 7단계로 따라가 보세요.</p>
   </div>

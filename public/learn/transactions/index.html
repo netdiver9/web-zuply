@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </head>
 <body>
 <header class="band top">
-  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.pathname.startsWith('/learn')?'/learn':'/'</script>
+  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>{let h;try{h=sessionStorage.getItem('learnHome')}catch(e){}const a=document.getElementById('home');a.href=h||(location.pathname.startsWith('/learn')?'/learn':'/');if(h)a.textContent='← ZUPLY Learn 카메라'}</script>
     <h1>돈이 사라지지 않는 이체</h1>
     <p>계좌 이체는 빼기와 더하기, 두 번의 쓰기입니다. COMMIT과 ROLLBACK, 장애 복구, 갱신 손실, 격리 수준, 잠금, 교착 상태를 7단계로 따라가 보세요.</p>
   </div>

@@ -8,8 +8,11 @@ const nextConfig: NextConfig = {
     return {
       beforeFiles: [
         { source: "/", has: LEARN_HOST, destination: "/learn/index.html" },
+        // 카메라 레슨만 모아 보는 목록: learn.zuply.co.kr/cam, zuply.co.kr/learn/cam
+        { source: "/cam", has: LEARN_HOST, destination: "/learn/index.html" },
         { source: "/:topic([a-z0-9-]+)", has: LEARN_HOST, destination: "/learn/:topic/index.html" },
         { source: "/learn", destination: "/learn/index.html" },
+        { source: "/learn/cam", destination: "/learn/index.html" },
         { source: "/learn/:topic([a-z0-9-]+)", destination: "/learn/:topic/index.html" },
       ],
     };

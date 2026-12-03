@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </head>
 <body>
 <header class="band top">
-  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>document.getElementById('home').href=location.pathname.startsWith('/learn')?'/learn':'/'</script>
+  <div><a class="home" id="home" href="/">← ZUPLY Learn</a><script>{let h;try{h=sessionStorage.getItem('learnHome')}catch(e){}const a=document.getElementById('home');a.href=h||(location.pathname.startsWith('/learn')?'/learn':'/');if(h)a.textContent='← ZUPLY Learn 카메라'}</script>
     <h1>서버 다섯 대가 한 목소리를 내는 법</h1>
     <p>여러 서버가 같은 순서로 같은 기록을 남기려면 리더와 과반수가 필요합니다. Raft의 임기, 하트비트, 로그 복제, 재선출, split brain 방지를 7단계로 따라가 보세요.</p>
   </div>

@@ -7,6 +7,7 @@
 | 주소 | 파일 |
 |---|---|
 | learn.zuply.co.kr | public/learn/index.html (레슨 목록) |
+| learn.zuply.co.kr/cam | public/learn/index.html (카메라 레슨만, 분야 탭 없음) |
 | learn.zuply.co.kr/computer | public/learn/computer/index.html |
 | learn.zuply.co.kr/chat | public/learn/chat/index.html |
 | zuply.co.kr/learn, zuply.co.kr/learn/computer … | 위와 같은 파일 |

@@ -71,6 +71,14 @@ footer{padding:24px max(5vw,16px);color:var(--muted);font-size:14px;text-align:c
 {
 // learn.zuply.co.kr 이면 /computer, zuply.co.kr 이면 /learn/computer
 const BASE=location.pathname.startsWith('/learn')?'/learn':'';
+// /cam 또는 /learn/cam 이면 카메라 레슨만 보여 준다 (분야 탭 없음)
+const CAM=/\/cam\/?$/.test(location.pathname);
+try{CAM?sessionStorage.setItem('learnHome',location.pathname):sessionStorage.removeItem('learnHome')}catch(e){}
+if(CAM){
+ document.title='ZUPLY Learn · 카메라';
+ document.querySelector('.top h1').textContent='ZUPLY Learn 카메라';
+ document.querySelector('.top p').textContent='눌러 보며 이해하는 카메라의 원리. 빛이 렌즈와 센서를 지나 사진이 되기까지, 3D 다이어그램으로 한 단계씩 따라가 보세요.';
+ document.querySelector('.doms').hidden=true}
 // 새 주제를 만들면 여기에 한 줄 추가
 const TOPICS=[
  {path:'/computer',cat:'basic',ko:'컴퓨터의 원리',en:'How a Computer Works',steps:6,lvl:'입문',desc:'A 키를 누르면 화면에 글자가 나오고 저장되기까지.',c:'#ffc976',d:'#f0a843'},
@@ -155,7 +163,7 @@ const card=t=>{
 const domOf=c=>c.dom||'it';
 const groupsAll=CATS.map(c=>({...c,items:TOPICS.filter(t=>t.cat===c.id)})).filter(c=>c.items.length);
 function show(){
- const h=location.hash.slice(1),cat=CATS.find(c=>c.id===h),dom=DOMS.find(d=>d.id===h)?h:cat?domOf(cat):'it';
+ const h=location.hash.slice(1),cat=CATS.find(c=>c.id===h),dom=CAM?'camera':DOMS.find(d=>d.id===h)?h:cat?domOf(cat):'it';
  const groups=groupsAll.filter(c=>domOf(c)===dom),d=DOMS.find(x=>x.id===dom);
  document.getElementById('doms').innerHTML=DOMS.map(x=>{const n=groupsAll.filter(c=>domOf(c)===x.id).reduce((a,c)=>a+c.items.length,0);
   return `<a href="#${x.id}" class="dom${x.id===dom?' on':''}"${x.id===dom?' aria-current="page"':''}>${x.ko} <span>${n}</span></a>`}).join('');
