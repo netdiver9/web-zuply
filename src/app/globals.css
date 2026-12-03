@@ -3,7 +3,7 @@
 /* ── 디자인 토큰 ──────────────────────────────────────────────── */
 @theme {
   /* 한글은 Geist에 글리프가 없으므로 Noto Sans KR로 자연스럽게 넘어간다. */
-  --font-sans: var(--font-geist), var(--font-noto-kr), ui-sans-serif, system-ui,
+  --font-sans: var(--font-geist), "Noto Sans KR Variable", ui-sans-serif, system-ui,
     sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 
