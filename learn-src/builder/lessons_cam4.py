@@ -463,7 +463,7 @@ const MLAB=['방법','이렇게 해 보세요','좋아지는 점','한 줄 요�
 
 out.update({
     "composition": lesson(TPL, title="구도 잡는 법", h1="같은 자리에서 더 좋은 사진을 찍는 법",
-                          lead="설정을 바꾸지 않아도 무엇을 어디에 둘지로 사진이 달라집니다. 친구 한 명을 스마트폰으로 찍으며 삼분할, 수평선, 배경 정리, 선, 액자, 앵글, 다가가기를 7단계 Before / After로 비교해 보세요. 한눈에 보려면 <a href=\"composition-guide\" style=\"color:inherit\">구도 가이드</a>와 <a href=\"duo-guide\" style=\"color:inherit\">두 사람 구도 가이드</a>를 함께 보세요.",
+                          lead="설정을 바꾸지 않아도 무엇을 어디에 둘지로 사진이 달라집니다. 친구 한 명을 스마트폰으로 찍으며 삼분할, 수평선, 배경 정리, 선, 액자, 앵글, 다가가기를 7단계 Before / After로 비교해 보세요. 한눈에 보려면 <a href=\"composition-guide\" style=\"color:inherit\">한 장으로 보는 구도 12</a>와 <a href=\"duo-guide\" style=\"color:inherit\">둘이 함께 찍는 12장면</a>을 함께 보세요.",
                           aria="구도 잡는 법 구성도", note="스마트폰 기능 이름은 기종과 버전에 따라 조금씩 다를 수 있습니다.",
                           rtitle="Composition", data=COMPOSITION),
     "portrait": lesson(TPL, title="인물 사진 잘 찍기", h1="친구를 더 예쁘게 찍는 법",

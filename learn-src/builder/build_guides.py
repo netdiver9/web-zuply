@@ -1,7 +1,7 @@
 """One-page composition guides: a grid of cards, each a red-line diagram next to an illustrated example.
 Usage (zuply folder): python3 learn-src/builder/build_guides.py
 Writes public/learn/<id>/index.html for every guide in GUIDES.
-Add ?poster to the URL for the 1080 px wide Instagram version (screenshot it at 1080 x 1350)."""
+Add ?slide=0 … ?slide=5 to the URL for the Instagram carousel slides (screenshot each at 1080 x 1350)."""
 import json, subprocess
 from pathlib import Path
 
@@ -11,7 +11,7 @@ from pathlib import Path
 #   ppl [{x, fy, k, c shirt, hair, back, sd silhouette 0..1, gz gaze, seat, blur, smile}] · hold [i, j] hands joined
 #   road (boardwalk to vx, hz) · door arch · stairs · puddle reflection · rows (repeating trees) · bench · fg flowers · hands close-up
 #   grid (thirds) · bb background blur
-# Marks: ['thirds'] ['cross',x,y] ['h',y] ['v',x] ['line',x1,y1,x2,y2] ['arrow',x1,y1,x2,y2] ['both',x1,y1,x2,y2] ['rect',x,y,w,h] ['dot',x,y] ['ring',x,y,r]
+# Marks (SECTIONS): ['thirds'] ['cross',x,y] ['h',y] ['v',x] ['line',x1,y1,x2,y2] ['arrow',x1,y1,x2,y2] ['both',x1,y1,x2,y2] ['rect',x,y,w,h] ['dot',x,y] ['ring',x,y,r]
 A = '#e9845a'   # person 1 shirt
 B = '#3c82e0'   # person 2 shirt
 HA, HB = '#5a3a24', '#2a1d14'
@@ -46,13 +46,61 @@ BASIC = [
  dict(t='위에서 내려 찍기', s='책상 위 물건과 음식은 바로 위에서 가지런히.', p=dict(top=1), m=[['thirds']]),
 ]
 
+# ---------------------------------------------------------------- what each guide shows
+# Sections of 3 cards. Card: n = photo / fallback picture number, t title, s tip, lens, ht camera height,
+# m guide marks drawn on top of the photo (same 60 x 90 coordinates as the photo).
+SECTIONS = {
+ 'duo-guide': [
+  ('거리', 'Distance', '둘 사이의 거리가 관계를 말한다.', [
+   dict(n=1, t='딱 붙어 나란히', s='어깨를 맞대고 머리 높이를 비슷하게. 배경은 단순한 벽이 좋다.', lens='1배', ht='가슴 높이', m=[['v', 29], ['line', 24, 24, 33, 16], ['dot', 24, 24], ['dot', 33, 16]]),
+   dict(n=3, t='한 걸음 앞뒤로', s='한 명은 카메라 쪽으로 한 걸음. 초점은 앞사람 눈에.', lens='2배 · 인물 모드', ht='눈높이', m=[['arrow', 23, 30, 37, 22], ['ring', 23, 27, 6]]),
+   dict(n=12, t='얼굴 맞대고 셀카', s='팔을 눈보다 조금 높이 들고, 볼을 붙여 화면을 채운다.', lens='전면 카메라', ht='눈보다 위', m=[['arrow', 31, 2, 31, 12], ['line', 20, 37, 43, 20], ['dot', 20, 37], ['dot', 43, 20]]),
+  ]),
+  ('시선', 'Gaze', '어디를 보느냐가 이야기를 만든다.', [
+   dict(n=4, t='눈 맞추기', s='서로를 보게 하고 가슴 위로 가까이. 웃음이 터질 때 연사.', lens='2배', ht='눈높이', m=[['both', 19, 33, 39, 26]]),
+   dict(n=5, t='같은 풍경 보기', s='둘이 같은 쪽을 보고, 그 방향에 여백을 남긴다.', lens='1배', ht='가슴 높이', m=[['thirds'], ['arrow', 30, 26, 6, 26]]),
+   dict(n=10, t='앉아서 올려다보기', s='한 명은 앉고 한 명은 서서 눈높이를 엇갈리게.', lens='1배', ht='허리 높이', m=[['line', 22, 35, 37, 12], ['dot', 22, 35], ['dot', 37, 12]]),
+  ]),
+  ('움직임과 빛', 'Motion & Light', '멈춘 포즈보다 움직이는 순간이 자연스럽다.', [
+   dict(n=6, t='걸어오는 순간', s='손잡고 천천히 걸어오게 하고, 셔터를 길게 눌러 연사.', lens='2배', ht='가슴 높이', m=[['arrow', 30, 58, 30, 86], ['line', 18, 50, 42, 50]]),
+   dict(n=7, t='등 돌린 두 사람', s='뒷모습은 작게, 하늘은 크게. 표정 대신 분위기를 담는다.', lens='0.5배', ht='가슴 높이', m=[['h', 58], ['rect', 18, 44, 26, 42]]),
+   dict(n=11, t='노을 그림자', s='해를 둘 사이에 두고, 하늘을 눌러 밝기를 맞춘다.', lens='1배', ht='허리 높이', m=[['ring', 30, 66, 5], ['h', 62], ['both', 24, 28, 34, 24]]),
+  ]),
+  ('장소', 'Place', '장소를 액자처럼, 길잡이처럼 쓴다.', [
+   dict(n=2, t='넓은 잔디 위 둘', s='둘을 1/3 선에 세우고 나머지는 풍경에 맡긴다.', lens='1배', ht='가슴 높이', m=[['thirds'], ['ring', 46, 30, 9]]),
+   dict(n=8, t='아치 속 두 사람', s='문이나 아치 밖에서 찍어 둘레를 액자로 만든다.', lens='1배', ht='가슴 높이', m=[['rect', 9, 8, 44, 80]]),
+   dict(n=9, t='가로수길 끝', s='길이 모이는 곳에 둘을 세우면 시선이 따라간다.', lens='2배', ht='허리 높이', m=[['line', 3, 90, 30, 40], ['line', 57, 90, 30, 40], ['dot', 30, 40]]),
+  ]),
+ ],
+ 'composition-guide': [
+  ('어디에 둘까', 'Placement', '피사체의 자리만 바꿔도 사진이 달라진다.', [
+   dict(n=1, t='1/3 지점에 서기', s='격자를 켜고 얼굴을 교차점 가까이. 보는 쪽에 여백.', lens='1배', ht='눈높이', m=[['thirds'], ['dot', 42, 29], ['arrow', 36, 34, 10, 34]]),
+   dict(n=2, t='정가운데 대칭', s='좌우가 같은 곳은 일부러 한가운데에.', lens='1배', ht='가슴 높이', m=[['v', 30], ['cross', 30, 40]]),
+   dict(n=7, t='텅 빈 여백', s='피사체는 작게, 빈 하늘이나 벽을 크게.', lens='1배', ht='눈높이', m=[['rect', 4, 4, 52, 56], ['dot', 49, 68]]),
+  ]),
+  ('선 이용하기', 'Lines', '화면 속 선이 시선을 끌고 간다.', [
+   dict(n=3, t='수평선 낮게', s='수평선을 반듯하게, 아래 1/3에. 하늘이 주인공.', lens='1배', ht='눈높이', m=[['h', 62], ['h', 30]]),
+   dict(n=4, t='계단 대각선', s='계단과 난간을 비스듬히 넣어 움직임을 만든다.', lens='0.5배', ht='허리 높이', m=[['line', 2, 83, 58, 10]]),
+   dict(n=5, t='길이 모이는 곳', s='길 가운데 서서, 선이 모이는 끝에 피사체를.', lens='2배', ht='가슴 높이', m=[['line', 2, 90, 29, 46], ['line', 58, 90, 31, 46], ['dot', 29, 52]]),
+  ]),
+  ('겹쳐 담기', 'Layers', '앞과 뒤를 겹치면 깊이가 생긴다.', [
+   dict(n=6, t='아치 너머로', s='어두운 문이나 아치를 테두리로, 밝은 곳의 피사체를.', lens='1배', ht='가슴 높이', m=[['rect', 12, 10, 36, 80]]),
+   dict(n=10, t='꽃 사이로', s='렌즈 앞에 꽃을 바짝 대고 피사체에 초점.', lens='2배', ht='허리 높이', m=[['rect', 1, 44, 26, 45], ['dot', 37, 18]]),
+   dict(n=8, t='물웅덩이 반영', s='폰을 물 가까이 낮춰 위아래를 함께 담는다.', lens='0.5배', ht='바닥 가까이', m=[['h', 45], ['both', 29, 8, 29, 82]]),
+  ]),
+  ('시점 바꾸기', 'Viewpoint', '높이와 방향만 바꿔도 새 장면이 된다.', [
+   dict(n=11, t='무릎 높이에서', s='무릎을 굽혀 올려 찍으면 길어 보이고 하늘이 배경.', lens='0.5배', ht='무릎 높이', m=[['arrow', 8, 86, 24, 50]]),
+   dict(n=12, t='바로 위에서', s='책상 위는 수직으로 내려 찍고 가지런히.', lens='1배', ht='머리 위', m=[['thirds'], ['ring', 28, 47, 14]]),
+   dict(n=9, t='하나만 다른 색', s='반복되는 모양 속에 하나만 다르게 두면 눈에 띈다.', lens='1배', ht='가슴 높이', m=[['v', 6], ['v', 14], ['v', 24], ['ring', 40, 32, 10]]),
+  ]),
+ ],
+}
+
 GUIDES = {
-    'duo-guide': dict(title='두 사람 구도 가이드', en='Two-Person Composition Guide',
-                      lead='거리와 시선만 바꿔도 사진의 이야기가 달라집니다. 커플, 친구, 가족 사진에 바로 쓰는 12가지 구도.', cards=DUO,
-                      tag='두 사람이 함께 찍힐 때 쓰는 구도. 빨간 선은 피사체의 위치와 시선입니다.'),
-    'composition-guide': dict(title='구도 가이드', en='Composition Guide',
-                              lead='사람, 풍경, 사물 어디에나 쓰는 12가지 구도. 빨간 선을 화면 속에 떠올리며 찍어 보세요.', cards=BASIC,
-                              tag='어디서나 쓰는 기본 구도. 빨간 선은 피사체의 위치와 화면을 나누는 선입니다.'),
+    'duo-guide': dict(title='둘이 함께 찍는 12장면', en='12 Shots for Two', cards=DUO,
+                      lead='거리, 시선, 움직임, 장소. 네 가지만 바꿔도 커플, 친구, 가족 사진이 달라집니다.'),
+    'composition-guide': dict(title='한 장으로 보는 구도 12', en='12 Ways to Frame a Shot', cards=BASIC,
+                              lead='자리, 선, 겹침, 시점. 사람·풍경·사물 어디에나 쓰는 구도 12가지.'),
 }
 
 JS = r"""
@@ -102,30 +150,35 @@ function PIC(o,uid){let d='',n=0;const blur=(v,c)=>{if(!v)return c;const id=uid+
  if(o.fg)F+=`<path d="M-2 92V70Q8 62 20 70Q28 76 30 92Z" fill="#3e8a4f"/>`+[[4,70],[11,67],[18,72],[8,77],[24,80],[14,82]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="2.6" fill="${['#ff8fa3','#ffd34d','#fff'][i%3]}"/><circle cx="${x}" cy="${y}" r=".9" fill="#e09a1a"/>`).join('');
  if(o.low)L+='';
  return `<defs>${d}</defs>${L}${M}${F}`}
-// the diagram: grey shapes where things are, red lines for the idea
-function MAP(c){const p=c.p,ppl=p.ppl||[];let g=`<rect width="60" height="90" fill="#fbfaf7"/>`;
- if(p.hands)g+=`<path d="M0 50Q16 42 30 46Q16 54 0 58Z M60 44Q44 40 30 46Q44 52 60 52Z" fill="#d9d3ca"/>`;
- if(p.top)g+=`<circle cx="30" cy="46" r="14" fill="#d9d3ca"/><circle cx="47" cy="18" r="6" fill="#e4dfd7"/><rect x="9" y="30" width="2" height="34" fill="#e4dfd7"/>`;
- if(p.door)g+=`<path d="M12 90V30Q12 14 30 14Q48 14 48 30V90" fill="none" stroke="#d9d3ca" stroke-width="2"/>`;
- for(const q of ppl){const k=q.k,sy=q.seat?.72:1;g+=`<g transform="translate(${R(q.x)} ${R(q.fy)}) scale(${R(k)} ${R(k*sy)})" fill="${q.blur?'#e6e1d9':'#cfc8be'}"><path d="M-8 0V-19Q-8 -25 0 -25Q8 -25 8 -19V0Z"/><circle cy="-31" r="4.6"/></g>`}
- const RED='#d64545',W='1.3';let defs=`<marker id="ah" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z" fill="${RED}"/></marker>`;
- for(const m of c.m){const [k,...a]=m;
-  if(k==='thirds')g+=`<path d="M20 0V90M40 0V90M0 30H60M0 60H60" stroke="${RED}" stroke-width=".9"/>`;
-  if(k==='v')g+=`<path d="M${a[0]} 4V86" stroke="${RED}" stroke-width="${W}"/>`;
-  if(k==='h')g+=`<path d="M3 ${a[0]}H57" stroke="${RED}" stroke-width="${W}" stroke-dasharray="3 2"/>`;
-  if(k==='cross')g+=`<path d="M${a[0]-8} ${a[1]}H${a[0]+8}M${a[0]} ${a[1]-8}V${a[1]+8}" stroke="${RED}" stroke-width="${W}"/>`;
-  if(k==='line')g+=`<path d="M${a[0]} ${a[1]}L${a[2]} ${a[3]}" stroke="${RED}" stroke-width="${W}"/>`;
-  if(k==='arrow')g+=`<path d="M${a[0]} ${a[1]}L${a[2]} ${a[3]}" stroke="${RED}" stroke-width="${W}" marker-end="url(#ah)"/>`;
-  if(k==='both')g+=`<path d="M${a[0]} ${a[1]}L${a[2]} ${a[3]}" stroke="${RED}" stroke-width="${W}" marker-start="url(#ah)" marker-end="url(#ah)"/>`;
-  if(k==='rect')g+=`<rect x="${a[0]}" y="${a[1]}" width="${a[2]}" height="${a[3]}" fill="none" stroke="${RED}" stroke-width="${W}"/>`;
-  if(k==='dot')g+=`<circle cx="${a[0]}" cy="${a[1]}" r="2" fill="${RED}"/>`;
-  if(k==='ring')g+=`<circle cx="${a[0]}" cy="${a[1]}" r="${a[2]}" fill="none" stroke="${RED}" stroke-width="${W}"/>`}
- return `<defs>${defs}</defs>${g}`}
-const svg=(inner,label)=>`<svg viewBox="0 0 60 90" role="img" aria-label="${label}">${inner}</svg>`;
+// guide marks drawn over the photo: white halo + green line
+function OV(ms){const G='#00c46a',L=(d,w=1.2,ex='')=>`<path d="${d}" stroke="#fff" stroke-opacity=".9" stroke-width="${w+1.6}" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${G}" stroke-width="${w}" fill="none" stroke-linecap="round" ${ex}/>`;
+ const head=(x1,y1,x2,y2)=>{const a=Math.atan2(y2-y1,x2-x1),s=3.2,p=(t)=>`${R(x2-s*Math.cos(a+t))} ${R(y2-s*Math.sin(a+t))}`;return `<path d="M${p(.5)}L${x2} ${y2}L${p(-.5)}" stroke="#fff" stroke-width="2.8" fill="none" stroke-linejoin="round"/><path d="M${p(.5)}L${x2} ${y2}L${p(-.5)}" stroke="${G}" stroke-width="1.2" fill="none" stroke-linejoin="round"/>`};
+ let g='';for(const m of ms){const [k,...a]=m;
+  if(k==='thirds')g+=L('M20 0V90M40 0V90M0 30H60M0 60H60',.6,'stroke-dasharray="2 1.6"');
+  if(k==='v')g+=L(`M${a[0]} 3V87`);
+  if(k==='h')g+=L(`M2 ${a[0]}H58`,1.1,'stroke-dasharray="3 2"');
+  if(k==='cross')g+=L(`M${a[0]-7} ${a[1]}H${a[0]+7}M${a[0]} ${a[1]-7}V${a[1]+7}`);
+  if(k==='line')g+=L(`M${a[0]} ${a[1]}L${a[2]} ${a[3]}`);
+  if(k==='arrow')g+=L(`M${a[0]} ${a[1]}L${a[2]} ${a[3]}`)+head(...a);
+  if(k==='both')g+=L(`M${a[0]} ${a[1]}L${a[2]} ${a[3]}`)+head(...a)+head(a[2],a[3],a[0],a[1]);
+  if(k==='rect')g+=L(`M${a[0]} ${a[1]}h${a[2]}v${a[3]}h${-a[2]}Z`);
+  if(k==='ring')g+=L(`M${a[0]-a[2]} ${a[1]}a${a[2]} ${a[2]} 0 1 0 ${2*a[2]} 0a${a[2]} ${a[2]} 0 1 0 ${-2*a[2]} 0`);
+  if(k==='dot')g+=`<circle cx="${a[0]}" cy="${a[1]}" r="1.9" fill="${G}" stroke="#fff" stroke-width=".9"/>`}
+ return g}
 const BASE=location.protocol==='file:'?'.':(location.pathname.startsWith('/learn')?'/learn/':'/')+GID;
-document.getElementById('cards').innerHTML=CARDS.map((c,i)=>`<li class="card"><h2><b>${i+1}</b>${c.t}</h2><div class="pair">${svg(MAP(c),c.t+' 도식')}${c.ph?`<img src="${BASE}/photos/${c.ph}" alt="${c.t} 예시 사진" width="600" height="900" loading="lazy">`:svg(PIC(c.p,'c'+i),c.t+' 예시')}</div><p>${c.s}</p></li>`).join('');
-if(location.search.includes('poster'))document.body.classList.add('poster');
-{let h;try{h=sessionStorage.getItem('learnHome')}catch(e){}const a=document.getElementById('home');a.href=h||(location.pathname.startsWith('/learn')?'/learn':'/');if(h)a.textContent='← ZUPLY Learn 카메라'}
+const PH=(c,cls='')=>`<figure class="ph ${cls}">${c.ph?`<img src="${BASE}/photos/${c.ph}" alt="${c.t} 예시 사진" width="600" height="900">`:`<svg viewBox="0 0 60 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${PIC(c.p,'c'+c.no)}</svg>`}<svg class="ov" viewBox="0 0 60 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${OV(c.m)}</svg><b class="no">${String(c.no).padStart(2,'0')}</b></figure>`;
+const CARD=c=>`<li class="card">${PH(c)}<div class="bd"><h3>${c.t}</h3><p class="meta"><span>${c.lens}</span><span>${c.ht}</span></p><p class="tip">${c.s}</p></div></li>`;
+let no=0;SECS.forEach(s=>s.cards.forEach(c=>c.no=++no));
+const params=new URLSearchParams(location.search),SL=params.get('slide');
+if(SL!==null){const i=+SL,last=SECS.length+1;document.body.className='slide';let h='';
+ if(i===0){const pick=SECS.flatMap(s=>s.cards).filter((c,k)=>[0,3,5,6,8,10].includes(k));
+  h=`<div class="cover"><div class="ct"><small>ZUPLY LEARN · 구도 가이드</small><h1>${TITLE}</h1><p>${LEAD}</p><span class="swipe">옆으로 넘겨 보세요 →</span></div><div class="mosaic">${pick.map(c=>PH(c,'mini')).join('')}</div></div>`}
+ else if(i<last){const s=SECS[i-1];h=`<div class="sec-slide"><header><b>${i}/${SECS.length}</b><h2>${s.h}<em>${s.en}</em></h2><p>${s.d}</p></header><ol class="row">${s.cards.map(CARD).join('')}</ol></div>`}
+ else{const all=SECS.flatMap(s=>s.cards);h=`<div class="end"><ol class="thumbs">${all.map(c=>`<li>${PH(c,'mini')}<span>${c.t}</span></li>`).join('')}</ol><h2>저장해 두고, 찍기 전에 꺼내 보세요</h2><p class="url">zuply.co.kr/learn/cam</p><p class="by">@seunghwan.daily</p></div>`}
+ document.body.innerHTML=`<div class="frame">${h}<footer class="sf">ZUPLY Learn · 초록 선은 구도를 잡는 기준선입니다</footer></div>`}
+else{document.getElementById('secs').innerHTML=SECS.map(s=>`<section class="sec"><div class="sec-h"><h2>${s.h}</h2><em lang="en">${s.en}</em></div><p>${s.d}</p><ol class="cards">${s.cards.map(CARD).join('')}</ol></section>`).join('');
+ const tg=document.getElementById('tg');tg.onclick=()=>{const on=tg.getAttribute('aria-pressed')!=='true';tg.setAttribute('aria-pressed',on);document.body.classList.toggle('noov',!on)};
+ {let h;try{h=sessionStorage.getItem('learnHome')}catch(e){}const a=document.getElementById('home');a.href=h||(location.pathname.startsWith('/learn')?'/learn':'/');if(h)a.textContent='← ZUPLY Learn 카메라'}}
 """
 
 PAGE = """<!DOCTYPE html>
@@ -141,7 +194,7 @@ PAGE = """<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e9f3ee);--muted:light-dark(#56615b,#9db3a8);--green:#00a862;--green-ink:light-dark(#00754a,#3fd897);--line:light-dark(#d3e5db,#1f3a2d);--ol:light-dark(#1b2a22,#020604);--card:light-dark(#ffffff,#0e1d16)}}
+:root{{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e9f3ee);--muted:light-dark(#56615b,#9db3a8);--green:#00a862;--green-ink:light-dark(#00754a,#3fd897);--line:light-dark(#d3e5db,#1f3a2d);--mist:light-dark(#eafaf2,#0c2018)}}
 *{{box-sizing:border-box;min-width:0}}
 body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'IBM Plex Sans KR',system-ui,sans-serif}}
 .top{{background:var(--green);color:#fff;padding:clamp(24px,4vw,48px) max(5vw,16px)}}
@@ -149,25 +202,47 @@ body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'IBM Plex San
 .top h1{{font:700 clamp(32px,5.5vw,56px)/1.1 'Space Grotesk','IBM Plex Sans KR',sans-serif;letter-spacing:-.02em;margin:10px 0 0}}
 .top .en{{font:600 16px 'Space Grotesk',sans-serif;opacity:.85;margin:6px 0 0}}
 .top p{{margin:12px 0 0;max-width:56ch;opacity:.95}}
-main{{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,44px) max(5vw,16px)}}
-.note{{margin:0 0 20px;color:var(--muted)}}
-.cards{{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}}
-.card{{border:1.5px solid var(--ol);border-radius:18px;background:var(--card);padding:12px 12px 14px;display:flex;flex-direction:column;gap:8px}}
-.card h2{{margin:0;display:flex;align-items:center;gap:8px;font:700 18px/1.25 'Space Grotesk','IBM Plex Sans KR',sans-serif}}
-.card h2 b{{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 14px 'Space Grotesk',sans-serif;flex:none}}
-.pair{{display:grid;grid-template-columns:1fr 1fr;gap:8px}}
-.pair svg,.pair img{{width:100%;height:auto;aspect-ratio:2/3;border-radius:10px;border:1px solid var(--line);display:block;background:#fbfaf7;object-fit:cover}}
-.card p{{margin:0;font-size:15px;color:var(--muted)}}
-.more{{margin:28px 0 0;color:var(--muted)}}.more a{{color:var(--green-ink);font-weight:600}}
+main{{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,36px) max(5vw,16px)}}
+.bar{{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 8px;color:var(--muted)}}
+#tg{{font:600 15px 'IBM Plex Sans KR',sans-serif;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}}
+#tg[aria-pressed=true]{{background:var(--green);border-color:var(--green);color:#fff}}#tg:focus-visible{{outline:3px solid var(--green);outline-offset:2px}}
+.sec{{margin:32px 0 0}}.sec-h{{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}}
+.sec-h h2{{font:700 clamp(24px,3vw,30px)/1.2 'Space Grotesk','IBM Plex Sans KR',sans-serif;margin:0}}.sec-h em{{font:600 16px 'Space Grotesk',sans-serif;font-style:normal;color:var(--green-ink)}}
+.sec>p{{margin:2px 0 14px;color:var(--muted)}}
+.cards{{list-style:none;margin:0;padding:0;display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}}
+.card{{display:flex;flex-direction:column;gap:10px}}
+.ph{{position:relative;margin:0;border-radius:16px;overflow:hidden;aspect-ratio:2/3;background:var(--mist)}}
+.ph img,.ph svg{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}}
+.ph .no{{position:absolute;left:10px;top:10px;font:700 15px 'Space Grotesk',sans-serif;background:rgba(11,11,16,.72);color:#fff;border-radius:999px;padding:2px 10px}}
+body.noov .ov{{display:none}}
+.bd h3{{margin:0;font:700 19px/1.3 'Space Grotesk','IBM Plex Sans KR',sans-serif}}
+.meta{{margin:4px 0 0;display:flex;flex-wrap:wrap;gap:6px}}.meta span{{font-size:13px;font-weight:600;color:var(--green-ink);background:var(--mist);border-radius:999px;padding:1px 10px}}
+.tip{{margin:6px 0 0;color:var(--muted);font-size:15px}}
+.more{{margin:36px 0 0;color:var(--muted)}}.more a{{color:var(--green-ink);font-weight:600}}
 footer{{padding:24px max(5vw,16px);color:var(--muted);font-size:14px;text-align:center}}
-/* Instagram poster: open with ?poster, screenshot 1080 x 1350 */
-body.poster{{width:1080px;background:#fff;color:#0b0b10}}
-.poster .top{{padding:26px 48px 14px;background:#fff;color:#0b0b10;text-align:center}}.poster .top a,.poster .more,.poster footer,.poster .note{{display:none}}
-.poster .top h1{{font-size:60px;margin:0}}.poster .top .en{{color:#00754a;opacity:1;font-size:20px}}.poster .top p{{margin:8px auto 0;font-size:19px;max-width:none;color:#3d4842;opacity:1}}
-.poster main{{max-width:none;padding:6px 40px 0}}.poster .cards{{grid-template-columns:repeat(3,1fr);gap:10px 14px}}
-.poster .card{{padding:9px 10px 10px;border-radius:14px;gap:6px;background:#fff;border-color:#1b2a22}}.poster .card h2{{font-size:21px}}.poster .card h2 b{{width:24px;height:24px;font-size:13px;background:#0b0b10;color:#fff}}
-.poster .card p{{display:none}}.poster .pair{{gap:6px}}.poster .pair svg,.poster .pair img{{border-color:#e2ddd5}}
-.poster .wm{{display:block}}.wm{{display:none;text-align:center;font:600 20px 'Space Grotesk',sans-serif;color:#00754a;margin:10px 0 0}}
+/* Instagram carousel: ?slide=0..5, screenshot 1080 x 1350 */
+body.slide{{width:1080px;height:1350px;overflow:hidden;background:#f4f1ea;color:#0b0b10}}
+.frame{{position:relative;width:1080px;height:1350px;padding:56px 60px 96px;display:flex;flex-direction:column;justify-content:center}}
+.sf{{position:absolute;left:0;right:0;bottom:34px;text-align:center;font:600 19px 'Space Grotesk','IBM Plex Sans KR',sans-serif;color:#6b6a63}}
+.slide .ph{{border-radius:22px}}.slide .ph .no{{font-size:20px;left:14px;top:14px;padding:3px 14px}}
+.cover{{display:flex;flex-direction:column;gap:34px}}
+.mosaic{{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0 56px}}
+.ct small{{font:700 22px 'Space Grotesk','IBM Plex Sans KR',sans-serif;color:#00754a;letter-spacing:.02em}}
+.ct h1{{font:700 84px/1.08 'Space Grotesk','IBM Plex Sans KR',sans-serif;letter-spacing:-.03em;margin:14px 0 0}}
+.ct p{{font-size:28px;line-height:1.45;color:#3d4842;margin:16px 0 0}}
+.swipe{{display:inline-block;margin-top:22px;font:700 24px 'IBM Plex Sans KR',sans-serif;background:#00a862;color:#fff;border-radius:999px;padding:8px 24px}}
+.sec-slide header b{{font:700 24px 'Space Grotesk',sans-serif;color:#00754a}}
+.sec-slide h2{{font:700 88px/1.1 'Space Grotesk','IBM Plex Sans KR',sans-serif;letter-spacing:-.02em;margin:8px 0 0;display:flex;align-items:baseline;gap:20px}}
+.sec-slide h2 em{{font:600 30px 'Space Grotesk',sans-serif;font-style:normal;color:#00754a}}
+.sec-slide header p{{font-size:30px;color:#3d4842;margin:12px 0 0}}
+.row{{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}}
+.slide .bd h3{{font-size:33px;margin-top:8px}}.slide .meta{{margin-top:8px}}.slide .meta span{{font-size:20px;background:#e2efe7;color:#00754a;padding:2px 12px}}
+.slide .tip{{font-size:23px;line-height:1.5;color:#3d4842;margin-top:10px}}
+.end{{display:flex;flex-direction:column;align-items:center;text-align:center}}
+.thumbs{{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:12px;width:100%}}
+.thumbs span{{display:block;font-size:16px;font-weight:600;margin-top:6px;line-height:1.3}}.thumbs .ph .no{{font-size:14px;left:8px;top:8px;padding:1px 8px}}
+.end h2{{font:700 58px/1.25 'IBM Plex Sans KR',sans-serif;margin:72px 0 0;letter-spacing:-.02em}}
+.end .url{{font:700 40px 'Space Grotesk',sans-serif;color:#00754a;margin:26px 0 0}}.end .by{{font:600 28px 'Space Grotesk',sans-serif;margin:8px 0 0}}
 </style>
 </head>
 <body>
@@ -178,14 +253,13 @@ body.poster{{width:1080px;background:#fff;color:#0b0b10}}
   <p>{lead}</p>
 </header>
 <main>
-  <p class="note">{tag}</p>
-  <ol class="cards" id="cards"></ol>
+  <div class="bar"><button id="tg" type="button" aria-pressed="true">초록 기준선 보기</button><span>사진 위 초록 선은 사람의 자리, 시선, 화면을 나누는 기준입니다.</span></div>
+  <div id="secs"></div>
   <p class="more">왜 이렇게 찍는지 자세히 보려면 <a href="composition">구도 잡는 법</a> 강의에서 Before / After로 비교해 보세요.</p>
-  <p class="wm">@seunghwan.daily · zuply.co.kr/learn/cam</p>
 </main>
 <footer>© ZUPLY</footer>
 <script>
-const CARDS={cards},GID='{gid}';
+const SECS={secs},GID='{gid}',TITLE={jtitle},LEAD={jlead};
 {js}
 </script>
 </body>
@@ -212,16 +286,20 @@ def photo(gid, i):
 
 
 for gid, g in GUIDES.items():
-    cards = []
-    for i, c in enumerate(g['cards'], 1):
-        d = dict(t=c['t'], s=c['s'], p=c['p'], m=c['m'])
-        ph = photo(gid, i)
-        if ph:
-            d['ph'] = ph
-        cards.append(d)
-    print(gid, 'photos', sum(1 for c in cards if 'ph' in c), '/', len(cards))
-    html = PAGE.format(title=g['title'], en=g['en'], lead=g['lead'], tag=g['tag'], gid=gid,
-                       cards=json.dumps(cards, ensure_ascii=False), js=JS)
+    secs, n_ph = [], 0
+    for h, en, desc, items in SECTIONS[gid]:
+        cards = []
+        for it in items:
+            base = g['cards'][it['n'] - 1]
+            c = dict(t=it['t'], s=it['s'], lens=it['lens'], ht=it['ht'], m=it['m'], p=base['p'])
+            ph = photo(gid, it['n'])
+            if ph:
+                c['ph'] = ph; n_ph += 1
+            cards.append(c)
+        secs.append(dict(h=h, en=en, d=desc, cards=cards))
+    print(gid, 'photos', n_ph, '/', sum(len(x['cards']) for x in secs))
+    html = PAGE.format(title=g['title'], en=g['en'], lead=g['lead'], gid=gid, jtitle=json.dumps(g['title'], ensure_ascii=False),
+                       jlead=json.dumps(g['lead'], ensure_ascii=False), secs=json.dumps(secs, ensure_ascii=False), js=JS)
     d = root / gid
     d.mkdir(parents=True, exist_ok=True)
     (d / 'index.html').write_text(html, encoding='utf-8')
