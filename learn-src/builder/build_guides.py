@@ -18,7 +18,7 @@ HA, HB = '#5a3a24', '#2a1d14'
 
 DUO = [
  dict(t='어깨 나란히', s='가운데에 나란히. 어깨를 붙이고 같은 높이로.', p=dict(bg='wall', ppl=[dict(x=24, fy=86, k=1.45, c=A, hair=HA, smile=1), dict(x=37, fy=86, k=1.55, c=B, hair=HB, smile=1)]), m=[['v', 30], ['h', 45]]),
- dict(t='둘을 한쪽 1/3에', s='둘을 한 덩어리로 보고 1/3 선에. 나머지는 장소가 말한다.', p=dict(bg='park', hz=48, ppl=[dict(x=36, fy=82, k=.8, c=A, hair=HA), dict(x=44, fy=82, k=.86, c=B, hair=HB)]), m=[['thirds'], ['dot', 40, 60]]),
+ dict(t='둘을 한쪽 1/3에', s='둘을 한 덩어리로 보고 1/3 선에. 나머지는 장소가 말한다.', p=dict(bg='park', hz=48, ppl=[dict(x=38, fy=80, k=1.05, c=A, hair=HA), dict(x=47, fy=80, k=1.1, c=B, hair=HB)]), m=[['thirds'], ['dot', 42, 30]]),
  dict(t='앞뒤로 비켜서기', s='한 명은 앞, 한 명은 반걸음 뒤. 초점은 앞사람.', p=dict(bg='park', hz=40, bb=1, ppl=[dict(x=40, fy=80, k=1.1, c=B, hair=HB, blur=1.1), dict(x=22, fy=94, k=1.7, c=A, hair=HA, smile=1)]), m=[['arrow', 22, 70, 38, 38]]),
  dict(t='마주 보기', s='서로를 보면 이야기가 생긴다. 가슴 위로 가까이.', p=dict(bg='park', hz=40, bb=1.4, ppl=[dict(x=17, fy=112, k=2.3, c=A, hair=HA, gz=1, smile=1), dict(x=44, fy=112, k=2.4, c=B, hair=HB, gz=-1, smile=1)]), m=[['both', 21, 38, 39, 38]]),
  dict(t='같은 곳 바라보기', s='둘 다 한쪽을 보고, 그 앞에 여백을 남긴다.', p=dict(bg='sea', hz=46, ppl=[dict(x=38, fy=86, k=1.25, c=A, hair=HA, gz=-1), dict(x=48, fy=86, k=1.32, c=B, hair=HB, gz=-1)]), m=[['arrow', 34, 42, 8, 42], ['arrow', 44, 48, 18, 48]]),
@@ -32,16 +32,16 @@ DUO = [
 ]
 
 BASIC = [
- dict(t='삼분할', s='피사체를 1/3 선이나 교차점에. 가운데는 피한다.', p=dict(bg='park', hz=56, ppl=[dict(x=40, fy=72, k=1.15, c=B, hair=HB, gz=-1)]), m=[['thirds'], ['dot', 40, 30]]),
+ dict(t='삼분할', s='피사체를 1/3 선이나 교차점에. 가운데는 피한다.', p=dict(bg='park', hz=56, ppl=[dict(x=40, fy=78, k=1.3, c=B, hair=HB, gz=-1)]), m=[['thirds'], ['dot', 40, 30], ['arrow', 34, 38, 8, 38]]),
  dict(t='가운데 대칭', s='대칭이 멋진 곳은 일부러 정가운데에.', p=dict(bg='room', door=1, ppl=[dict(x=30, fy=80, k=1, c=A, hair=HA)]), m=[['v', 30], ['cross', 30, 46]]),
  dict(t='수평선 1/3', s='수평선은 반듯하게, 위나 아래 1/3 선에.', p=dict(bg='sea', hz=60, ppl=[]), m=[['h', 60], ['h', 30]]),
- dict(t='대각선', s='계단, 난간, 지붕선을 비스듬히 넣으면 움직임이 생긴다.', p=dict(bg='city', stairs=1, ppl=[dict(x=38, fy=46, k=.75, c=A, hair=HA)]), m=[['line', 4, 88, 56, 22]]),
+ dict(t='대각선', s='계단, 난간, 지붕선을 비스듬히 넣으면 움직임이 생긴다.', p=dict(bg='city', stairs=1, ppl=[dict(x=36, fy=80, k=1.55, c=A, hair=HA)]), m=[['line', 4, 88, 56, 22]]),
  dict(t='리딩 라인', s='길과 난간이 피사체로 모이게 선다.', p=dict(bg='trees', hz=42, road=1, vx=30, ppl=[dict(x=30, fy=52, k=.45, c=B, hair=HB)]), m=[['line', 4, 90, 29, 44], ['line', 56, 90, 31, 44]]),
  dict(t='액자 구도', s='문, 창, 나뭇가지 사이로 찍어 테두리를 만든다.', p=dict(bg='park', hz=56, door=1, ppl=[dict(x=30, fy=80, k=1, c=B, hair=HB)]), m=[['rect', 11, 14, 38, 74]]),
- dict(t='큰 여백', s='작은 피사체와 넓은 빈 공간. 하늘이나 벽을 크게.', p=dict(bg='beach', sky='pale', hz=74, ppl=[dict(x=42, fy=86, k=.55, c=A, hair=HA)]), m=[['rect', 4, 4, 52, 62], ['dot', 42, 76]]),
+ dict(t='큰 여백', s='작은 피사체와 넓은 빈 공간. 하늘이나 벽을 크게.', p=dict(bg='beach', sky='pale', hz=74, ppl=[dict(x=47, fy=86, k=.55, c=A, hair=HA)]), m=[['rect', 4, 4, 52, 62], ['dot', 47, 70]]),
  dict(t='반영', s='물웅덩이나 유리에 비친 모습을 아래에 함께.', p=dict(bg='city', hz=50, puddle=1, ppl=[dict(x=30, fy=50, k=1, c=B, hair=HB)]), m=[['h', 50], ['both', 30, 20, 30, 80]]),
- dict(t='반복과 패턴', s='같은 모양이 줄지어 있으면 리듬이 생긴다. 하나만 다르게.', p=dict(bg='park', hz=60, rows=1, ppl=[dict(x=40, fy=80, k=.8, c='#e5484d', hair=HA)]), m=[['line', 6, 60, 54, 60], ['ring', 40, 66, 9]]),
- dict(t='전경 넣기', s='앞에 꽃이나 잎을 걸쳐 깊이를 만든다.', p=dict(bg='park', hz=48, fg=1, ppl=[dict(x=38, fy=74, k=.9, c=A, hair=HA)]), m=[['rect', 2, 66, 26, 22], ['dot', 38, 50]]),
+ dict(t='반복과 패턴', s='같은 모양이 줄지어 있으면 리듬이 생긴다. 하나만 다르게.', p=dict(bg='park', hz=60, rows=1, ppl=[dict(x=46, fy=86, k=1.45, c='#e5484d', hair=HA)]), m=[['v', 8], ['v', 18], ['v', 28], ['ring', 46, 42, 9]]),
+ dict(t='전경 넣기', s='앞에 꽃이나 잎을 걸쳐 깊이를 만든다.', p=dict(bg='park', hz=48, fg=1, ppl=[dict(x=34, fy=84, k=1.5, c=A, hair=HA)]), m=[['rect', 2, 60, 24, 28], ['dot', 34, 37]]),
  dict(t='낮은 앵글', s='무릎을 굽혀 올려 찍으면 길어 보이고 배경이 하늘이 된다.', p=dict(bg='park', hz=82, low=1, ppl=[dict(x=30, fy=90, k=2, c=B, hair=HB)]), m=[['arrow', 10, 86, 24, 50]]),
  dict(t='위에서 내려 찍기', s='책상 위 물건과 음식은 바로 위에서 가지런히.', p=dict(top=1), m=[['thirds']]),
 ]
