@@ -94,9 +94,9 @@ SECTIONS = {
 
 GUIDES = {
     'duo-guide': dict(title='둘이 함께 찍는 12장면', en='12 Shots for Two', cards=DUO,
-                      lead='거리, 시선, 움직임, 장소. 네 가지만 바꿔도 커플, 친구, 가족 사진이 달라집니다.'),
+                      lead='거리, 시선과 움직임, 장소와 빛. 세 가지만 바꿔도 커플, 친구, 가족 사진이 달라집니다.'),
     'composition-guide': dict(title='한 장으로 보는 구도 12', en='12 Ways to Frame a Shot', cards=BASIC,
-                              lead='자리, 선, 겹침, 시점. 사람·풍경·사물 어디에나 쓰는 구도 12가지.'),
+                              lead='어디에 둘까, 선과 테두리, 겹침과 시점. 사람·풍경·사물 어디에나 쓰는 구도 12가지.'),
 }
 
 JS = r"""
@@ -165,19 +165,30 @@ function OV(ms){const G='#00c46a',L=(d,w=1.2,ex='')=>`<path d="${d}" stroke="#ff
   if(k==='dot')g+=`<circle cx="${a[0]}" cy="${a[1]}" r="1.9" fill="${G}" stroke="#fff" stroke-width=".9"/>`}
  return g}
 const BASE=location.protocol==='file:'?'.':(location.pathname.startsWith('/learn')?'/learn/':'/')+GID;
-const PH=(c,cls='')=>`<figure class="ph ${cls}">${c.ph?`<img src="${BASE}/photos/${c.ph}" alt="${c.t} 예시 사진" width="600" height="900">`:`<svg viewBox="0 0 60 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${PIC(c.p,'c'+c.no)}</svg>`}<svg class="ov" viewBox="0 0 60 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${OV(c.m)}</svg><b class="no">${String(c.no).padStart(2,'0')}</b></figure>`;
+const PH=(c,cls='')=>`<figure class="ph ${cls}">${c.ph?`<img src="${BASE}/photos/${c.ph}" alt="${c.t}${TX.alt}" width="600" height="900">`:`<svg viewBox="0 0 60 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${PIC(c.p,'c'+c.no)}</svg>`}<svg class="ov" viewBox="0 0 60 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${OV(c.m)}</svg><b class="no">${String(c.no).padStart(2,'0')}</b></figure>`;
 const CARD=c=>`<li class="card">${PH(c)}<div class="bd"><h3>${c.t}</h3><p class="meta"><span>${c.lens}</span><span>${c.ht}</span></p><p class="tip">${c.s}</p></div></li>`;
+const EN=window.LANG==='en';
+if(EN)SECS.forEach((s,i)=>{const t=I18N.sections[i];s.h=t.h;s.d=t.d;s.en='';s.cards.forEach((c,j)=>{const x=t.cards[j];c.t=x.t;c.s=x.s;c.lens=x.lens;c.ht=x.ht})});
+const TX=EN?{title:I18N.title,lead:I18N.lead,kicker:I18N.ui.kicker,swipe:I18N.ui.swipe,end:I18N.ui.end_title,foot:I18N.ui.slide_foot,alt:' example photo'}
+ :{title:TITLE,lead:LEAD,kicker:'구도 가이드',swipe:'옆으로 넘겨 보세요',end:'저장해 두고, 찍기 전에 꺼내 보세요',foot:'초록 선은 구도를 잡는 기준선입니다',alt:' 예시 사진'};
 let no=0;SECS.forEach(s=>s.cards.forEach(c=>c.no=++no));
 const params=new URLSearchParams(location.search),SL=params.get('slide');
 if(SL!==null){const i=+SL,last=SECS.length+1;document.body.className='slide';let h='';
  if(i===0){const pick=SECS.flatMap(s=>s.cards).filter((c,k)=>[0,3,5,6,8,10].includes(k));
-  h=`<div class="cover"><div class="ct"><small>ZUPLY LEARN · 구도 가이드</small><h1>${TITLE}</h1><p>${LEAD}</p><span class="swipe">옆으로 넘겨 보세요 →</span></div><div class="mosaic">${pick.map(c=>PH(c,'mini')).join('')}</div></div>`}
+  h=`<div class="cover"><div class="ct"><small>ZUPLY LEARN · ${TX.kicker}</small><h1>${TX.title}</h1><p>${TX.lead}</p><span class="swipe">${TX.swipe} →</span></div><div class="mosaic">${pick.map(c=>PH(c,'mini')).join('')}</div></div>`}
  else if(i<last){const s=SECS[i-1];h=`<div class="sec-slide"><header><b>${i}/${SECS.length}</b><h2>${s.h}<em>${s.en}</em></h2><p>${s.d}</p></header><ol class="row">${s.cards.map(CARD).join('')}</ol></div>`}
- else{const all=SECS.flatMap(s=>s.cards);h=`<div class="end"><ol class="thumbs">${all.map(c=>`<li>${PH(c,'mini')}<span>${c.t}</span></li>`).join('')}</ol><h2>저장해 두고, 찍기 전에 꺼내 보세요</h2><p class="url">zuply.co.kr/learn/cam</p><p class="by">@seunghwan.daily</p></div>`}
- document.body.innerHTML=`<div class="frame">${h}<footer class="sf">ZUPLY Learn · zuply.co.kr/learn · 초록 선은 구도를 잡는 기준선입니다</footer></div>`}
+ else{const all=SECS.flatMap(s=>s.cards);h=`<div class="end"><ol class="thumbs">${all.map(c=>`<li>${PH(c,'mini')}<span>${c.t}</span></li>`).join('')}</ol><h2>${TX.end}</h2><p class="url">zuply.co.kr/learn/cam</p><p class="by">@seunghwan.daily</p></div>`}
+ document.body.innerHTML=`<div class="frame">${h}<footer class="sf">ZUPLY Learn · zuply.co.kr/learn · ${TX.foot}</footer></div>`}
 else{document.getElementById('secs').innerHTML=SECS.map(s=>`<section class="sec"><div class="sec-h"><h2>${s.h}</h2><em lang="en">${s.en}</em></div><p>${s.d}</p><ol class="cards">${s.cards.map(CARD).join('')}</ol></section>`).join('');
+ if(EN){const U=I18N.ui;document.documentElement.lang='en';document.title=I18N.title+' · ZUPLY Learn';
+  document.querySelector('.top h1').textContent=I18N.title;document.querySelector('.top p').textContent=I18N.lead;
+  document.getElementById('tg').textContent=U.toggle;document.getElementById('bartx').textContent=U.bar;
+  document.getElementById('more').innerHTML=`${U.more_before}<a href="composition">${U.more_link}</a>${U.more_after}`;
+  document.getElementById('ftr').textContent='© ZUPLY · '+U.footer_1}
+ const lb=document.getElementById('langBtn');lb.textContent=EN?'한국어':'English';lb.setAttribute('aria-label',EN?'한국어로 보기':'View in English');
+ lb.onclick=()=>{const u=new URL(location.href);u.searchParams.set('lang',EN?'ko':'en');location.href=u.href};
  const tg=document.getElementById('tg');tg.onclick=()=>{const on=tg.getAttribute('aria-pressed')!=='true';tg.setAttribute('aria-pressed',on);document.body.classList.toggle('noov',!on)};
- {let h;try{h=sessionStorage.getItem('learnHome')}catch(e){}const a=document.getElementById('home');a.href=h||(location.pathname.startsWith('/learn')?'/learn':'/');if(h)a.textContent='← ZUPLY Learn 카메라'}}
+ {let h;try{h=sessionStorage.getItem('learnHome')}catch(e){}const a=document.getElementById('home');a.href=h||(location.pathname.startsWith('/learn')?'/learn':'/');if(h)a.textContent=EN?'← ZUPLY Learn Camera':'← ZUPLY Learn 카메라'}}
 """
 
 PAGE = """<!DOCTYPE html>
@@ -196,6 +207,8 @@ PAGE = """<!DOCTYPE html>
 :root{{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e9f3ee);--muted:light-dark(#56615b,#9db3a8);--green:#00a862;--green-ink:light-dark(#00754a,#3fd897);--line:light-dark(#d3e5db,#1f3a2d);--mist:light-dark(#eafaf2,#0c2018)}}
 *{{box-sizing:border-box;min-width:0}}
 body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'IBM Plex Sans KR',system-ui,sans-serif}}
+.lang{{float:right;font:600 15px 'Space Grotesk','IBM Plex Sans KR',sans-serif;min-height:40px;padding:0 18px;border-radius:999px;border:1.5px solid #fff;background:transparent;color:#fff;cursor:pointer}}.lang:focus-visible{{outline:3px solid #fff;outline-offset:2px}}
+[data-lang=en] .top .en,[data-lang=en] .sec-h em{{display:none}}
 .top{{background:var(--green);color:#fff;padding:clamp(24px,4vw,48px) max(5vw,16px,calc((100% - 1240px) / 2 + max(5vw,16px)))}}
 .top a{{color:#fff;text-decoration:none;font:600 14px 'Space Grotesk',sans-serif;opacity:.9}}.top a:hover{{text-decoration:underline;opacity:1}}
 .top h1{{font:700 clamp(32px,5.5vw,56px)/1.1 'Space Grotesk','IBM Plex Sans KR',sans-serif;letter-spacing:-.02em;margin:10px 0 0}}
@@ -247,22 +260,24 @@ body.slide{{width:1080px;height:1350px;overflow:hidden;background:#f4f1ea;color:
 .end h2{{font:700 58px/1.25 'IBM Plex Sans KR',sans-serif;margin:72px 0 0;letter-spacing:-.02em}}
 .end .url{{font:700 40px 'Space Grotesk',sans-serif;color:#00754a;margin:26px 0 0}}.end .by{{font:600 28px 'Space Grotesk',sans-serif;margin:8px 0 0}}
 </style>
+<script>window.LANG=(()=>{{try{{const q=new URLSearchParams(location.search).get('lang');if(q==='ko'||q==='en'){{localStorage.setItem('learnLang',q);return q}}const s=localStorage.getItem('learnLang');if(s==='ko'||s==='en')return s}}catch(e){{}}return (navigator.language||'ko').toLowerCase().startsWith('ko')?'ko':'en'}})();document.documentElement.dataset.lang=window.LANG;</script>
 </head>
 <body>
 <header class="top">
+  <button class="lang" id="langBtn" type="button">English</button>
   <a class="home" id="home" href="/">← ZUPLY Learn</a>
   <h1>{title}</h1>
   <div class="en" lang="en">{en}</div>
   <p>{lead}</p>
 </header>
 <main>
-  <div class="bar"><button id="tg" type="button" aria-pressed="true">초록 기준선 보기</button><span>사진 위 초록 선은 사람의 자리, 시선, 화면을 나누는 기준입니다.</span></div>
+  <div class="bar"><button id="tg" type="button" aria-pressed="true">초록 기준선 보기</button><span id="bartx">사진 위 초록 선은 사람의 자리, 시선, 화면을 나누는 기준입니다.</span></div>
   <div id="secs"></div>
-  <p class="more">왜 이렇게 찍는지 자세히 보려면 <a href="composition">구도 잡는 법</a> 강의에서 Before / After로 비교해 보세요.</p>
+  <p class="more" id="more">왜 이렇게 찍는지 자세히 보려면 <a href="composition">구도 잡는 법</a> 강의에서 Before / After로 비교해 보세요.</p>
 </main>
-<footer>© ZUPLY · 사진과 그림의 무단 복제·재배포를 금지합니다. 링크 공유는 자유롭게 해 주세요.<br>Photos and illustrations © ZUPLY. Please share the link instead of the images.</footer>
+<footer id="ftr">© ZUPLY · 사진과 그림의 무단 복제·재배포를 금지합니다. 링크 공유는 자유롭게 해 주세요.<br>Photos and illustrations © ZUPLY. Please share the link instead of the images.</footer>
 <script>
-const SECS={secs},GID='{gid}',TITLE={jtitle},LEAD={jlead};
+const SECS={secs},GID='{gid}',TITLE={jtitle},LEAD={jlead},I18N={i18n};
 {js}
 </script>
 </body>
@@ -270,6 +285,8 @@ const SECS={secs},GID='{gid}',TITLE={jtitle},LEAD={jlead};
 """
 
 root = Path('public/learn')
+# 영어 번역 (한국어/English 선택): 카드·섹션 순서는 SECTIONS 와 같다
+I18N_GUIDES = json.loads((Path(__file__).resolve().parent / 'i18n' / 'guides_en.json').read_text(encoding='utf-8'))
 SRC = Path(__file__).resolve().parent.parent / 'guide-photos'
 # 모든 가이드 사진에 새기는 워터마크 (오른쪽 아래 배지 + 가운데 옅은 대각선). 다시 만들기: make_watermark.swift
 WATERMARK = Path(__file__).resolve().parent / 'watermark.png'
@@ -306,7 +323,8 @@ for gid, g in GUIDES.items():
         secs.append(dict(h=h, en=en, d=desc, cards=cards))
     print(gid, 'photos', n_ph, '/', sum(len(x['cards']) for x in secs))
     html = PAGE.format(title=g['title'], en=g['en'], lead=g['lead'], gid=gid, jtitle=json.dumps(g['title'], ensure_ascii=False),
-                       jlead=json.dumps(g['lead'], ensure_ascii=False), secs=json.dumps(secs, ensure_ascii=False), js=JS)
+                       jlead=json.dumps(g['lead'], ensure_ascii=False), secs=json.dumps(secs, ensure_ascii=False), js=JS,
+                       i18n=json.dumps(I18N_GUIDES[gid], ensure_ascii=False))
     d = root / gid
     d.mkdir(parents=True, exist_ok=True)
     (d / 'index.html').write_text(html, encoding='utf-8')

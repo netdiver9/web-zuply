@@ -1,5 +1,5 @@
 """Build phone/ and network/ lessons from the computer lesson template."""
-import re, sys
+import re, sys, json
 from pathlib import Path
 
 ROOT = Path(sys.argv[1])
@@ -32,8 +32,18 @@ def base(s):
     # bilingual panel + glossary box
     s = sub1(s, '<h2 id="ttl"></h2>', '<h2 id="ttl"></h2>\n    <p class="te" id="tte" lang="en"></p>')
     s = sub1(s, '<p id="txt"></p>', '<p id="txt"></p>\n    <p class="xe" id="txte" lang="en"></p>')
-    s = sub1(s, '<div class="key"><b>핵심</b><p id="key"></p></div>', '<div class="key"><b>핵심 <span lang="en" style="font-weight:600;opacity:.75">Key point</span></b><p id="key"></p><p class="ke" id="keye" lang="en"></p></div>\n    <div class="gls" id="gls"></div>')
-    s = sub1(s, "fill('ttl',st.t);fill('txt',st.x);fill('key',st.k);", "fill('ttl',st.t);fill('txt',st.x);fill('key',st.k);panelExtra(st);")
+    s = sub1(s, '<div class="key"><b>핵심</b><p id="key"></p></div>', '<div class="key"><b><span class="ko">핵심 </span><span lang="en" class="kp">Key point</span></b><p id="key"></p><p class="ke" id="keye" lang="en"></p></div>\n    <div class="gls" id="gls"></div>')
+    s = sub1(s, "fill('ttl',st.t);fill('txt',st.x);fill('key',st.k);", "fill('ttl',EN?st.te:st.t);fill('txt',EN?(st.xe||st.se):st.x);fill('key',EN?st.ke:st.k);panelExtra(st);")
+    # language switch (KO / EN): strings that live in the template
+    s = sub1(s, '<button class="btn" id="play">자동 재생</button>', '<button class="btn" id="langBtn" hidden></button>\n    <button class="btn" id="play">자동 재생</button>')
+    s = sub1(s, "$('num').textContent=`${cur+1} / ${STEPS.length}단계`;", "$('num').textContent=EN?`Step ${cur+1} / ${STEPS.length}`:`${cur+1} / ${STEPS.length}단계`;")
+    s = sub1(s, "return `<div class=\"met\"><span>${MLAB[i]}</span><b class=\"${c}${old[i]!==v?' flip':''}\">${v}</b></div>`",
+             "const w=EN&&I18N.m&&I18N.m[cur]?I18N.m[cur][i]:v;return `<div class=\"met\"><span>${EN&&I18N.mlab?I18N.mlab[i]:MLAB[i]}</span><b class=\"${c}${old[i]!==w?' flip':''}\">${w}</b></div>`")
+    s = sub1(s, "cur===STEPS.length-1?'처음부터':'다음'", "cur===STEPS.length-1?T('처음부터'):T('다음')")
+    s = sub1(s, "$('play').textContent=v?'일시 정지':'자동 재생';$('rplay').textContent=v?'일시 정지':'자동 재생'", "$('play').textContent=v?T('일시 정지'):T('자동 재생');$('rplay').textContent=v?T('일시 정지'):T('자동 재생')")
+    s = sub1(s, 'aria-label="${i+1}단계: ${s.t}"', 'aria-label="${EN?`Step ${i+1}: ${s.te}`:`${i+1}단계: ${s.t}`}"')
+    s = sub1(s, '<small>${i+1}단계 · Step ${i+1}</small><strong>${s.t}</strong><em lang="en">${s.te}</em><span>${s.s}</span><span class="en" lang="en">${s.se}</span>',
+             '${EN?`<small>Step ${i+1}</small><strong>${s.te}</strong><span>${s.se}</span>`:`<small>${i+1}단계 · Step ${i+1}</small><strong>${s.t}</strong><em lang="en">${s.te}</em><span>${s.s}</span><span class="en" lang="en">${s.se}</span>`}')
     # hover / tap / focus tooltips on diagram items
     s = sub1(s, '<g class="nd" id="n-${id}">', '<g class="nd" id="n-${id}" tabindex="0" role="img" aria-label="${n.e||n.l}">')
     s = sub1(s, "const ro=new ResizeObserver(()=>render());ro.observe(svg);", FEAT_JS.replace('__GLOSS__', gloss_json()).replace('__GSKIP__', gloss_skip()) + "const ro=new ResizeObserver(()=>render());ro.observe(svg);")
@@ -159,6 +169,7 @@ FEAT_CSS = (".te{margin:-4px 0 0;font:600 17px/1.3 'Space Grotesk',sans-serif;co
   ".xe{margin:0;font:15px/1.6 'Space Grotesk',system-ui,sans-serif;color:var(--muted)}"
   ".ke{margin:6px 0 0!important;font:14px/1.55 'Space Grotesk',system-ui,sans-serif;color:var(--muted)}"
   ".te:empty,.xe:empty,.ke:empty,.gls:empty{display:none}"
+  ".key .kp{font-weight:600;opacity:.75}[data-lang=en] .key .ko{display:none}[data-lang=en] .key .kp{opacity:1}"
   ".gl{text-decoration:underline dotted var(--green);text-underline-offset:3px;cursor:help}"
   ".gls{border:1px solid var(--line);border-radius:16px;padding:12px 16px}"
   ".gls>b{display:block;color:var(--green-ink);margin-bottom:4px}"
@@ -175,6 +186,8 @@ const GSKIP=__GSKIP__;const mask=t=>{for(const w of GSKIP)t=t.split(w).join('\u0
 function glossTerms(text){const out=[];if(!text)return out;const m=mask(text);for(const k of Object.keys(GLOSS).sort((a,b)=>b.length-a.length)){if(m.includes(k)&&!out.some(o=>o.includes(k)))out.push(k)}return out}
 function withGloss(text,terms){let m=mask(text);const mk2=[];for(const k of terms){const i=m.indexOf(k);if(i<0)continue;mk2.push([i,k]);m=m.slice(0,i)+'\u0002'.repeat(k.length)+m.slice(i+k.length)}mk2.sort((a,b)=>a[0]-b[0]);let h='',p=0;for(const[i,k]of mk2){h+=esc(text.slice(p,i))+`<span class="gl" tabindex="0" title="${esc(GLOSS[k][1])}">${esc(k)}</span>`;p=i+k.length}return h+esc(text.slice(p))}
 function panelExtra(st){const terms=glossTerms((st.x||'')+' '+(st.k||''));
+ if(EN){$('txt').textContent=st.xe||st.se||'';$('tte').textContent='';$('txte').textContent='';$('keye').textContent='';
+  $('gls').innerHTML=terms.length?`<b>Terms</b><dl>${terms.map(k=>{const g=GLOSS[k];return `<div><dt>${esc(g[0])}</dt><dd>${esc(g[2]||g[1])}</dd></div>`}).join('')}</dl>`:'';return}
  const tx=$('txt');tx.innerHTML=withGloss(st.x||'',glossTerms(st.x||''));
  $('tte').textContent=st.te||'';$('txte').textContent=st.xe||st.se||'';$('keye').textContent=st.ke||'';
  $('gls').innerHTML=terms.length?`<b>용어 <span lang="en">Terms</span></b><dl>${terms.map(k=>{const g=GLOSS[k];return `<div><dt>${esc(k)}<span lang="en">${esc(g[0])}</span></dt><dd>${esc(g[1])}<i lang="en">${esc(g[2]||'')}</i></dd></div>`}).join('')}</dl>`:''}
@@ -190,6 +203,37 @@ svg.addEventListener('focusout',()=>{tip.hidden=true});
 """
 
 
+LANG_JS = r"""
+const EN=typeof I18N!=='undefined'&&window.LANG==='en';
+const UI_EN={'자동 재생':'Autoplay','일시 정지':'Pause','이전':'Back','다음':'Next','처음부터':'Start over','릴스 모드':'Reels mode','닫기':'Close'};
+const T=k=>EN&&UI_EN[k]||k;
+if(typeof I18N!=='undefined'){const lb=document.getElementById('langBtn');lb.hidden=false;lb.textContent=EN?'한국어':'English';
+ lb.setAttribute('aria-label',EN?'한국어로 보기':'View in English');
+ lb.onclick=()=>{const u=new URL(location.href);u.searchParams.set('lang',EN?'ko':'en');location.href=u.href}}
+if(EN){const q=(sel)=>document.querySelector(sel);document.documentElement.lang='en';document.title=I18N.title;
+ q('.top h1').textContent=I18N.h1;q('.top h1+p').innerHTML=I18N.lead;q('#dia').setAttribute('aria-label',I18N.aria);
+ q('.note-s').textContent=I18N.note;q('#play').textContent=T('자동 재생');q('#reelBtn').textContent=T('릴스 모드');
+ q('#prev').textContent=T('이전');q('#rplay').textContent=T('일시 정지');q('#rclose').textContent=T('닫기');
+ q('.rhint').textContent='Screen-record, then crop the middle 9:16 area for Reels';
+ const h2=q('.toc h2');if(h2)h2.textContent='Full flow'}
+"""
+
+LANG_HEAD = """<script>window.LANG=(()=>{try{const q=new URLSearchParams(location.search).get('lang');if(q==='ko'||q==='en'){localStorage.setItem('learnLang',q);return q}const s=localStorage.getItem('learnLang');if(s==='ko'||s==='en')return s}catch(e){}return (navigator.language||'ko').toLowerCase().startsWith('ko')?'ko':'en'})();document.documentElement.dataset.lang=window.LANG;</script>
+"""
+
+
+def with_i18n(name, html):
+    """번역 데이터가 있는 레슨에 언어 선택(한국어/English)을 붙인다. learn-src/builder/i18n/lessons_en.json"""
+    tr = I18N_LESSONS.get(name)
+    if not tr:
+        return html
+    html = sub1(html, "</head>", LANG_HEAD + "</head>")
+    return sub1(html, "const NODES=", "const I18N=" + json.dumps(tr, ensure_ascii=False) + ";\nconst NODES=")
+
+
+I18N_LESSONS = json.loads((Path(__file__).resolve().parent / "i18n" / "lessons_en.json").read_text(encoding="utf-8"))
+
+
 def lesson(s, *, title, h1, lead, aria, note, rtitle, data):
     s = base(s)
     s = sub1(s, "<title>컴퓨터의 원리</title>", f"<title>{title}</title>")
@@ -199,7 +243,7 @@ def lesson(s, *, title, h1, lead, aria, note, rtitle, data):
     s = sub1(s, "<span>How a Computer Works</span>", f"<span>{rtitle}</span>")
     a, b = s.index("const NODES="), s.index("const MLAB=")
     b = s.index("\n", b) + 1
-    return s[:a] + data.strip() + "\n" + s[b:]
+    return s[:a] + data.strip() + "\n" + LANG_JS + s[b:]
 
 
 PHONE = r"""
@@ -306,5 +350,5 @@ out['computer'] = base(TPL).replace('const NODES=', 'const ZONES=[];\nconst NODE
 for name, html in out.items():
     d = ROOT / "public/learn" / name
     d.mkdir(parents=True, exist_ok=True)
-    (d / "index.html").write_text(html, encoding="utf-8")
+    (d / "index.html").write_text(with_i18n(name, html), encoding="utf-8")
     print("wrote", d / "index.html", len(html))

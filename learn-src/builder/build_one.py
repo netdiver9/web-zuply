@@ -15,5 +15,5 @@ exec(compile(data.read_text(encoding="utf-8"), str(data), "exec"), g)
 for name, html in g["out"].items():
     d = Path("public/learn") / name
     d.mkdir(parents=True, exist_ok=True)
-    (d / "index.html").write_text(html, encoding="utf-8")
+    (d / "index.html").write_text(g["with_i18n"](name, html), encoding="utf-8")
     print("wrote", d / "index.html")
