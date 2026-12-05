@@ -2,7 +2,7 @@
 Usage (zuply folder): python3 learn-src/builder/build_guides.py
 Writes public/learn/<id>/index.html for every guide in GUIDES.
 Add ?poster to the URL for the 1080 px wide Instagram version (screenshot it at 1080 x 1350)."""
-import json
+import json, subprocess
 from pathlib import Path
 
 # ---------------------------------------------------------------- the cards
@@ -122,7 +122,8 @@ function MAP(c){const p=c.p,ppl=p.ppl||[];let g=`<rect width="60" height="90" fi
   if(k==='ring')g+=`<circle cx="${a[0]}" cy="${a[1]}" r="${a[2]}" fill="none" stroke="${RED}" stroke-width="${W}"/>`}
  return `<defs>${defs}</defs>${g}`}
 const svg=(inner,label)=>`<svg viewBox="0 0 60 90" role="img" aria-label="${label}">${inner}</svg>`;
-document.getElementById('cards').innerHTML=CARDS.map((c,i)=>`<li class="card"><h2><b>${i+1}</b>${c.t}</h2><div class="pair">${svg(MAP(c),c.t+' 도식')}${svg(PIC(c.p,'c'+i),c.t+' 예시')}</div><p>${c.s}</p></li>`).join('');
+const BASE=location.protocol==='file:'?'.':(location.pathname.startsWith('/learn')?'/learn/':'/')+GID;
+document.getElementById('cards').innerHTML=CARDS.map((c,i)=>`<li class="card"><h2><b>${i+1}</b>${c.t}</h2><div class="pair">${svg(MAP(c),c.t+' 도식')}${c.ph?`<img src="${BASE}/photos/${c.ph}" alt="${c.t} 예시 사진" width="600" height="900" loading="lazy">`:svg(PIC(c.p,'c'+i),c.t+' 예시')}</div><p>${c.s}</p></li>`).join('');
 if(location.search.includes('poster'))document.body.classList.add('poster');
 {let h;try{h=sessionStorage.getItem('learnHome')}catch(e){}const a=document.getElementById('home');a.href=h||(location.pathname.startsWith('/learn')?'/learn':'/');if(h)a.textContent='← ZUPLY Learn 카메라'}
 """
@@ -155,7 +156,7 @@ main{{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,44px) max(5vw,16px)}
 .card h2{{margin:0;display:flex;align-items:center;gap:8px;font:700 18px/1.25 'Space Grotesk','IBM Plex Sans KR',sans-serif}}
 .card h2 b{{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 14px 'Space Grotesk',sans-serif;flex:none}}
 .pair{{display:grid;grid-template-columns:1fr 1fr;gap:8px}}
-.pair svg{{width:100%;height:auto;aspect-ratio:2/3;border-radius:10px;border:1px solid var(--line);display:block;background:#fbfaf7}}
+.pair svg,.pair img{{width:100%;height:auto;aspect-ratio:2/3;border-radius:10px;border:1px solid var(--line);display:block;background:#fbfaf7;object-fit:cover}}
 .card p{{margin:0;font-size:15px;color:var(--muted)}}
 .more{{margin:28px 0 0;color:var(--muted)}}.more a{{color:var(--green-ink);font-weight:600}}
 footer{{padding:24px max(5vw,16px);color:var(--muted);font-size:14px;text-align:center}}
@@ -165,7 +166,7 @@ body.poster{{width:1080px;background:#fff;color:#0b0b10}}
 .poster .top h1{{font-size:60px;margin:0}}.poster .top .en{{color:#00754a;opacity:1;font-size:20px}}.poster .top p{{margin:8px auto 0;font-size:19px;max-width:none;color:#3d4842;opacity:1}}
 .poster main{{max-width:none;padding:6px 40px 0}}.poster .cards{{grid-template-columns:repeat(3,1fr);gap:10px 14px}}
 .poster .card{{padding:9px 10px 10px;border-radius:14px;gap:6px;background:#fff;border-color:#1b2a22}}.poster .card h2{{font-size:21px}}.poster .card h2 b{{width:24px;height:24px;font-size:13px;background:#0b0b10;color:#fff}}
-.poster .card p{{display:none}}.poster .pair{{gap:6px}}.poster .pair svg{{border-color:#e2ddd5}}
+.poster .card p{{display:none}}.poster .pair{{gap:6px}}.poster .pair svg,.poster .pair img{{border-color:#e2ddd5}}
 .poster .wm{{display:block}}.wm{{display:none;text-align:center;font:600 20px 'Space Grotesk',sans-serif;color:#00754a;margin:10px 0 0}}
 </style>
 </head>
@@ -184,7 +185,7 @@ body.poster{{width:1080px;background:#fff;color:#0b0b10}}
 </main>
 <footer>© ZUPLY</footer>
 <script>
-const CARDS={cards};
+const CARDS={cards},GID='{gid}';
 {js}
 </script>
 </body>
@@ -192,9 +193,35 @@ const CARDS={cards};
 """
 
 root = Path('public/learn')
+SRC = Path(__file__).resolve().parent.parent / 'guide-photos'
+
+
+def photo(gid, i):
+    """learn-src/guide-photos/<gid>/NN.(jpg|png|webp) -> public/learn/<gid>/photos/NN.jpg (600 x 900, 2:3 crop)."""
+    for ext in ('jpg', 'jpeg', 'png', 'webp'):
+        src = SRC / gid / f'{i:02d}.{ext}'
+        if src.exists():
+            out = root / gid / 'photos' / f'{i:02d}.jpg'
+            out.parent.mkdir(parents=True, exist_ok=True)
+            if not out.exists() or out.stat().st_mtime < src.stat().st_mtime:
+                subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(src), '-vf',
+                                'scale=600:900:force_original_aspect_ratio=increase:flags=lanczos,crop=600:900',
+                                '-q:v', '3', str(out)], check=True)
+            return out.name
+    return None
+
+
 for gid, g in GUIDES.items():
-    html = PAGE.format(title=g['title'], en=g['en'], lead=g['lead'], tag=g['tag'],
-                       cards=json.dumps([dict(t=c['t'], s=c['s'], p=c['p'], m=c['m']) for c in g['cards']], ensure_ascii=False), js=JS)
+    cards = []
+    for i, c in enumerate(g['cards'], 1):
+        d = dict(t=c['t'], s=c['s'], p=c['p'], m=c['m'])
+        ph = photo(gid, i)
+        if ph:
+            d['ph'] = ph
+        cards.append(d)
+    print(gid, 'photos', sum(1 for c in cards if 'ph' in c), '/', len(cards))
+    html = PAGE.format(title=g['title'], en=g['en'], lead=g['lead'], tag=g['tag'], gid=gid,
+                       cards=json.dumps(cards, ensure_ascii=False), js=JS)
     d = root / gid
     d.mkdir(parents=True, exist_ok=True)
     (d / 'index.html').write_text(html, encoding='utf-8')
