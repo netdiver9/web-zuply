@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <rect width="600" height="900" fill="#f4f1ea"/>
+  <rect x="40" y="330" width="520" height="240" rx="28" fill="#0b0b10"/>
+  <text x="300" y="420" text-anchor="middle" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="44" font-weight="800" fill="#fff" letter-spacing="3">ZUPLY</text>
+  <text x="300" y="478" text-anchor="middle" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="26" fill="#fff">이 사진은 zuply.co.kr 에서 볼 수 있어요</text>
+  <text x="300" y="522" text-anchor="middle" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="20" fill="#9fe0c4">View this photo on zuply.co.kr/learn</text>
+</svg>
