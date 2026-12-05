@@ -77,7 +77,7 @@ try{CAM?sessionStorage.setItem('learnHome',location.pathname):sessionStorage.rem
 if(CAM){
  document.title='ZUPLY Learn · 카메라';
  document.querySelector('.top h1').textContent='ZUPLY Learn 카메라';
- document.querySelector('.top p').textContent='눌러 보며 이해하는 카메라의 원리. 빛이 렌즈와 센서를 지나 사진이 되기까지, 3D 다이어그램으로 한 단계씩 따라가 보세요.';
+ document.querySelector('.top p').textContent='스마트폰으로 바로 따라 하는 촬영법부터 카메라의 원리까지. 같은 장면을 Before / After로 비교하며 한 단계씩 따라가 보세요.';
  document.querySelector('.doms').hidden=true}
 // 새 주제를 만들면 여기에 한 줄 추가
 const TOPICS=[
@@ -116,6 +116,12 @@ const TOPICS=[
  {path:'/cicd',cat:'sec',ko:'CI/CD와 배포',en:'CI/CD & Deployments',steps:7,lvl:'중급',desc:'git push부터 운영까지. 자동 테스트, 블루-그린, 카나리, 자동 롤백.',c:'#f0ebff',d:'#6a4fd6'},
  {path:'/urlshort',cat:'design',ko:'URL 단축기 설계',en:'Design a URL Shortener',steps:8,lvl:'심화',desc:'숫자 계산부터 base62, 301과 302, 캐시, 샤딩, 클릭 통계까지.',c:'#e2f9ee',d:'#1f8a5b'},
  {path:'/newsfeed',cat:'design',ko:'뉴스 피드 설계',en:'Design a News Feed',steps:8,lvl:'심화',desc:'푸시와 풀, 유명인 문제, 피드 캐시, 순위와 커서로 0.2초 피드 만들기.',c:'#eef5ff',d:'#2f6fd6'},
+ {path:'/composition',cat:'cam-practice',ko:'구도 잡는 법',en:'Composition',steps:7,lvl:'입문',desc:'삼분할, 수평선, 배경 정리, 선, 액자, 앵글, 다가가기. 같은 자리에서 더 좋은 사진을 찍는 법.',c:'#d8f3e3',d:'#2f9e63'},
+ {path:'/composition-guide',cat:'cam-practice',ko:'한 장으로 보는 구도 12',en:'12 Ways to Frame a Shot',lvl:'입문 · 12가지',desc:'자리, 선, 겹침, 시점. 사진 위 초록 기준선으로 보는 구도 12가지.',c:'#f6f1e8',d:'#d64545'},
+ {path:'/duo-guide',cat:'cam-practice',ko:'둘이 함께 찍는 12장면',en:'12 Shots for Two',lvl:'입문 · 12가지',desc:'거리, 시선, 움직임, 장소. 커플·친구·가족 사진을 바꾸는 12장면.',c:'#f6f1e8',d:'#d64545'},
+ {path:'/portrait',cat:'cam-practice',ko:'인물 사진 잘 찍기',en:'Portraits',steps:7,lvl:'입문',desc:'그늘과 역광, 인물 모드, 렌즈 고르기, 연사, 단체 사진, 창가 빛으로 친구를 더 예쁘게.',c:'#ffe3e3',d:'#e5484d'},
+ {path:'/travel',cat:'cam-practice',ko:'풍경·여행 사진',en:'Landscape & Travel',steps:7,lvl:'입문',desc:'골든 아워, 전경, 크기 비교, 인증샷, HDR, 초광각, 야경까지 여행지 그대로 담기.',c:'#d6e8ff',d:'#4a86d8'},
+ {path:'/food',cat:'cam-practice',ko:'음식·카페 사진',en:'Food & Café',steps:7,lvl:'입문',desc:'창가 빛, 각도, 테이블 정리, 밝기 보정, 그림자 피하기로 먹음직스럽게.',c:'#fff1e0',d:'#c2661a'},
  {path:'/camera',cat:'cam-basic',ko:'카메라의 원리',en:'How a Camera Works',steps:8,lvl:'입문',desc:'빛이 렌즈와 셔터를 지나 센서에서 숫자가 되고 사진 파일이 되기까지.',c:'#ffe0aa',d:'#e8a33c'},
  {path:'/exposure',cat:'cam-shoot',ko:'노출 삼각형',en:'The Exposure Triangle',steps:7,lvl:'입문',desc:'조리개·셔터·ISO 세 손잡이로 사진의 밝기를 정하는 법.',c:'#fff4d6',d:'#f5a300'},
  {path:'/motion',cat:'cam-shoot',ko:'움직임 찍기',en:'Capturing Motion',steps:7,lvl:'중급',desc:'셔터 속도로 움직임을 멈추거나 흐르게 하는 법.',c:'#ffe3e3',d:'#e5484d'},
@@ -152,6 +158,7 @@ const CATS=[
  {id:'sec',ko:'보안 · 품질 · 배포',en:'Security, Quality & Shipping',desc:'사용자를 확인하고, 데이터를 지키고, 테스트하고, 안전하게 배포하는 법.'},
  {id:'design',ko:'설계 실전',en:'Whole Systems',desc:'배운 블록을 모아 실제 서비스를 처음부터 설계해 보기.'},
  {id:'mobile',ko:'스마트폰 · 전화 · 위성',en:'Mobile & Satellite',desc:'손안의 기기, 통신사 망, 하늘의 위성이 하는 일.'},
+ {id:'cam-practice',dom:'camera',ko:'실전 촬영',en:'Practical Shooting',desc:'스마트폰으로 바로 따라 하는 촬영법. 같은 장면을 Before / After로 비교해 봅니다.'},
  {id:'cam-basic',dom:'camera',ko:'카메라의 원리',en:'How Cameras Work',desc:'렌즈, 조리개, 셔터, 센서가 함께 사진 한 장을 만드는 과정.'},
  {id:'cam-shoot',dom:'camera',ko:'촬영 기초',en:'Shooting Basics',desc:'밝기, 움직임, 빛. 설정 하나를 바꾸면 사진이 어떻게 달라지는지.'},
  {id:'cam-lens',dom:'camera',ko:'렌즈와 센서',en:'Lenses & Sensors',desc:'보이는 범위, 초점과 배경 흐림, 센서 크기가 사진에 주는 차이.'},

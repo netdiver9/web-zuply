@@ -76,6 +76,23 @@ GLOSSARY = {
     '소프트박스': ('Softbox', '조명을 천으로 감싸 빛을 넓고 부드럽게 퍼뜨리는 상자.', 'A fabric box around a light that makes it broad and soft.'),
     '역광': ('Backlight', '피사체 뒤에서 카메라 쪽으로 비추는 빛.', 'Light coming from behind the subject toward the camera.'),
 
+    # ---------------- 카메라: 실전 촬영 ----------------
+    '구도': ('Composition', '사진 속에 무엇을 어디에, 얼마나 크게 둘지 정하는 것.', 'Deciding what goes where in a photo, and how big.'),
+    '삼분할': ('Rule of thirds', '화면을 가로세로 3등분하는 선이나 교차점에 피사체를 두는 방법.', 'Placing the subject on lines or crossings that split the frame into thirds.'),
+    '수평계': ('Level', '폰이 기울었는지 알려 주는 화면 표시.', 'An on-screen guide showing whether the phone is tilted.'),
+    '리딩 라인': ('Leading lines', '길, 난간처럼 보는 사람의 시선을 피사체로 이끄는 선.', 'Lines such as roads or railings that lead the eye to the subject.'),
+    '프레임 속 프레임': ('Frame within a frame', '문, 창, 나뭇가지 사이로 찍어 피사체를 테두리 안에 넣는 방법.', 'Shooting through a doorway, window or branches so they border the subject.'),
+    '앵글': ('Camera angle', '카메라를 두는 높이와 피사체를 바라보는 방향.', 'The camera’s height and the direction it looks at the subject.'),
+    '디지털 줌': ('Digital zoom', '사진의 가운데를 잘라 키우는 줌. 화질이 떨어진다.', 'Zoom that crops and enlarges the middle of the photo, losing quality.'),
+    '인물 모드': ('Portrait mode', '거리를 계산해 피사체 뒤를 소프트웨어로 흐리게 하는 촬영 모드.', 'A mode that measures distance and blurs what is behind the subject in software.'),
+    '원근 왜곡': ('Perspective distortion', '가까운 것은 크게, 먼 것은 작게 찍혀 비율이 어색해지는 현상.', 'Near things looking big and far things small, so proportions look off.'),
+    '라이브 포토': ('Live Photos', '셔터 앞뒤 1.5초를 함께 저장해 나중에 장면을 고를 수 있는 기능.', 'Saving 1.5 seconds before and after the shutter so you can pick a moment later.'),
+    '야간 모드': ('Night mode', '몇 초 동안 여러 장을 찍어 합쳐 어두운 장면을 밝게 만드는 기능.', 'Taking and merging several frames over a few seconds to brighten dark scenes.'),
+    '골든 아워': ('Golden hour', '해 뜬 직후와 해 지기 전 약 한 시간. 빛이 낮고 따뜻하다.', 'About an hour after sunrise and before sunset, when light is low and warm.'),
+    '블루 아워': ('Blue hour', '해가 진 뒤 하늘이 짙은 파란색이 되는 20–30분.', 'The 20–30 minutes after sunset when the sky turns deep blue.'),
+    '전경': ('Foreground', '사진에서 카메라와 가장 가까운 앞쪽 부분.', 'The part of the photo nearest the camera.'),
+    '플랫레이': ('Flat lay', '음식이나 물건을 바로 위에서 내려다보며 찍는 방식.', 'Shooting food or objects from directly above.'),
+
     # ---------------- 카메라: 영상 ----------------
     'fps': ('fps (frames per second)', '영상이 1초에 몇 장의 장면을 찍는지 나타내는 수.', 'How many frames a video records each second.'),
     '프레임': ('Frame', '영상을 이루는 사진 한 장.', 'One still picture in a video.'),

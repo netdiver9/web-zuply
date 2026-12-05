@@ -19,6 +19,7 @@ HERO = {
     'sensorsize': 'ff', 'color': 'kbar', 'phonecam': 'bump', 'video': 'cam',
     'napkin': 'calc', 'storage': 'btree', 'files': 'bucket', 'redundancy': 'hc', 'sagas': 'trip', 'batch': 'strm',
     'authz': 'pol', 'testing': 'pyr', 'hldlld': 'bp',
+    'composition': 'a1', 'portrait': 'a3', 'travel': 'a1', 'food': 'subj',
 }
 
 ISOLATE = r"""(hero) => {
