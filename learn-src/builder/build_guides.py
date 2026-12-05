@@ -1,7 +1,7 @@
 """One-page composition guides: a grid of cards, each a red-line diagram next to an illustrated example.
 Usage (zuply folder): python3 learn-src/builder/build_guides.py
 Writes public/learn/<id>/index.html for every guide in GUIDES.
-Add ?slide=0 … ?slide=5 to the URL for the Instagram carousel slides (screenshot each at 1080 x 1350)."""
+Add ?slide=0 … ?slide=4 to the URL for the Instagram carousel slides (screenshot each at 1080 x 1350)."""
 import json, subprocess
 from pathlib import Path
 
@@ -51,47 +51,43 @@ BASIC = [
 # m guide marks drawn on top of the photo (same 60 x 90 coordinates as the photo).
 SECTIONS = {
  'duo-guide': [
-  ('거리', 'Distance', '둘 사이의 거리가 관계를 말한다.', [
+  ('거리', 'Distance', '둘 사이의 거리와 눈길이 관계를 말한다.', [
    dict(n=1, t='딱 붙어 나란히', s='어깨를 맞대고 머리 높이를 비슷하게. 배경은 단순한 벽이 좋다.', lens='1배', ht='가슴 높이', m=[['v', 29], ['line', 24, 24, 33, 16], ['dot', 24, 24], ['dot', 33, 16]]),
    dict(n=3, t='한 걸음 앞뒤로', s='한 명은 카메라 쪽으로 한 걸음. 초점은 앞사람 눈에.', lens='2배 · 인물 모드', ht='눈높이', m=[['arrow', 23, 30, 37, 22], ['ring', 23, 27, 6]]),
    dict(n=12, t='얼굴 맞대고 셀카', s='팔을 눈보다 조금 높이 들고, 볼을 붙여 화면을 채운다.', lens='전면 카메라', ht='눈보다 위', m=[['arrow', 31, 2, 31, 12], ['line', 20, 37, 43, 20], ['dot', 20, 37], ['dot', 43, 20]]),
-  ]),
-  ('시선', 'Gaze', '어디를 보느냐가 이야기를 만든다.', [
    dict(n=4, t='눈 맞추기', s='서로를 보게 하고 가슴 위로 가까이. 웃음이 터질 때 연사.', lens='2배', ht='눈높이', m=[['both', 19, 33, 39, 26]]),
+  ]),
+  ('시선과 움직임', 'Gaze & Motion', '어디를 보고 어떻게 움직이느냐가 이야기를 만든다.', [
    dict(n=5, t='같은 풍경 보기', s='둘이 같은 쪽을 보고, 그 방향에 여백을 남긴다.', lens='1배', ht='가슴 높이', m=[['thirds'], ['arrow', 30, 26, 6, 26]]),
    dict(n=10, t='앉아서 올려다보기', s='한 명은 앉고 한 명은 서서 눈높이를 엇갈리게.', lens='1배', ht='허리 높이', m=[['line', 22, 35, 37, 12], ['dot', 22, 35], ['dot', 37, 12]]),
-  ]),
-  ('움직임과 빛', 'Motion & Light', '멈춘 포즈보다 움직이는 순간이 자연스럽다.', [
    dict(n=6, t='걸어오는 순간', s='손잡고 천천히 걸어오게 하고, 셔터를 길게 눌러 연사.', lens='2배', ht='가슴 높이', m=[['arrow', 30, 58, 30, 86], ['line', 18, 50, 42, 50]]),
    dict(n=7, t='등 돌린 두 사람', s='뒷모습은 작게, 하늘은 크게. 표정 대신 분위기를 담는다.', lens='0.5배', ht='가슴 높이', m=[['h', 58], ['rect', 18, 44, 26, 42]]),
-   dict(n=11, t='노을 그림자', s='해를 둘 사이에 두고, 하늘을 눌러 밝기를 맞춘다.', lens='1배', ht='허리 높이', m=[['ring', 30, 66, 5], ['h', 62], ['both', 24, 28, 34, 24]]),
   ]),
-  ('장소', 'Place', '장소를 액자처럼, 길잡이처럼 쓴다.', [
+  ('장소와 빛', 'Place & Light', '장소를 액자처럼, 길잡이처럼 쓰고 빛으로 분위기를 더한다.', [
    dict(n=2, t='넓은 잔디 위 둘', s='둘을 1/3 선에 세우고 나머지는 풍경에 맡긴다.', lens='1배', ht='가슴 높이', m=[['thirds'], ['ring', 46, 30, 9]]),
    dict(n=8, t='아치 속 두 사람', s='문이나 아치 밖에서 찍어 둘레를 액자로 만든다.', lens='1배', ht='가슴 높이', m=[['rect', 9, 8, 44, 80]]),
    dict(n=9, t='가로수길 끝', s='길이 모이는 곳에 둘을 세우면 시선이 따라간다.', lens='2배', ht='허리 높이', m=[['line', 3, 90, 30, 40], ['line', 57, 90, 30, 40], ['dot', 30, 40]]),
+   dict(n=11, t='노을 그림자', s='해를 둘 사이에 두고, 하늘을 눌러 밝기를 맞춘다.', lens='1배', ht='허리 높이', m=[['ring', 30, 66, 5], ['h', 62], ['both', 24, 28, 34, 24]]),
   ]),
  ],
  'composition-guide': [
-  ('어디에 둘까', 'Placement', '피사체의 자리만 바꿔도 사진이 달라진다.', [
+  ('어디에 둘까', 'Placement', '피사체의 자리와 색만 바꿔도 사진이 달라진다.', [
    dict(n=1, t='1/3 지점에 서기', s='격자를 켜고 얼굴을 교차점 가까이. 보는 쪽에 여백.', lens='1배', ht='눈높이', m=[['thirds'], ['dot', 42, 29], ['arrow', 36, 34, 10, 34]]),
    dict(n=2, t='정가운데 대칭', s='좌우가 같은 곳은 일부러 한가운데에.', lens='1배', ht='가슴 높이', m=[['v', 30], ['cross', 30, 40]]),
    dict(n=7, t='텅 빈 여백', s='피사체는 작게, 빈 하늘이나 벽을 크게.', lens='1배', ht='눈높이', m=[['rect', 4, 4, 52, 56], ['dot', 49, 68]]),
+   dict(n=9, t='하나만 다른 색', s='반복되는 모양 속에 하나만 다르게 두면 눈에 띈다.', lens='1배', ht='가슴 높이', m=[['v', 6], ['v', 14], ['v', 24], ['ring', 40, 32, 10]]),
   ]),
-  ('선 이용하기', 'Lines', '화면 속 선이 시선을 끌고 간다.', [
+  ('선과 테두리', 'Lines & Frames', '화면 속 선과 테두리가 시선을 끌고 간다.', [
    dict(n=3, t='수평선 낮게', s='수평선을 반듯하게, 아래 1/3에. 하늘이 주인공.', lens='1배', ht='눈높이', m=[['h', 62], ['h', 30]]),
    dict(n=4, t='계단 대각선', s='계단과 난간을 비스듬히 넣어 움직임을 만든다.', lens='0.5배', ht='허리 높이', m=[['line', 2, 83, 58, 10]]),
    dict(n=5, t='길이 모이는 곳', s='길 가운데 서서, 선이 모이는 끝에 피사체를.', lens='2배', ht='가슴 높이', m=[['line', 2, 90, 29, 46], ['line', 58, 90, 31, 46], ['dot', 29, 52]]),
-  ]),
-  ('겹쳐 담기', 'Layers', '앞과 뒤를 겹치면 깊이가 생긴다.', [
    dict(n=6, t='아치 너머로', s='어두운 문이나 아치를 테두리로, 밝은 곳의 피사체를.', lens='1배', ht='가슴 높이', m=[['rect', 12, 10, 36, 80]]),
+  ]),
+  ('겹침과 시점', 'Layers & Viewpoint', '앞뒤를 겹치고 높이를 바꾸면 새 장면이 된다.', [
    dict(n=10, t='꽃 사이로', s='렌즈 앞에 꽃을 바짝 대고 피사체에 초점.', lens='2배', ht='허리 높이', m=[['rect', 1, 44, 26, 45], ['dot', 37, 18]]),
    dict(n=8, t='물웅덩이 반영', s='폰을 물 가까이 낮춰 위아래를 함께 담는다.', lens='0.5배', ht='바닥 가까이', m=[['h', 45], ['both', 29, 8, 29, 82]]),
-  ]),
-  ('시점 바꾸기', 'Viewpoint', '높이와 방향만 바꿔도 새 장면이 된다.', [
    dict(n=11, t='무릎 높이에서', s='무릎을 굽혀 올려 찍으면 길어 보이고 하늘이 배경.', lens='0.5배', ht='무릎 높이', m=[['arrow', 8, 86, 24, 50]]),
    dict(n=12, t='바로 위에서', s='책상 위는 수직으로 내려 찍고 가지런히.', lens='1배', ht='머리 위', m=[['thirds'], ['ring', 28, 47, 14]]),
-   dict(n=9, t='하나만 다른 색', s='반복되는 모양 속에 하나만 다르게 두면 눈에 띈다.', lens='1배', ht='가슴 높이', m=[['v', 6], ['v', 14], ['v', 24], ['ring', 40, 32, 10]]),
   ]),
  ],
 }
@@ -200,7 +196,7 @@ PAGE = """<!DOCTYPE html>
 :root{{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e9f3ee);--muted:light-dark(#56615b,#9db3a8);--green:#00a862;--green-ink:light-dark(#00754a,#3fd897);--line:light-dark(#d3e5db,#1f3a2d);--mist:light-dark(#eafaf2,#0c2018)}}
 *{{box-sizing:border-box;min-width:0}}
 body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'IBM Plex Sans KR',system-ui,sans-serif}}
-.top{{background:var(--green);color:#fff;padding:clamp(24px,4vw,48px) max(5vw,16px)}}
+.top{{background:var(--green);color:#fff;padding:clamp(24px,4vw,48px) max(5vw,16px,calc((100% - 1240px) / 2 + max(5vw,16px)))}}
 .top a{{color:#fff;text-decoration:none;font:600 14px 'Space Grotesk',sans-serif;opacity:.9}}.top a:hover{{text-decoration:underline;opacity:1}}
 .top h1{{font:700 clamp(32px,5.5vw,56px)/1.1 'Space Grotesk','IBM Plex Sans KR',sans-serif;letter-spacing:-.02em;margin:10px 0 0}}
 .top .en{{font:600 16px 'Space Grotesk',sans-serif;opacity:.85;margin:6px 0 0}}
@@ -212,7 +208,9 @@ main{{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,36px) max(5vw,16px)}
 .sec{{margin:32px 0 0}}.sec-h{{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}}
 .sec-h h2{{font:700 clamp(24px,3vw,30px)/1.2 'Space Grotesk','IBM Plex Sans KR',sans-serif;margin:0}}.sec-h em{{font:600 16px 'Space Grotesk',sans-serif;font-style:normal;color:var(--green-ink)}}
 .sec>p{{margin:2px 0 14px;color:var(--muted)}}
-.cards{{list-style:none;margin:0;padding:0;display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}}
+.cards{{list-style:none;margin:0;padding:0;display:grid;gap:18px;grid-template-columns:repeat(4,1fr)}}
+@media (max-width:1000px){{.cards{{grid-template-columns:repeat(2,1fr)}}}}
+@media (max-width:560px){{.cards{{grid-template-columns:1fr}}}}
 .card{{display:flex;flex-direction:column;gap:10px}}
 .ph{{position:relative;margin:0;border-radius:16px;overflow:hidden;aspect-ratio:2/3;background:var(--mist)}}
 .ph img,.ph svg{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}}
@@ -240,9 +238,9 @@ body.slide{{width:1080px;height:1350px;overflow:hidden;background:#f4f1ea;color:
 .sec-slide h2{{font:700 88px/1.1 'Space Grotesk','IBM Plex Sans KR',sans-serif;letter-spacing:-.02em;margin:8px 0 0;display:flex;align-items:baseline;gap:20px}}
 .sec-slide h2 em{{font:600 30px 'Space Grotesk',sans-serif;font-style:normal;color:#00754a}}
 .sec-slide header p{{font-size:30px;color:#3d4842;margin:12px 0 0}}
-.row{{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}}
-.slide .bd h3{{font-size:33px;margin-top:8px}}.slide .meta{{margin-top:8px}}.slide .meta span{{font-size:20px;background:#e2efe7;color:#00754a;padding:2px 12px}}
-.slide .tip{{font-size:23px;line-height:1.5;color:#3d4842;margin-top:10px}}
+.row{{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}}
+.slide .bd h3{{font-size:27px;margin-top:8px}}.slide .meta{{margin-top:8px}}.slide .meta span{{font-size:17px;background:#e2efe7;color:#00754a;padding:2px 12px}}
+.slide .tip{{font-size:19px;line-height:1.5;color:#3d4842;margin-top:8px}}
 .end{{display:flex;flex-direction:column;align-items:center;text-align:center}}
 .thumbs{{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:12px;width:100%}}
 .thumbs span{{display:block;font-size:16px;font-weight:600;margin-top:6px;line-height:1.3}}.thumbs .ph .no{{font-size:14px;left:8px;top:8px;padding:1px 8px}}
