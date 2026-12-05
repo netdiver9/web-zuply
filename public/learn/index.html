@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
+.lang{float:right;font:600 15px 'Space Grotesk','IBM Plex Sans KR',sans-serif;min-height:40px;padding:0 18px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer}
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e9f3ee);--muted:light-dark(#56615b,#9db3a8);
 --green:#00a862;--green-ink:light-dark(#00754a,#3fd897);--mist:light-dark(#eafaf2,#0c2018);--line:light-dark(#d3e5db,#1f3a2d);--ol:light-dark(#1b2a22,#020604)}
 *{box-sizing:border-box;min-width:0}
@@ -57,9 +58,11 @@ a.card:hover .pic img{transform:translateY(-4px) scale(1.04)}
 .sec>p{margin:0 0 18px;color:var(--muted)}
 footer{padding:24px max(5vw,16px);color:var(--muted);font-size:14px;text-align:center}
 </style>
+<script>window.LANG=(()=>{try{const q=new URLSearchParams(location.search).get('lang');if(q==='ko'||q==='en'){localStorage.setItem('learnLang',q);return q}const s=localStorage.getItem('learnLang');if(s==='ko'||s==='en')return s}catch(e){}return (navigator.language||'ko').toLowerCase().startsWith('ko')?'ko':'en'})();</script>
 </head>
 <body>
 <header class="band top">
+  <button class="lang" id="langBtn" type="button" hidden>English</button>
   <h1>ZUPLY Learn</h1>
   <p>눌러 보며 이해하는 원리. IT부터 카메라까지, 보이지 않던 과정을 3D 다이어그램으로 한 단계씩 따라가 보세요.</p>
 </header>
@@ -79,6 +82,14 @@ if(CAM){
  document.querySelector('.top h1').textContent='ZUPLY Learn 카메라';
  document.querySelector('.top p').textContent='스마트폰으로 바로 따라 하는 촬영법부터 카메라의 원리까지. 같은 장면을 Before / After로 비교하며 한 단계씩 따라가 보세요.';
  document.querySelector('.doms').hidden=true}
+// 카메라 목록은 한국어/English 선택 (IT 레슨은 아직 한국어만)
+const EN=CAM&&window.LANG==='en';
+const LVL={'입문':'Beginner','중급':'Intermediate','심화':'Advanced','입문 · 12가지':'Beginner · 12 ideas'};
+if(CAM){const lb=document.getElementById('langBtn');lb.hidden=false;lb.textContent=EN?'한국어':'English';lb.setAttribute('aria-label',EN?'한국어로 보기':'View in English');
+ lb.onclick=()=>{const u=new URL(location.href);u.searchParams.set('lang',EN?'ko':'en');location.href=u.href}}
+if(EN){document.documentElement.lang='en';document.title='ZUPLY Learn · Camera';
+ document.querySelector('.top h1').textContent='ZUPLY Learn Camera';
+ document.querySelector('.top p').textContent='From phone shooting tips you can try right away to how cameras work. Compare the same scene Before / After and follow along step by step.'}
 // 새 주제를 만들면 여기에 한 줄 추가
 const TOPICS=[
  {path:'/computer',cat:'basic',ko:'컴퓨터의 원리',en:'How a Computer Works',steps:6,lvl:'입문',desc:'A 키를 누르면 화면에 글자가 나오고 저장되기까지.',c:'#ffc976',d:'#f0a843'},
@@ -116,22 +127,22 @@ const TOPICS=[
  {path:'/cicd',cat:'sec',ko:'CI/CD와 배포',en:'CI/CD & Deployments',steps:7,lvl:'중급',desc:'git push부터 운영까지. 자동 테스트, 블루-그린, 카나리, 자동 롤백.',c:'#f0ebff',d:'#6a4fd6'},
  {path:'/urlshort',cat:'design',ko:'URL 단축기 설계',en:'Design a URL Shortener',steps:8,lvl:'심화',desc:'숫자 계산부터 base62, 301과 302, 캐시, 샤딩, 클릭 통계까지.',c:'#e2f9ee',d:'#1f8a5b'},
  {path:'/newsfeed',cat:'design',ko:'뉴스 피드 설계',en:'Design a News Feed',steps:8,lvl:'심화',desc:'푸시와 풀, 유명인 문제, 피드 캐시, 순위와 커서로 0.2초 피드 만들기.',c:'#eef5ff',d:'#2f6fd6'},
- {path:'/composition',cat:'cam-practice',ko:'구도 잡는 법',en:'Composition',steps:7,lvl:'입문',desc:'삼분할, 수평선, 배경 정리, 선, 액자, 앵글, 다가가기. 같은 자리에서 더 좋은 사진을 찍는 법.',c:'#d8f3e3',d:'#2f9e63'},
- {path:'/composition-guide',cat:'cam-practice',ko:'한 장으로 보는 구도 12',en:'12 Ways to Frame a Shot',lvl:'입문 · 12가지',desc:'자리, 선, 겹침, 시점. 사진 위 초록 기준선으로 보는 구도 12가지.',c:'#f6f1e8',d:'#d64545'},
- {path:'/duo-guide',cat:'cam-practice',ko:'둘이 함께 찍는 12장면',en:'12 Shots for Two',lvl:'입문 · 12가지',desc:'거리, 시선, 움직임, 장소. 커플·친구·가족 사진을 바꾸는 12장면.',c:'#f6f1e8',d:'#d64545'},
- {path:'/portrait',cat:'cam-practice',ko:'인물 사진 잘 찍기',en:'Portraits',steps:7,lvl:'입문',desc:'그늘과 역광, 인물 모드, 렌즈 고르기, 연사, 단체 사진, 창가 빛으로 친구를 더 예쁘게.',c:'#ffe3e3',d:'#e5484d'},
- {path:'/travel',cat:'cam-practice',ko:'풍경·여행 사진',en:'Landscape & Travel',steps:7,lvl:'입문',desc:'골든 아워, 전경, 크기 비교, 인증샷, HDR, 초광각, 야경까지 여행지 그대로 담기.',c:'#d6e8ff',d:'#4a86d8'},
- {path:'/food',cat:'cam-practice',ko:'음식·카페 사진',en:'Food & Café',steps:7,lvl:'입문',desc:'창가 빛, 각도, 테이블 정리, 밝기 보정, 그림자 피하기로 먹음직스럽게.',c:'#fff1e0',d:'#c2661a'},
- {path:'/camera',cat:'cam-basic',ko:'카메라의 원리',en:'How a Camera Works',steps:8,lvl:'입문',desc:'빛이 렌즈와 셔터를 지나 센서에서 숫자가 되고 사진 파일이 되기까지.',c:'#ffe0aa',d:'#e8a33c'},
- {path:'/exposure',cat:'cam-shoot',ko:'노출 삼각형',en:'The Exposure Triangle',steps:7,lvl:'입문',desc:'조리개·셔터·ISO 세 손잡이로 사진의 밝기를 정하는 법.',c:'#fff4d6',d:'#f5a300'},
- {path:'/motion',cat:'cam-shoot',ko:'움직임 찍기',en:'Capturing Motion',steps:7,lvl:'중급',desc:'셔터 속도로 움직임을 멈추거나 흐르게 하는 법.',c:'#ffe3e3',d:'#e5484d'},
- {path:'/lighting',cat:'cam-shoot',ko:'빛과 조명',en:'Light & Flash',steps:7,lvl:'중급',desc:'빛의 방향·크기·거리와 플래시로 인물을 비추는 법.',c:'#fff0dc',d:'#e9845a'},
- {path:'/lenses',cat:'cam-lens',ko:'렌즈와 초점 거리',en:'Lenses & Focal Length',steps:7,lvl:'입문',desc:'같은 자리에서 렌즈만 바꾸며 화각, 원근, 줌과 단렌즈, 손떨림 보정을 비교.',c:'#d6e8ff',d:'#4a86d8'},
- {path:'/focus',cat:'cam-lens',ko:'초점과 심도',en:'Focus & Depth of Field',steps:7,lvl:'중급',desc:'카메라가 초점을 찾는 법과 배경 흐림을 정하는 조리개·거리·렌즈.',c:'#d8f3e3',d:'#2f9e63'},
- {path:'/sensorsize',cat:'cam-lens',ko:'센서 크기와 화소',en:'Sensor Size & Pixels',steps:7,lvl:'중급',desc:'풀프레임과 스마트폰 센서 비교. 화소 크기, 잡음, 크롭 팩터, 다이내믹 레인지.',c:'#ece3ff',d:'#7c5cff'},
- {path:'/color',cat:'cam-more',ko:'색과 화이트밸런스',en:'Color & White Balance',steps:7,lvl:'입문',desc:'흰 셔츠가 주황색으로 찍히는 이유와 흰색을 되찾는 법.',c:'#fff1e0',d:'#c2661a'},
- {path:'/phonecam',cat:'cam-more',ko:'스마트폰 카메라',en:'Smartphone Cameras',steps:7,lvl:'중급',desc:'렌즈 세 개, 픽셀 비닝, HDR, 야간 모드, 인물 모드까지 폰이 사진을 계산하는 법.',c:'#efeaff',d:'#5b46b8'},
- {path:'/video',cat:'cam-more',ko:'동영상의 원리',en:'How Video Works',steps:7,lvl:'중급',desc:'프레임과 셔터, 코덱과 비트레이트, 손떨림 보정, 스트리밍까지.',c:'#e3f0ff',d:'#2a62b0'},
+ {path:'/composition',cat:'cam-practice',ko:'구도 잡는 법',en:'Composition',steps:7,lvl:'입문',desc:'삼분할, 수평선, 배경 정리, 선, 액자, 앵글, 다가가기. 같은 자리에서 더 좋은 사진을 찍는 법.',de:'Rule of thirds, horizon, clean background, lines, frames, angles and getting closer. Better photos from the same spot.',c:'#d8f3e3',d:'#2f9e63'},
+ {path:'/composition-guide',cat:'cam-practice',ko:'한 장으로 보는 구도 12',en:'12 Ways to Frame a Shot',lvl:'입문 · 12가지',desc:'어디에 둘까, 선과 테두리, 겹침과 시점. 사진 위 초록 기준선으로 보는 구도 12가지.',de:'Placement, lines and frames, layers and viewpoint. 12 compositions shown with green guide lines on real photos.',c:'#f6f1e8',d:'#d64545'},
+ {path:'/duo-guide',cat:'cam-practice',ko:'둘이 함께 찍는 12장면',en:'12 Shots for Two',lvl:'입문 · 12가지',desc:'거리, 시선과 움직임, 장소와 빛. 커플·친구·가족 사진을 바꾸는 12장면.',de:'Distance, gaze and motion, place and light. 12 shots that change photos of couples, friends and family.',c:'#f6f1e8',d:'#d64545'},
+ {path:'/portrait',cat:'cam-practice',ko:'인물 사진 잘 찍기',en:'Portraits',steps:7,lvl:'입문',desc:'그늘과 역광, 인물 모드, 렌즈 고르기, 연사, 단체 사진, 창가 빛으로 친구를 더 예쁘게.',de:'Shade and backlight, Portrait mode, picking a lens, burst, group shots and window light to make friends look their best.',c:'#ffe3e3',d:'#e5484d'},
+ {path:'/travel',cat:'cam-practice',ko:'풍경·여행 사진',en:'Landscape & Travel',steps:7,lvl:'입문',desc:'골든 아워, 전경, 크기 비교, 인증샷, HDR, 초광각, 야경까지 여행지 그대로 담기.',de:'Golden hour, foreground, sense of scale, travel snaps, HDR, ultra-wide and night scenes. Capture places as they really are.',c:'#d6e8ff',d:'#4a86d8'},
+ {path:'/food',cat:'cam-practice',ko:'음식·카페 사진',en:'Food & Café',steps:7,lvl:'입문',desc:'창가 빛, 각도, 테이블 정리, 밝기 보정, 그림자 피하기로 먹음직스럽게.',de:'Window light, angles, a tidy table, brightness tweaks and avoiding shadows to make food look delicious.',c:'#fff1e0',d:'#c2661a'},
+ {path:'/camera',cat:'cam-basic',ko:'카메라의 원리',en:'How a Camera Works',steps:8,lvl:'입문',desc:'빛이 렌즈와 셔터를 지나 센서에서 숫자가 되고 사진 파일이 되기까지.',de:'How light passes through the lens and shutter, turns into numbers on the sensor, and becomes a photo file.',c:'#ffe0aa',d:'#e8a33c'},
+ {path:'/exposure',cat:'cam-shoot',ko:'노출 삼각형',en:'The Exposure Triangle',steps:7,lvl:'입문',desc:'조리개·셔터·ISO 세 손잡이로 사진의 밝기를 정하는 법.',de:'Set a photo’s brightness with three dials: aperture, shutter and ISO.',c:'#fff4d6',d:'#f5a300'},
+ {path:'/motion',cat:'cam-shoot',ko:'움직임 찍기',en:'Capturing Motion',steps:7,lvl:'중급',desc:'셔터 속도로 움직임을 멈추거나 흐르게 하는 법.',de:'Use shutter speed to freeze motion or let it flow.',c:'#ffe3e3',d:'#e5484d'},
+ {path:'/lighting',cat:'cam-shoot',ko:'빛과 조명',en:'Light & Flash',steps:7,lvl:'중급',desc:'빛의 방향·크기·거리와 플래시로 인물을 비추는 법.',de:'The direction, size and distance of light, plus flash, for lighting people.',c:'#fff0dc',d:'#e9845a'},
+ {path:'/lenses',cat:'cam-lens',ko:'렌즈와 초점 거리',en:'Lenses & Focal Length',steps:7,lvl:'입문',desc:'같은 자리에서 렌즈만 바꾸며 화각, 원근, 줌과 단렌즈, 손떨림 보정을 비교.',de:'Swap only the lens from the same spot to compare field of view, perspective, zoom vs prime, and stabilization.',c:'#d6e8ff',d:'#4a86d8'},
+ {path:'/focus',cat:'cam-lens',ko:'초점과 심도',en:'Focus & Depth of Field',steps:7,lvl:'중급',desc:'카메라가 초점을 찾는 법과 배경 흐림을 정하는 조리개·거리·렌즈.',de:'How the camera finds focus, and how aperture, distance and lens set background blur.',c:'#d8f3e3',d:'#2f9e63'},
+ {path:'/sensorsize',cat:'cam-lens',ko:'센서 크기와 화소',en:'Sensor Size & Pixels',steps:7,lvl:'중급',desc:'풀프레임과 스마트폰 센서 비교. 화소 크기, 잡음, 크롭 팩터, 다이내믹 레인지.',de:'Full frame vs phone sensors: pixel size, noise, crop factor and dynamic range.',c:'#ece3ff',d:'#7c5cff'},
+ {path:'/color',cat:'cam-more',ko:'색과 화이트밸런스',en:'Color & White Balance',steps:7,lvl:'입문',desc:'흰 셔츠가 주황색으로 찍히는 이유와 흰색을 되찾는 법.',de:'Why a white shirt comes out orange, and how to get white back.',c:'#fff1e0',d:'#c2661a'},
+ {path:'/phonecam',cat:'cam-more',ko:'스마트폰 카메라',en:'Smartphone Cameras',steps:7,lvl:'중급',desc:'렌즈 세 개, 픽셀 비닝, HDR, 야간 모드, 인물 모드까지 폰이 사진을 계산하는 법.',de:'Three lenses, pixel binning, HDR, Night mode and Portrait mode. How a phone computes a photo.',c:'#efeaff',d:'#5b46b8'},
+ {path:'/video',cat:'cam-more',ko:'동영상의 원리',en:'How Video Works',steps:7,lvl:'중급',desc:'프레임과 셔터, 코덱과 비트레이트, 손떨림 보정, 스트리밍까지.',de:'Frames and shutter, codecs and bitrate, stabilization and streaming.',c:'#e3f0ff',d:'#2a62b0'},
  {path:'/napkin',cat:'scale',ko:'어림 계산',en:'Napkin Math',steps:7,lvl:'입문',desc:'만들기 전에 냅킨에 계산하기. 초당 요청 수, 피크, 저장 공간, 대역폭, 서버 수.',c:'#ffe0aa',d:'#ffc976'},
  {path:'/storage',cat:'data',ko:'저장 엔진',en:'Storage Engines',steps:7,lvl:'심화',desc:'데이터베이스가 디스크에 적는 법. 페이지, B-트리, WAL, LSM 트리와 컴팩션.',c:'#d3e5fd',d:'#a9c8f3'},
  {path:'/files',cat:'data',ko:'파일과 미디어 저장',en:'Files & Media',steps:7,lvl:'중급',desc:'200 MB 영상이 저장되고 배달되기까지. 버킷, 사전 서명 URL, 큐, CDN, 수명 주기.',c:'#bfeed6',d:'#8fdbb5'},
@@ -158,14 +169,14 @@ const CATS=[
  {id:'sec',ko:'보안 · 품질 · 배포',en:'Security, Quality & Shipping',desc:'사용자를 확인하고, 데이터를 지키고, 테스트하고, 안전하게 배포하는 법.'},
  {id:'design',ko:'설계 실전',en:'Whole Systems',desc:'배운 블록을 모아 실제 서비스를 처음부터 설계해 보기.'},
  {id:'mobile',ko:'스마트폰 · 전화 · 위성',en:'Mobile & Satellite',desc:'손안의 기기, 통신사 망, 하늘의 위성이 하는 일.'},
- {id:'cam-practice',dom:'camera',ko:'실전 촬영',en:'Practical Shooting',desc:'스마트폰으로 바로 따라 하는 촬영법. 같은 장면을 Before / After로 비교해 봅니다.'},
- {id:'cam-basic',dom:'camera',ko:'카메라의 원리',en:'How Cameras Work',desc:'렌즈, 조리개, 셔터, 센서가 함께 사진 한 장을 만드는 과정.'},
- {id:'cam-shoot',dom:'camera',ko:'촬영 기초',en:'Shooting Basics',desc:'밝기, 움직임, 빛. 설정 하나를 바꾸면 사진이 어떻게 달라지는지.'},
- {id:'cam-lens',dom:'camera',ko:'렌즈와 센서',en:'Lenses & Sensors',desc:'보이는 범위, 초점과 배경 흐림, 센서 크기가 사진에 주는 차이.'},
- {id:'cam-more',dom:'camera',ko:'색 · 스마트폰 · 영상',en:'Color, Phones & Video',desc:'흰색을 희게, 폰이 사진을 계산하는 법, 움직이는 영상까지.'}];
+ {id:'cam-practice',dom:'camera',ko:'실전 촬영',en:'Practical Shooting',desc:'스마트폰으로 바로 따라 하는 촬영법. 같은 장면을 Before / After로 비교해 봅니다.',de:'Shooting tips to try right away on your phone, compared Before / After in the same scene.'},
+ {id:'cam-basic',dom:'camera',ko:'카메라의 원리',en:'How Cameras Work',desc:'렌즈, 조리개, 셔터, 센서가 함께 사진 한 장을 만드는 과정.',de:'How the lens, aperture, shutter and sensor work together to make one photo.'},
+ {id:'cam-shoot',dom:'camera',ko:'촬영 기초',en:'Shooting Basics',desc:'밝기, 움직임, 빛. 설정 하나를 바꾸면 사진이 어떻게 달라지는지.',de:'Brightness, motion and light: how changing one setting changes the photo.'},
+ {id:'cam-lens',dom:'camera',ko:'렌즈와 센서',en:'Lenses & Sensors',desc:'보이는 범위, 초점과 배경 흐림, 센서 크기가 사진에 주는 차이.',de:'Field of view, focus and background blur, and what sensor size changes.'},
+ {id:'cam-more',dom:'camera',ko:'색 · 스마트폰 · 영상',en:'Color, Phones & Video',desc:'흰색을 희게, 폰이 사진을 계산하는 법, 움직이는 영상까지.',de:'Keeping white white, how phones compute photos, and moving pictures.'}];
 const tile=(c,d)=>`<svg viewBox="-75 -70 150 130" aria-hidden="true"><ellipse cx="0" cy="44" rx="58" ry="14" fill="rgba(10,50,30,.12)"/><path d="M-60 0V18L0 52L60 18V0Z" fill="${d}" stroke="#1b2a22" stroke-width="2" stroke-linejoin="round"/><path d="M0 -34L60 0L0 34L-60 0Z" fill="${c}" stroke="#1b2a22" stroke-width="2" stroke-linejoin="round"/><path d="M0 -8L26 -23V-55L0 -40L-26 -55V-23Z" fill="#f6f8fa" stroke="#1b2a22" stroke-width="2" stroke-linejoin="round"/><path d="M0 -40V-8M-26 -55L0 -70L26 -55" fill="none" stroke="#1b2a22" stroke-width="2" stroke-linejoin="round"/><path d="M-26 -55L0 -70L26 -55L0 -40Z" fill="#ffffff" stroke="#1b2a22" stroke-width="2" stroke-linejoin="round"/></svg>`;
 const card=t=>{
- const inner=`<div class="pic" style="--c:${t.c}"><img src="${BASE}${t.path}/thumb.png" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{innerHTML:tile('${t.c}','${t.d}')}))"></div><div class="body"><small>${t.lvl}${t.steps?` · ${t.steps}단계`:''}</small><h2>${t.ko}</h2><em lang="en">${t.en}</em><p>${t.desc}</p>${t.soon?'<span class="tag">준비 중</span>':''}</div>`;
+ const inner=`<div class="pic" style="--c:${t.c}"><img src="${BASE}${t.path}/thumb.png" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{innerHTML:tile('${t.c}','${t.d}')}))"></div><div class="body"><small>${EN?(LVL[t.lvl]||t.lvl):t.lvl}${t.steps?(EN?` · ${t.steps} steps`:` · ${t.steps}단계`):''}</small><h2>${EN?t.en:t.ko}</h2>${EN?'':`<em lang="en">${t.en}</em>`}<p>${EN&&t.de?t.de:t.desc}</p>${t.soon?`<span class="tag">${EN?'Coming soon':'준비 중'}</span>`:''}</div>`;
  return t.soon?`<div class="card soon">${inner}</div>`:`<a class="card" href="${BASE}${t.path}">${inner}</a>`};
 const domOf=c=>c.dom||'it';
 const groupsAll=CATS.map(c=>({...c,items:TOPICS.filter(t=>t.cat===c.id)})).filter(c=>c.items.length);
@@ -175,9 +186,9 @@ function show(){
  document.getElementById('doms').innerHTML=DOMS.map(x=>{const n=groupsAll.filter(c=>domOf(c)===x.id).reduce((a,c)=>a+c.items.length,0);
   return `<a href="#${x.id}" class="dom${x.id===dom?' on':''}"${x.id===dom?' aria-current="page"':''}>${x.ko} <span>${n}</span></a>`}).join('');
  document.getElementById('domdesc').textContent=d.desc;
- document.getElementById('cats').innerHTML=groups.length>1?groups.map(c=>`<a href="#${c.id}">${c.ko} <span>${c.items.length}</span></a>`).join(''):'';
+ document.getElementById('cats').innerHTML=groups.length>1?groups.map(c=>`<a href="#${c.id}">${EN?c.en:c.ko} <span>${c.items.length}</span></a>`).join(''):'';
  document.getElementById('cats').hidden=groups.length<2;
- document.getElementById('grid').innerHTML=groups.map(c=>`<section class="sec" id="${c.id}" aria-labelledby="h-${c.id}"><div class="sec-h"><h2 id="h-${c.id}">${c.ko}</h2><em lang="en">${c.en}</em></div><p>${c.desc}</p><div class="grid">${c.items.map(card).join('')}</div></section>`).join('');
+ document.getElementById('grid').innerHTML=groups.map(c=>`<section class="sec" id="${c.id}" aria-labelledby="h-${c.id}"><div class="sec-h"><h2 id="h-${c.id}">${EN?c.en:c.ko}</h2>${EN?'':`<em lang="en">${c.en}</em>`}</div><p>${EN&&c.de?c.de:c.desc}</p><div class="grid">${c.items.map(card).join('')}</div></section>`).join('');
  if(cat){const el=document.getElementById(cat.id);if(el)el.scrollIntoView()}}
 addEventListener('hashchange',show);show();
 }

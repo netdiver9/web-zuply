@@ -1,0 +1,806 @@
+{
+ "composition": {
+  "title": "How to Compose a Photo",
+  "h1": "Take Better Photos from the Same Spot",
+  "lead": "Even without changing any settings, what you put where changes the photo. Photograph a friend with your phone and compare the rule of thirds, the horizon, a clean background, lines, frames, angles and getting closer in 7 Before / After steps. For a quick overview, see <a href=\"composition-guide\" style=\"color:inherit\">12 Ways to Frame a Shot</a> and <a href=\"duo-guide\" style=\"color:inherit\">12 Shots for Two</a>.",
+  "note": "Phone feature names may vary slightly by model and software version.",
+  "aria": "Photo composition diagram",
+  "mlab": [
+   "Technique",
+   "Try this",
+   "What improves",
+   "In short"
+  ],
+  "m": [
+   [
+    "Rule of thirds",
+    "Turn on Grid, use a third line",
+    "Balance · a sense of story",
+    "Avoid dead center"
+   ],
+   [
+    "Horizon",
+    "Level it, place at 1/3 height",
+    "Stability · clear subject",
+    "Sky 2 : land 1, or the reverse"
+   ],
+   [
+    "Clean background",
+    "Take one step sideways",
+    "Only your subject remains",
+    "Check behind their head"
+   ],
+   [
+    "Leading lines",
+    "Let lines lead to the subject",
+    "Depth · draws the eye",
+    "Subject at the end of the path"
+   ],
+   [
+    "Frame within a frame",
+    "Through a door · window · branches",
+    "Eye is drawn inward",
+    "Put a frame in front"
+   ],
+   [
+    "Angle",
+    "Bend your knees, shoot low",
+    "Looks taller · cleaner background",
+    "Eye level for kids and pets"
+   ],
+   [
+    "Fill the frame",
+    "Take three steps closer",
+    "Expressions · details show",
+    "Subject fills half or more"
+   ]
+  ]
+ },
+ "portrait": {
+  "title": "Better Portrait Photos",
+  "h1": "Make Your Friends Look Their Best",
+  "lead": "Great portraits come from light, distance and timing. Photograph a friend with your phone and compare open shade, backlight, Portrait mode, choosing a lens, burst mode, group shots and indoor window light in 7 Before / After steps.",
+  "note": "Phone feature names and controls may vary slightly by model and software version.",
+  "aria": "Portrait photography diagram",
+  "mlab": [
+   "Technique",
+   "Try this",
+   "What improves",
+   "In short"
+  ],
+  "m": [
+   [
+    "Choosing light",
+    "Two steps into the shade",
+    "Soft skin · relaxed eyes",
+    "Shade at midday"
+   ],
+   [
+    "Backlight",
+    "Tap the face → brightness ↑",
+    "Face comes alive",
+    "Expose for the face"
+   ],
+   [
+    "Portrait mode",
+    "Portrait mode · 1–2.5 m",
+    "Only the subject is sharp",
+    "Blur the background"
+   ],
+   [
+    "Choosing a lens",
+    "Step back, use 2x",
+    "Natural-looking face",
+    "2x for faces"
+   ],
+   [
+    "Burst mode",
+    "Hold the shutter · swipe sideways",
+    "Smiling, eyes open",
+    "Shoot many, pick one"
+   ],
+   [
+    "Group shot",
+    "Two rows · shoulders together",
+    "Everyone large · no one cut off",
+    "No 0.5x for people at the edges"
+   ],
+   [
+    "Indoor light",
+    "Flash off, move to a window",
+    "Natural depth",
+    "Keep the window to the side"
+   ]
+  ]
+ },
+ "travel": {
+  "title": "Landscape & Travel Photos",
+  "h1": "Capture Travel Scenery as You Saw It",
+  "lead": "There's a reason the wow you felt shrinks in the photo. Compare golden hour, foreground, scale, landmark selfies, HDR, ultra-wide and night scenes in 7 Before / After steps.",
+  "note": "Phone feature names and controls may vary slightly by model and software version.",
+  "aria": "Landscape and travel photography diagram",
+  "mlab": [
+   "Technique",
+   "Try this",
+   "What improves",
+   "In short"
+  ],
+  "m": [
+   [
+    "Golden hour",
+    "1 hour before sunset",
+    "Warm color · depth",
+    "Same place, different time"
+   ],
+   [
+    "Foreground",
+    "Get low, include what's in front",
+    "Depth · sense of place",
+    "Front · middle · back"
+   ],
+   [
+    "Scale",
+    "Make the person small, on a third line",
+    "You feel the size",
+    "Small person, big view"
+   ],
+   [
+    "Landmark shot",
+    "Person left · landmark right",
+    "Both are clear",
+    "Don't block each other"
+   ],
+   [
+    "HDR",
+    "Turn on HDR · tap the sky",
+    "Sky · clouds come alive",
+    "Bright and dark together"
+   ],
+   [
+    "Ultra-wide",
+    "0.5x button",
+    "Everything fits",
+    "0.5x for wide"
+   ],
+   [
+    "Night mode",
+    "Lean on a railing, 3 s",
+    "Sharp lights",
+    "Hold your breath for 3 s"
+   ]
+  ]
+ },
+ "food": {
+  "title": "Food & Café Photos",
+  "h1": "Make Food Look Delicious",
+  "lead": "The same plate can look tasty or not depending on the seat, angle and brightness. Compare window light, angle, a tidy table, getting closer, brightness, shadows and café drinks in 7 Before / After steps.",
+  "note": "Phone feature names and controls may vary slightly by model and software version.",
+  "aria": "Food and café photography diagram",
+  "mlab": [
+   "Technique",
+   "Try this",
+   "What improves",
+   "In short"
+  ],
+  "m": [
+   [
+    "Natural light",
+    "Window seat · flash off",
+    "Clean color · bright",
+    "Food by the window"
+   ],
+   [
+    "Camera angle",
+    "45° for tall food",
+    "Layers · height show",
+    "Flat from above, tall from the side"
+   ],
+   [
+    "Tidy up",
+    "Clear it, add one prop",
+    "Food is the star",
+    "Remove, then add just one"
+   ],
+   [
+    "Fill the frame",
+    "Move half a hand closer",
+    "Texture · appetizing",
+    "Plate fills the frame"
+   ],
+   [
+    "Brightness",
+    "☀ +0.3~0.7",
+    "Freshness · appetite",
+    "Brighter, not overdone"
+   ],
+   [
+    "Shadows",
+    "Stand with the light to the side",
+    "Even brightness",
+    "Light from the side"
+   ],
+   [
+    "Mood",
+    "Cup at 1/3 · Portrait mode",
+    "Cup is the star · mood stays",
+    "Soft background, sharp cup"
+   ]
+  ]
+ },
+ "camera": {
+  "title": "How a Camera Works",
+  "h1": "How Does a Camera Take a Photo?",
+  "lead": "Light passes through the lens and shutter, reaches the sensor, turns into numbers and becomes a photo file. Follow it in 8 steps, from aperture, shutter and ISO to the color filter and your phone's merged photos.",
+  "note": "Settings and sizes are examples based on typical cameras and smartphones.",
+  "aria": "Digital camera diagram",
+  "mlab": [
+   "Where it happens",
+   "Setting",
+   "Amount of light",
+   "Like…"
+  ],
+  "m": [
+   [
+    "7 parts",
+    "—",
+    "—",
+    "Eyes and brain"
+   ],
+   [
+    "Lens",
+    "Focus 2 m · 50 mm",
+    "—",
+    "Magnifying glass"
+   ],
+   [
+    "Aperture",
+    "f/1.8 → f/8",
+    "Cut to about 1/20",
+    "Pupil"
+   ],
+   [
+    "Shutter",
+    "1/1000 s ~ 1/15 s",
+    "Proportional to time",
+    "Eyelid"
+   ],
+   [
+    "Image sensor",
+    "24 MP · ISO 400",
+    "Amplified by ISO",
+    "Rain bucket"
+   ],
+   [
+    "Sensor + ISP",
+    "RGGB filter",
+    "One color per pixel",
+    "Mosaic"
+   ],
+   [
+    "ISP",
+    "White balance 5200K",
+    "—",
+    "Photo lab"
+   ],
+   [
+    "ISP + AP",
+    "9 frames merged",
+    "Bright even in the dark",
+    "Layered drawing"
+   ]
+  ]
+ },
+ "exposure": {
+  "title": "The Exposure Triangle",
+  "h1": "What Sets a Photo's Brightness?",
+  "lead": "Three dials — aperture, shutter speed and ISO — set how bright a photo is. Photograph a friend in the park and follow stops, trade-offs, shooting modes, metering, exposure compensation and the histogram in 7 steps.",
+  "note": "Settings are examples based on a typical digital camera.",
+  "aria": "Exposure triangle diagram",
+  "mlab": [
+   "What you adjust",
+   "Setting",
+   "Brightness change",
+   "Like…"
+  ],
+  "m": [
+   [
+    "Aperture · shutter · ISO",
+    "f/5.6 · 1/250 s · ISO 100",
+    "Just right",
+    "Filling a bucket"
+   ],
+   [
+    "Aperture",
+    "f/5.6 → f/4",
+    "+1 stop (2x light)",
+    "One step on a stair"
+   ],
+   [
+    "Aperture ↔ shutter",
+    "f/4 · 1/500 s",
+    "No change (±0)",
+    "Seesaw"
+   ],
+   [
+    "Mode dial",
+    "A mode · f/4 → 1/500 s",
+    "Camera matches it",
+    "Automatic transmission"
+   ],
+   [
+    "Light meter",
+    "Shutter changes to 1/1000 s",
+    "Face −1 stop",
+    "A judge who only sees the average"
+   ],
+   [
+    "Exposure comp dial",
+    "+1 EV · 1/500 s",
+    "+1 stop (2x light)",
+    "Ordering \"a bit spicier\""
+   ],
+   [
+    "Histogram",
+    "+1 → +0.7 EV",
+    "Keeps the sky from blowing out",
+    "Test score chart"
+   ]
+  ]
+ },
+ "motion": {
+  "title": "Capturing Motion",
+  "h1": "Freeze Motion or Let It Flow?",
+  "lead": "Movement shows up in a photo for as long as the shutter is open. Follow one moving car through freezing action, intentional blur, camera shake, panning, rolling shutter and flash in 7 steps.",
+  "note": "Speeds and settings are typical examples for explanation.",
+  "aria": "Motion photography diagram",
+  "mlab": [
+   "Subject",
+   "Shutter speed",
+   "How motion looks",
+   "Like…"
+  ],
+  "m": [
+   [
+    "Moving car",
+    "1/100 s",
+    "17 cm of blur",
+    "A quick brushstroke"
+   ],
+   [
+    "Moving car",
+    "1/2000 s · f/2.8 · ISO 800",
+    "Moves less than 1 cm",
+    "In the blink of an eye"
+   ],
+   [
+    "Car on the same road",
+    "1/4 s · tripod",
+    "Only the car flows",
+    "Sweeping a brush"
+   ],
+   [
+    "Handheld camera",
+    "200 mm · 1/15 s",
+    "IS cancels the shake",
+    "A cup of water on a rocking boat"
+   ],
+   [
+    "Passing car",
+    "1/30 s · panning",
+    "Only the background flows",
+    "Trains running side by side"
+   ],
+   [
+    "Passing car",
+    "Electronic shutter · burst",
+    "Time lag per row",
+    "A scanner reading line by line"
+   ],
+   [
+    "Car passing at night",
+    "1/200 s · flash",
+    "Light lasts 1/10,000 s",
+    "A lightning flash"
+   ]
+  ]
+ },
+ "lighting": {
+  "title": "Light and Lighting",
+  "h1": "Great Photos Start with Choosing the Light",
+  "lead": "The direction, size and time of light change a photo's mood. Using a portrait of one friend, follow light direction, soft light, golden hour, reflectors, flash, sync speed and brightness over distance in 7 steps.",
+  "note": "Distances and settings are typical examples for explanation.",
+  "aria": "Light and lighting diagram",
+  "mlab": [
+   "Light source",
+   "Setting",
+   "Quality of light",
+   "Like…"
+  ],
+  "m": [
+   [
+    "Sun",
+    "90° from the side",
+    "Strong depth",
+    "A statue lit by a flashlight"
+   ],
+   [
+    "Sun · softbox",
+    "Softbox 1 m in front",
+    "Soft shadow edges",
+    "Bare bulb vs. shaded lamp"
+   ],
+   [
+    "Low sun",
+    "1 hour before sunset",
+    "Warm and soft",
+    "Campfire glow"
+   ],
+   [
+    "Reflector",
+    "1 m in front of the face",
+    "Shadows brighten",
+    "Bouncing sunlight with a mirror"
+   ],
+   [
+    "External flash",
+    "45° to the side · wireless",
+    "Small light → large light",
+    "Paper over a flashlight"
+   ],
+   [
+    "Shutter + flash",
+    "1/1000 s → 1/250 s",
+    "Even, no band",
+    "Two curtains"
+   ],
+   [
+    "Softbox",
+    "1 m → 2 m",
+    "1/4 the light (−2 stops)",
+    "Spray from a watering can"
+   ]
+  ]
+ },
+ "lenses": {
+  "title": "Lenses and Focal Length",
+  "h1": "How Does Changing the Lens Change the Photo?",
+  "lead": "From the same spot, photograph a flower and a hill while changing only the lens. Follow focal length and angle of view, wide-angle and telephoto, perspective, zoom and prime lenses, distortion and image stabilization in 7 steps.",
+  "note": "Angles of view are approximate diagonal values for a full-frame camera.",
+  "aria": "Lenses and focal length diagram",
+  "mlab": [
+   "What you're looking at",
+   "Lens setting",
+   "Key number",
+   "Like…"
+  ],
+  "m": [
+   [
+    "50 mm lens",
+    "50 mm",
+    "About 47°",
+    "Human eye"
+   ],
+   [
+    "24 mm lens",
+    "24 mm",
+    "About 84°",
+    "A wide window"
+   ],
+   [
+    "Two telephoto lenses",
+    "85 mm · 200 mm",
+    "About 29° · 12°",
+    "Telescope"
+   ],
+   [
+    "Two positions compared",
+    "24 mm · 200 mm",
+    "1 m · 8 m",
+    "Zooming with your feet"
+   ],
+   [
+    "Zoom · prime",
+    "f/4 · f/1.8",
+    "About 5x more light",
+    "Multi-tool vs. sushi knife"
+   ],
+   [
+    "24 mm lens",
+    "Lens profile on",
+    "Edges cropped slightly",
+    "Face in the back of a spoon"
+   ],
+   [
+    "Shake sensor + lens",
+    "200 mm · 1/13 s",
+    "16x longer shutter",
+    "Walking with a cup of water"
+   ]
+  ]
+ },
+ "focus": {
+  "title": "Focus and Depth of Field",
+  "h1": "How Does a Camera Focus?",
+  "lead": "Keep shooting Mina, 2 m away, and the tree behind her as you follow the focus. Explore contrast AF and phase-detect AF, AF-S and AF-C, eye tracking, depth of field and bokeh, and manual focus in 7 steps.",
+  "note": "Depth of field values are approximate, for full frame at 50 mm.",
+  "aria": "Autofocus and depth of field diagram",
+  "mlab": [
+   "Where it happens",
+   "Setting",
+   "Key number",
+   "Like…"
+  ],
+  "m": [
+   [
+    "Lens ↔ AF chip",
+    "Contrast AF",
+    "About 0.4 s",
+    "Finding a heater with your eyes closed"
+   ],
+   [
+    "Phase-detect pixels on sensor",
+    "Phase-detect AF",
+    "About 0.05 s",
+    "Judging distance with two eyes"
+   ],
+   [
+    "AF chip · half-press",
+    "AF-S · center point",
+    "Locked at 2 m",
+    "Bookmark"
+   ],
+   [
+    "Sensor + AF chip",
+    "AF-C · eye detection",
+    "Dozens of times per second",
+    "A puppy chasing a ball"
+   ],
+   [
+    "Lens aperture",
+    "f/1.8 · f/8",
+    "About 17 cm · 80 cm",
+    "Pinhole"
+   ],
+   [
+    "Lens + distance",
+    "Still f/1.8",
+    "About 6 cm · 70 cm",
+    "Bleeding paint"
+   ],
+   [
+    "Focus ring + screen",
+    "MF · peaking",
+    "10x magnification",
+    "Highlighter"
+   ]
+  ]
+ },
+ "sensorsize": {
+  "title": "Sensor Size and Pixels",
+  "h1": "What Does a Bigger Sensor Get You?",
+  "lead": "Shoot the same flower field with a full-frame sensor and a phone sensor and compare. Follow sensor size, pixel size and noise, crop factor, equivalent aperture, dynamic range and pixel count in 7 steps.",
+  "note": "Sizes and figures are approximate, based on typical cameras and smartphones.",
+  "aria": "Sensor size comparison diagram",
+  "mlab": [
+   "Compared",
+   "Setting · size",
+   "Key number",
+   "Like…"
+  ],
+  "m": [
+   [
+    "4 sensors",
+    "From 36×24 mm",
+    "About 12x area difference",
+    "Big bucket vs. cup"
+   ],
+   [
+    "Full frame · phone",
+    "6.0 µm · 1.2 µm",
+    "25x area difference",
+    "Wide window · narrow window"
+   ],
+   [
+    "Night photos compared",
+    "Same settings",
+    "Noise 2% · 10%",
+    "Rain in a big tub vs. a small cup"
+   ],
+   [
+    "One lens, two sensors",
+    "50 mm × 1.5",
+    "Looks like 75 mm",
+    "Cropping the middle of a photo"
+   ],
+   [
+    "Full frame · phone",
+    "Both f/1.8",
+    "Blur like f/6.3",
+    "Big window vs. small window"
+   ],
+   [
+    "Flower field on a sunny day",
+    "About 14 stops · 10 stops",
+    "Overflow turns white",
+    "Big bowl vs. small bowl"
+   ],
+   [
+    "What pixel count is for",
+    "24 MP · 12.5 MP",
+    "4K screen = 8.3 MP",
+    "Dots in a newspaper photo"
+   ]
+  ]
+ },
+ "color": {
+  "title": "Color and White Balance",
+  "h1": "Why Does a White Shirt Look Orange?",
+  "lead": "Photograph Jisu in a white shirt under a living-room bulb and follow the color of light (color temperature) and how white balance brings back true white in 7 steps.",
+  "note": "Color temperatures and color values are typical examples to aid understanding.",
+  "aria": "Color temperature and white balance diagram",
+  "mlab": [
+   "Where it happens",
+   "Setting",
+   "Result",
+   "Like…"
+  ],
+  "m": [
+   [
+    "Lighting",
+    "3200K (living-room bulb)",
+    "Not shot yet",
+    "Color of heated iron"
+   ],
+   [
+    "Sensor",
+    "Camera 5600K · bulb 3200K",
+    "Shirt looks orange",
+    "Yellow sunglasses"
+   ],
+   [
+    "White balance (ISP)",
+    "WB 3200K",
+    "Shirt is white again",
+    "Balancing a scale"
+   ],
+   [
+    "Gray card → ISP",
+    "Custom 3150K",
+    "Accurate skin and shirt",
+    "Measuring with a ruler"
+   ],
+   [
+    "Lighting",
+    "3200K + 5600K",
+    "Window side turns blue",
+    "Two tinted glasses"
+   ],
+   [
+    "Photo file",
+    "RAW",
+    "Fix it cleanly later",
+    "Pencil notes"
+   ],
+   [
+    "Monitor",
+    "sRGB · 6500K",
+    "Same white everywhere",
+    "A tuned instrument"
+   ]
+  ]
+ },
+ "phonecam": {
+  "title": "Smartphone Cameras",
+  "h1": "How Does a Tiny Phone Take Great Photos?",
+  "lead": "Photograph your friend Minho in the park at dusk and follow three lenses, a small sensor and the processing that finishes in under a second, in 7 steps.",
+  "note": "Zoom levels, pixel counts and file sizes are typical examples based on current smartphones.",
+  "aria": "Smartphone camera diagram",
+  "mlab": [
+   "Where it happens",
+   "Setting",
+   "Result",
+   "Like…"
+  ],
+  "m": [
+   [
+    "Camera module",
+    "0.5× · 1× · 5×",
+    "Wide view of the park",
+    "Three pairs of glasses"
+   ],
+   [
+    "Camera module + AP",
+    "1× → 5×",
+    "Minho looks bigger",
+    "Relay race"
+   ],
+   [
+    "Image sensor",
+    "48 MP → 12 MP",
+    "Less noise",
+    "4 cups → 1 bucket"
+   ],
+   [
+    "Frame buffer → AP",
+    "8 dark + 1 bright frame",
+    "Sky and face both visible",
+    "Cut and paste"
+   ],
+   [
+    "AP + gyro",
+    "3 s · 16 frames",
+    "Bright, clean night shot",
+    "Tracing over in pencil"
+   ],
+   [
+    "NPU + depth map",
+    "Minho 1.2 m · tree 10 m",
+    "Only the background blurs",
+    "Judging distance with two eyes"
+   ],
+   [
+    "AP (ISP + NPU)",
+    "Done in under 1 s",
+    "HEIC 3 MB",
+    "A photo studio in your pocket"
+   ]
+  ]
+ },
+ "video": {
+  "title": "How Video Works",
+  "h1": "How Is Video Shot, Saved and Sent?",
+  "lead": "From filming Hajun kicking a ball for one minute to sending it to Grandma. Follow frames, shutter, resolution, codecs, bitrate, image stabilization and streaming in 7 steps.",
+  "note": "Bitrates and file sizes are approximate, based on typical 4K recording.",
+  "aria": "Video recording and streaming diagram",
+  "mlab": [
+   "Where it happens",
+   "Setting",
+   "Result",
+   "Like…"
+  ],
+  "m": [
+   [
+    "Camera",
+    "30 fps",
+    "1 min = 1,800 frames",
+    "Flip book"
+   ],
+   [
+    "Camera",
+    "24 fps · 1/50 s",
+    "Smooth motion",
+    "Brushstrokes"
+   ],
+   [
+    "Frame",
+    "4K · 8.3 MP",
+    "22 GB per minute",
+    "Mosaic tiles"
+   ],
+   [
+    "Codec",
+    "H.265",
+    "About 1/30 the size",
+    "Writing down only what changed"
+   ],
+   [
+    "Codec + mic → file",
+    "100 Mbps",
+    "750 MB per minute",
+    "Water faucet"
+   ],
+   [
+    "Camera (gyro)",
+    "EIS · 10% crop",
+    "Shake-free video",
+    "Hand holding a cup of water"
+   ],
+   [
+    "Streaming server → screen",
+    "4K → 720p",
+    "No buffering",
+    "A motorbike instead of a truck"
+   ]
+  ]
+ }
+}

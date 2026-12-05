@@ -93,7 +93,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 /* svg */
 .zn rect{fill:color-mix(in srgb,var(--green) 6%,transparent);stroke:color-mix(in srgb,var(--green) 55%,transparent);stroke-width:1.5;stroke-dasharray:7 6}.zn text{font:700 12px 'Space Grotesk',sans-serif;letter-spacing:.1em;fill:var(--green-ink)}.zn.core rect{fill:color-mix(in srgb,#7c5cff 7%,transparent);stroke:color-mix(in srgb,#7c5cff 55%,transparent)}.zn.core text{fill:light-dark(#4a3a9c,#c9b8ff)}
 .ps{animation:psin .45s ease-out}@keyframes psin{from{opacity:0;transform-box:fill-box}}.ps rect{fill:var(--bg);stroke:var(--green);stroke-width:1.5}.ps text{font:700 12px 'Space Grotesk','IBM Plex Sans KR',sans-serif;fill:var(--green-ink);text-anchor:middle;dominant-baseline:central}.ps.bad rect{stroke:var(--red)}.ps.bad text{fill:var(--red)}
-.te{margin:-4px 0 0;font:600 17px/1.3 'Space Grotesk',sans-serif;color:var(--green-ink)}.xe{margin:0;font:15px/1.6 'Space Grotesk',system-ui,sans-serif;color:var(--muted)}.ke{margin:6px 0 0!important;font:14px/1.55 'Space Grotesk',system-ui,sans-serif;color:var(--muted)}.te:empty,.xe:empty,.ke:empty,.gls:empty{display:none}.gl{text-decoration:underline dotted var(--green);text-underline-offset:3px;cursor:help}.gls{border:1px solid var(--line);border-radius:16px;padding:12px 16px}.gls>b{display:block;color:var(--green-ink);margin-bottom:4px}.gls dl{margin:0;display:grid;gap:8px}.gls dt{font-weight:700}.gls dt span{font:600 13px 'Space Grotesk',sans-serif;color:var(--muted);margin-left:6px}.gls dd{margin:2px 0 0;font-size:14px;color:var(--muted)}.gls dd i{display:block;font-style:normal;font-family:'Space Grotesk',sans-serif}.tip{position:absolute;z-index:6;max-width:290px;background:var(--bg);color:var(--ink);border:1.5px solid var(--ol);border-radius:14px;padding:10px 13px;box-shadow:0 5px 0 var(--ol);font-size:14px;line-height:1.45;pointer-events:none}.tip b{font-size:15px}.tip span{margin-left:6px;color:var(--muted);font:600 13px 'Space Grotesk',sans-serif}.tip p{margin:6px 0 0}.tip p.en{color:var(--muted);font-family:'Space Grotesk',sans-serif}.tip i{display:block;margin-top:7px;font-style:normal;font:700 13px 'Space Grotesk','IBM Plex Sans KR',sans-serif;color:var(--green-ink)}.nd.on{cursor:help}.nd:focus{outline:none}.nd:focus-visible .bd{filter:drop-shadow(0 0 4px var(--green))}
+.te{margin:-4px 0 0;font:600 17px/1.3 'Space Grotesk',sans-serif;color:var(--green-ink)}.xe{margin:0;font:15px/1.6 'Space Grotesk',system-ui,sans-serif;color:var(--muted)}.ke{margin:6px 0 0!important;font:14px/1.55 'Space Grotesk',system-ui,sans-serif;color:var(--muted)}.te:empty,.xe:empty,.ke:empty,.gls:empty{display:none}.key .kp{font-weight:600;opacity:.75}[data-lang=en] .key .ko{display:none}[data-lang=en] .key .kp{opacity:1}.gl{text-decoration:underline dotted var(--green);text-underline-offset:3px;cursor:help}.gls{border:1px solid var(--line);border-radius:16px;padding:12px 16px}.gls>b{display:block;color:var(--green-ink);margin-bottom:4px}.gls dl{margin:0;display:grid;gap:8px}.gls dt{font-weight:700}.gls dt span{font:600 13px 'Space Grotesk',sans-serif;color:var(--muted);margin-left:6px}.gls dd{margin:2px 0 0;font-size:14px;color:var(--muted)}.gls dd i{display:block;font-style:normal;font-family:'Space Grotesk',sans-serif}.tip{position:absolute;z-index:6;max-width:290px;background:var(--bg);color:var(--ink);border:1.5px solid var(--ol);border-radius:14px;padding:10px 13px;box-shadow:0 5px 0 var(--ol);font-size:14px;line-height:1.45;pointer-events:none}.tip b{font-size:15px}.tip span{margin-left:6px;color:var(--muted);font:600 13px 'Space Grotesk',sans-serif}.tip p{margin:6px 0 0}.tip p.en{color:var(--muted);font-family:'Space Grotesk',sans-serif}.tip i{display:block;margin-top:7px;font-style:normal;font:700 13px 'Space Grotesk','IBM Plex Sans KR',sans-serif;color:var(--green-ink)}.nd.on{cursor:help}.nd:focus{outline:none}.nd:focus-visible .bd{filter:drop-shadow(0 0 4px var(--green))}
 .e{opacity:0;transition:opacity .45s}.e.on{opacity:1}
 .ln{fill:none;stroke:var(--lane);stroke-linecap:round;transition:stroke .3s}
 .cl{fill:none;stroke:var(--wire);stroke-width:2;stroke-dasharray:.1 9;stroke-linecap:round;transition:stroke .3s}
@@ -163,6 +163,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 @media(max-width:700px){.rhint{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<script>window.LANG=(()=>{try{const q=new URLSearchParams(location.search).get('lang');if(q==='ko'||q==='en'){localStorage.setItem('learnLang',q);return q}const s=localStorage.getItem('learnLang');if(s==='ko'||s==='en')return s}catch(e){}return (navigator.language||'ko').toLowerCase().startsWith('ko')?'ko':'en'})();document.documentElement.dataset.lang=window.LANG;</script>
 </head>
 <body>
 <header class="band top">
@@ -171,6 +172,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
     <p>설정을 바꾸지 않아도 무엇을 어디에 둘지로 사진이 달라집니다. 친구 한 명을 스마트폰으로 찍으며 삼분할, 수평선, 배경 정리, 선, 액자, 앵글, 다가가기를 7단계 Before / After로 비교해 보세요. 한눈에 보려면 <a href="composition-guide" style="color:inherit">한 장으로 보는 구도 12</a>와 <a href="duo-guide" style="color:inherit">둘이 함께 찍는 12장면</a>을 함께 보세요.</p>
   </div>
   <div class="ctl">
+    <button class="btn" id="langBtn" hidden></button>
     <button class="btn" id="play">자동 재생</button>
     <button class="btn solid" id="reelBtn">릴스 모드</button>
   </div>
@@ -188,7 +190,7 @@ button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
     <p class="te" id="tte" lang="en"></p>
     <p id="txt"></p>
     <p class="xe" id="txte" lang="en"></p>
-    <div class="key"><b>핵심 <span lang="en" style="font-weight:600;opacity:.75">Key point</span></b><p id="key"></p><p class="ke" id="keye" lang="en"></p></div>
+    <div class="key"><b><span class="ko">핵심 </span><span lang="en" class="kp">Key point</span></b><p id="key"></p><p class="ke" id="keye" lang="en"></p></div>
     <div class="gls" id="gls"></div>
     <div class="nav"><button class="btn" id="prev">이전</button><button class="btn solid" id="next">다음</button></div>
   </aside>
@@ -427,6 +429,7 @@ const DEV_EXTRA=(n,s)=>{const f1=v=>(+v).toFixed(1);
  return {g,top:y0+dy-r*.4}};
 
 const SCALE=.8;
+const I18N={"title": "How to Compose a Photo", "h1": "Take Better Photos from the Same Spot", "lead": "Even without changing any settings, what you put where changes the photo. Photograph a friend with your phone and compare the rule of thirds, the horizon, a clean background, lines, frames, angles and getting closer in 7 Before / After steps. For a quick overview, see <a href=\"composition-guide\" style=\"color:inherit\">12 Ways to Frame a Shot</a> and <a href=\"duo-guide\" style=\"color:inherit\">12 Shots for Two</a>.", "note": "Phone feature names may vary slightly by model and software version.", "aria": "Photo composition diagram", "mlab": ["Technique", "Try this", "What improves", "In short"], "m": [["Rule of thirds", "Turn on Grid, use a third line", "Balance · a sense of story", "Avoid dead center"], ["Horizon", "Level it, place at 1/3 height", "Stability · clear subject", "Sky 2 : land 1, or the reverse"], ["Clean background", "Take one step sideways", "Only your subject remains", "Check behind their head"], ["Leading lines", "Let lines lead to the subject", "Depth · draws the eye", "Subject at the end of the path"], ["Frame within a frame", "Through a door · window · branches", "Eye is drawn inward", "Put a frame in front"], ["Angle", "Bend your knees, shoot low", "Looks taller · cleaner background", "Eye level for kids and pets"], ["Fill the frame", "Take three steps closer", "Expressions · details show", "Subject fills half or more"]]};
 const NODES={bg:{t:'tree',l:'배경',e:'Background',tile:'g',d:'미나 뒤에 보이는 모든 것. 나무, 전봇대, 길, 하늘까지 사진에 함께 찍힌다.',de:'Everything behind Mina: trees, poles, roads and sky all end up in the photo.'},
  subj:{t:'per',l:'친구 미나',e:'Mina',tile:'a',d:'이 레슨에서 찍는 친구. 어디에, 얼마나 크게 둘지가 구도다.',de:'The friend we photograph in this lesson. Where and how big she sits in the frame is the composition.'},
  phone:{t:'ph',l:'스마트폰',e:'Phone camera',tile:'w',d:'설정은 그대로 두고, 서는 자리와 높이, 화면 속 위치만 바꿔 본다.',de:'We keep the settings the same and change only where we stand, how high, and where things sit on screen.'},
@@ -515,6 +518,19 @@ const STEPS=[
 const MLAB=['방법','이렇게 해 보세요','좋아지는 점','한 줄 요약'];
 
 STEPS.forEach(st=>{const o=[],last={};let t=0;for(const it of st.f){if(it&&it.n){const id=it.n[0];if(last[id]!=null&&t-last[id]<2100){const w=2100-(t-last[id]);o.push({w});t+=w}last[id]=t;t+=700}else if(it&&it.w)t+=it.w;else t+=900;o.push(it)}st.f=o});
+
+const EN=typeof I18N!=='undefined'&&window.LANG==='en';
+const UI_EN={'자동 재생':'Autoplay','일시 정지':'Pause','이전':'Back','다음':'Next','처음부터':'Start over','릴스 모드':'Reels mode','닫기':'Close'};
+const T=k=>EN&&UI_EN[k]||k;
+if(typeof I18N!=='undefined'){const lb=document.getElementById('langBtn');lb.hidden=false;lb.textContent=EN?'한국어':'English';
+ lb.setAttribute('aria-label',EN?'한국어로 보기':'View in English');
+ lb.onclick=()=>{const u=new URL(location.href);u.searchParams.set('lang',EN?'ko':'en');location.href=u.href}}
+if(EN){const q=(sel)=>document.querySelector(sel);document.documentElement.lang='en';document.title=I18N.title;
+ q('.top h1').textContent=I18N.h1;q('.top h1+p').innerHTML=I18N.lead;q('#dia').setAttribute('aria-label',I18N.aria);
+ q('.note-s').textContent=I18N.note;q('#play').textContent=T('자동 재생');q('#reelBtn').textContent=T('릴스 모드');
+ q('#prev').textContent=T('이전');q('#rplay').textContent=T('일시 정지');q('#rclose').textContent=T('닫기');
+ q('.rhint').textContent='Screen-record, then crop the middle 9:16 area for Reels';
+ const h2=q('.toc h2');if(h2)h2.textContent='Full flow'}
 const svg=$('dia'),gE=$('gE'),gN=$('gN'),gP=$('gP');
 const NS='http://www.w3.org/2000/svg';
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -681,18 +697,18 @@ async function item(it,tok){if(Array.isArray(it))return hop(it,tok);
 async function run(tok){for(;;){for(const it of STEPS[cur].f){if(tok!==tk)return;await item(it,tok);if(tok!==tk)return;await sleep(140)}
  await sleep(1300);if(tok!==tk)return;if(auto){go(cur+1);return}}}
 function fill(id,text){const e=$(id);e.textContent=text;e.classList.remove('fade');void e.offsetWidth;e.classList.add('fade')}
-function segs(el){el.innerHTML=STEPS.map((s,i)=>`<button class="seg${i<=cur?' done':''}" data-i="${i}" aria-label="${i+1}단계: ${s.t}"><i></i></button>`).join('')}
-function panel(){const st=STEPS[cur];$('num').textContent=`${cur+1} / ${STEPS.length}단계`;fill('ttl',st.t);fill('txt',st.x);fill('key',st.k);panelExtra(st);
+function segs(el){el.innerHTML=STEPS.map((s,i)=>`<button class="seg${i<=cur?' done':''}" data-i="${i}" aria-label="${EN?`Step ${i+1}: ${s.te}`:`${i+1}단계: ${s.t}`}"><i></i></button>`).join('')}
+function panel(){const st=STEPS[cur];$('num').textContent=EN?`Step ${cur+1} / ${STEPS.length}`:`${cur+1} / ${STEPS.length}단계`;fill('ttl',EN?st.te:st.t);fill('txt',EN?(st.xe||st.se):st.x);fill('key',EN?st.ke:st.k);panelExtra(st);
  fill('rttl',st.te);fill('rtxt',st.se);$('rnum').textContent=`${cur+1} / ${STEPS.length}`;segs($('segs'));segs($('segs2'));
  const old=[...document.querySelectorAll('.met b')].map(b=>b.textContent);
  $('mets').innerHTML=st.m.map((v,i)=>{const c=/사라|지워/.test(v)?'bad':/남음/.test(v)?'good':'';
-  return `<div class="met"><span>${MLAB[i]}</span><b class="${c}${old[i]!==v?' flip':''}">${v}</b></div>`}).join('');
- $('prev').disabled=cur===0;$('next').textContent=cur===STEPS.length-1?'처음부터':'다음';
+  const w=EN&&I18N.m&&I18N.m[cur]?I18N.m[cur][i]:v;return `<div class="met"><span>${EN&&I18N.mlab?I18N.mlab[i]:MLAB[i]}</span><b class="${c}${old[i]!==w?' flip':''}">${w}</b></div>`}).join('');
+ $('prev').disabled=cur===0;$('next').textContent=cur===STEPS.length-1?T('처음부터'):T('다음');
  document.querySelectorAll('#toc button').forEach((b,i)=>b.classList.toggle('cur',i===cur))}
 function go(i){cur=(i+STEPS.length)%STEPS.length;tk++;gP.innerHTML='';apply();drawState();panel();
  try{history.replaceState(null,'','#step-'+(cur+1))}catch(_){}run(tk)}
-function setAuto(v){auto=v;$('play').textContent=v?'일시 정지':'자동 재생';$('rplay').textContent=v?'일시 정지':'자동 재생'}
-$('toc').innerHTML=STEPS.map((s,i)=>`<li><button data-i="${i}"><small>${i+1}단계 · Step ${i+1}</small><strong>${s.t}</strong><em lang="en">${s.te}</em><span>${s.s}</span><span class="en" lang="en">${s.se}</span></button></li>`).join('');
+function setAuto(v){auto=v;$('play').textContent=v?T('일시 정지'):T('자동 재생');$('rplay').textContent=v?T('일시 정지'):T('자동 재생')}
+$('toc').innerHTML=STEPS.map((s,i)=>`<li><button data-i="${i}">${EN?`<small>Step ${i+1}</small><strong>${s.te}</strong><span>${s.se}</span>`:`<small>${i+1}단계 · Step ${i+1}</small><strong>${s.t}</strong><em lang="en">${s.te}</em><span>${s.s}</span><span class="en" lang="en">${s.se}</span>`}</button></li>`).join('');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;go(+b.dataset.i);if(b.closest('#toc')&&$('reel').hidden)$('slotA').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})});
 $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
 $('play').onclick=()=>setAuto(!auto);$('rplay').onclick=()=>setAuto(!auto);
@@ -708,6 +724,8 @@ const GSKIP=["망원경", "피드백", "로그인", "회사가", "것인가"];co
 function glossTerms(text){const out=[];if(!text)return out;const m=mask(text);for(const k of Object.keys(GLOSS).sort((a,b)=>b.length-a.length)){if(m.includes(k)&&!out.some(o=>o.includes(k)))out.push(k)}return out}
 function withGloss(text,terms){let m=mask(text);const mk2=[];for(const k of terms){const i=m.indexOf(k);if(i<0)continue;mk2.push([i,k]);m=m.slice(0,i)+'\u0002'.repeat(k.length)+m.slice(i+k.length)}mk2.sort((a,b)=>a[0]-b[0]);let h='',p=0;for(const[i,k]of mk2){h+=esc(text.slice(p,i))+`<span class="gl" tabindex="0" title="${esc(GLOSS[k][1])}">${esc(k)}</span>`;p=i+k.length}return h+esc(text.slice(p))}
 function panelExtra(st){const terms=glossTerms((st.x||'')+' '+(st.k||''));
+ if(EN){$('txt').textContent=st.xe||st.se||'';$('tte').textContent='';$('txte').textContent='';$('keye').textContent='';
+  $('gls').innerHTML=terms.length?`<b>Terms</b><dl>${terms.map(k=>{const g=GLOSS[k];return `<div><dt>${esc(g[0])}</dt><dd>${esc(g[2]||g[1])}</dd></div>`}).join('')}</dl>`:'';return}
  const tx=$('txt');tx.innerHTML=withGloss(st.x||'',glossTerms(st.x||''));
  $('tte').textContent=st.te||'';$('txte').textContent=st.xe||st.se||'';$('keye').textContent=st.ke||'';
  $('gls').innerHTML=terms.length?`<b>용어 <span lang="en">Terms</span></b><dl>${terms.map(k=>{const g=GLOSS[k];return `<div><dt>${esc(k)}<span lang="en">${esc(g[0])}</span></dt><dd>${esc(g[1])}<i lang="en">${esc(g[2]||'')}</i></dd></div>`}).join('')}</dl>`:''}
