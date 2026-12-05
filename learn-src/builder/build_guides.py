@@ -104,6 +104,9 @@ GUIDES = {
 }
 
 JS = r"""
+// 사진 보호: 우클릭 저장·드래그·길게 눌러 저장을 막는다 (캡처까지 막을 수는 없어 사진에 워터마크를 새겨 둔다)
+document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.ph'))e.preventDefault()});
+document.addEventListener('dragstart',e=>{if(e.target.closest&&e.target.closest('.ph'))e.preventDefault()});
 const R=v=>(+v).toFixed(1);
 // a person, feet at (0,0), about 36 units tall at k=1
 function PER(p){const g=(p.gz||0)*1.3,c=p.c||'#3c82e0',hair=p.hair||'#3a2a20',BODY='M-8 0V-19Q-8 -25 0 -25Q8 -25 8 -19V0Z';
@@ -175,7 +178,7 @@ if(SL!==null){const i=+SL,last=SECS.length+1;document.body.className='slide';let
   h=`<div class="cover"><div class="ct"><small>ZUPLY LEARN · 구도 가이드</small><h1>${TITLE}</h1><p>${LEAD}</p><span class="swipe">옆으로 넘겨 보세요 →</span></div><div class="mosaic">${pick.map(c=>PH(c,'mini')).join('')}</div></div>`}
  else if(i<last){const s=SECS[i-1];h=`<div class="sec-slide"><header><b>${i}/${SECS.length}</b><h2>${s.h}<em>${s.en}</em></h2><p>${s.d}</p></header><ol class="row">${s.cards.map(CARD).join('')}</ol></div>`}
  else{const all=SECS.flatMap(s=>s.cards);h=`<div class="end"><ol class="thumbs">${all.map(c=>`<li>${PH(c,'mini')}<span>${c.t}</span></li>`).join('')}</ol><h2>저장해 두고, 찍기 전에 꺼내 보세요</h2><p class="url">zuply.co.kr/learn/cam</p><p class="by">@seunghwan.daily</p></div>`}
- document.body.innerHTML=`<div class="frame">${h}<footer class="sf">ZUPLY Learn · 초록 선은 구도를 잡는 기준선입니다</footer></div>`}
+ document.body.innerHTML=`<div class="frame">${h}<footer class="sf">ZUPLY Learn · zuply.co.kr/learn · 초록 선은 구도를 잡는 기준선입니다</footer></div>`}
 else{document.getElementById('secs').innerHTML=SECS.map(s=>`<section class="sec"><div class="sec-h"><h2>${s.h}</h2><em lang="en">${s.en}</em></div><p>${s.d}</p><ol class="cards">${s.cards.map(CARD).join('')}</ol></section>`).join('');
  const tg=document.getElementById('tg');tg.onclick=()=>{const on=tg.getAttribute('aria-pressed')!=='true';tg.setAttribute('aria-pressed',on);document.body.classList.toggle('noov',!on)};
  {let h;try{h=sessionStorage.getItem('learnHome')}catch(e){}const a=document.getElementById('home');a.href=h||(location.pathname.startsWith('/learn')?'/learn':'/');if(h)a.textContent='← ZUPLY Learn 카메라'}}
@@ -213,6 +216,8 @@ main{{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,36px) max(5vw,16px)}
 .card{{display:flex;flex-direction:column;gap:10px}}
 .ph{{position:relative;margin:0;border-radius:16px;overflow:hidden;aspect-ratio:2/3;background:var(--mist)}}
 .ph img,.ph svg{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}}
+.ph{{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}}
+.ph img{{-webkit-user-drag:none;user-drag:none;pointer-events:none}}
 .ph .no{{position:absolute;left:10px;top:10px;font:700 15px 'Space Grotesk',sans-serif;background:rgba(11,11,16,.72);color:#fff;border-radius:999px;padding:2px 10px}}
 body.noov .ov{{display:none}}
 .bd h3{{margin:0;font:700 19px/1.3 'Space Grotesk','IBM Plex Sans KR',sans-serif}}
@@ -257,7 +262,7 @@ body.slide{{width:1080px;height:1350px;overflow:hidden;background:#f4f1ea;color:
   <div id="secs"></div>
   <p class="more">왜 이렇게 찍는지 자세히 보려면 <a href="composition">구도 잡는 법</a> 강의에서 Before / After로 비교해 보세요.</p>
 </main>
-<footer>© ZUPLY</footer>
+<footer>© ZUPLY · 사진과 그림의 무단 복제·재배포를 금지합니다. 링크 공유는 자유롭게 해 주세요.<br>Photos and illustrations © ZUPLY. Please share the link instead of the images.</footer>
 <script>
 const SECS={secs},GID='{gid}',TITLE={jtitle},LEAD={jlead};
 {js}
@@ -268,6 +273,8 @@ const SECS={secs},GID='{gid}',TITLE={jtitle},LEAD={jlead};
 
 root = Path('public/learn')
 SRC = Path(__file__).resolve().parent.parent / 'guide-photos'
+# 모든 가이드 사진에 새기는 워터마크 (오른쪽 아래 배지 + 가운데 옅은 대각선). 다시 만들기: make_watermark.swift
+WATERMARK = Path(__file__).resolve().parent / 'watermark.png'
 
 
 def photo(gid, i):
@@ -277,10 +284,12 @@ def photo(gid, i):
         if src.exists():
             out = root / gid / 'photos' / f'{i:02d}.jpg'
             out.parent.mkdir(parents=True, exist_ok=True)
-            if not out.exists() or out.stat().st_mtime < src.stat().st_mtime:
-                subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(src), '-vf',
-                                'scale=600:900:force_original_aspect_ratio=increase:flags=lanczos,crop=600:900',
-                                '-q:v', '3', str(out)], check=True)
+            newest = max(src.stat().st_mtime, WATERMARK.stat().st_mtime)
+            if not out.exists() or out.stat().st_mtime < newest:
+                # 2:3 로 자르고 워터마크를 새긴다. 원본 메타데이터(촬영 정보 등)는 버린다.
+                subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(src), '-i', str(WATERMARK), '-filter_complex',
+                                '[0]scale=600:900:force_original_aspect_ratio=increase:flags=lanczos,crop=600:900[p];[p][1]overlay=0:0',
+                                '-map_metadata', '-1', '-q:v', '3', str(out)], check=True)
             return out.name
     return None
 
